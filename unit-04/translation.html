@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U4 翻译作业 · 逐句对照</title>
+<style>
+:root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.wrap { max-width: 860px; margin: auto; padding-inline: clamp(16px, 4vw, 30px); }
+header { background: #f5f1ea; border-bottom: 1px solid var(--line); padding-block: 29px 23px; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 600 14px/1.5 system-ui, sans-serif; }
+a { color: var(--brand); text-underline-offset: .18em; }
+h1 { font-size: clamp(27px, 5vw, 36px); margin: 11px 0 2px; line-height: 1.25; }
+.meta { color: var(--muted); margin: 0; font-size: 14px; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding-block: 9px; font: 600 13px/1.5 system-ui, sans-serif; }
+.actions a, #toggle-answers { padding: 5px 8px; border-radius: 5px; }
+.actions a { text-decoration: none; }
+.actions a:hover { background: #f0e6dc; }
+#toggle-answers { margin-left: auto; background: var(--brand); color: white; border: 1px solid var(--brand); font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+main.wrap { padding-block: 17px 38px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+section { scroll-margin-top: 94px; margin-top: 26px; }
+h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
+.pairs { margin: 0; padding: 0; list-style: none; }
+.pair { overflow: visible; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; scroll-margin-top: 94px; }
+.pair.new-paragraph { margin-top: 21px; }
+.source, .answer { padding: 11px 16px; }
+.source { cursor: pointer; border-radius: 8px; }
+.answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.pair:has(.source:hover) .answer, .pair:has(.source:focus-within) .answer, .pair.is-selected .answer { background: #fff0b6; }
+.label { display: block; color: var(--muted); font: 650 12px/1.5 system-ui, sans-serif; margin-bottom: 3px; }
+.pair p { margin: 0; }
+.term { display: inline; background: transparent; color: var(--brand); border: 0; padding: 0; font: inherit; font-weight: 650; text-decoration: underline dotted; text-underline-offset: .18em; cursor: help; }
+.term:hover, .term[aria-describedby] { background: #f4e4d6; }
+#word-tooltip { position: fixed; z-index: 3; width: max-content; max-width: min(340px, calc(100vw - 24px)); pointer-events: none; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; box-shadow: 0 5px 19px #3e2d2429; font: 14px/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+#word-tooltip strong { display: block; color: var(--brand); }
+#word-tooltip p { margin: 3px 0 0; }
+.vocabulary h2 { margin-bottom: 4px; }
+.glossary { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.glossary summary { padding: 10px 14px; cursor: pointer; color: var(--brand); font-weight: 650; }
+.glossary dl { margin: 0; padding: 0 14px 5px; }
+.glossary dt { border-top: 1px solid var(--line); padding-top: 8px; }
+.glossary dd { margin: 0 0 9px; }
+.term-category, .term-context { display: block; color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
+@media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
+@media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+</style>
+</head><body>
+<header><div class="wrap">
+  <nav class="breadcrumb" aria-label="站点导航"><a href="../index.html">单元导航</a><a href="index.html">U4 Text A</a></nav>
+  <h1>U4 翻译作业</h1>
+  <p class="meta">Translation · 教材第 62–63 页</p>
+</div></header>
+<nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
+  <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
+  <a href="#vocabulary">高阶词汇</a>
+  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+</div></nav>
+<main class="wrap">
+  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <div id="exercises"><p class="hint">第一题（1）保留题面用词 estate，译文按上下文理解为房地产业。第一题（2）扫描右缘的个别词尾按可见字形和上下文补齐。</p>
+<section id="q1-1" aria-labelledby="heading-1-1">
+<h2 id="heading-1-1">第 1 题（1）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-1-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">On the one hand, the promotion of new technologies could boost demand and <button type="button" class="term" data-word="spur">spur</button> innovation, which could act as new <button type="button" class="term" data-word="growth drivers">growth drivers</button> for old ones when the <button type="button" class="term" data-word="estate">estate</button> and <button type="button" class="term" data-word="globalization">globalization</button> <button type="button" class="term" data-word="fade out">fade out</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">一方面，推广新技术可以提振需求、激发创新。当房地产业和全球化的推动作用减弱时，这些新动力可接替原有的增长动力。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">It is critical to <button type="button" class="term" data-word="prioritize">prioritize</button> the right technologies and provide strong policies and adequate finance to support technology development.</p>
+  </div>
+  <div class="answer" id="q1-1-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">关键是把资源优先投向合适的技术，并提供有力的政策支持和充足的资金，推动技术发展。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">On the other hand, as technologies advance, there could be major potential <button type="button" class="term" data-word="disruptions">disruptions</button> and risks to labor markets, in particular when accompanied with the development of artificial intelligence (AI) and <button type="button" class="term" data-word="automation">automation</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">另一方面，随着技术进步，劳动力市场可能遭遇重大冲击和风险，尤其是在人工智能（AI）和自动化技术同步发展的情况下。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">Therefore, it is crucial to ensure a <button type="button" class="term" data-word="just transition">just transition</button> and that <button type="button" class="term" data-word="vulnerable">vulnerable</button> groups are not left behind.</p>
+  </div>
+  <div class="answer" id="q1-1-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">因此，确保转型公平，让弱势群体也能跟上转型步伐，至关重要。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q1-2" aria-labelledby="heading-1-2">
+<h2 id="heading-1-2">第 1 题（2）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-2-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en"><button type="button" class="term" data-word="facilitating">Facilitating</button> trade and investment is a major task in building the Belt and Road.</p>
+  </div>
+  <div class="answer" id="q1-2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">促进贸易和投资是共建“一带一路”的一项重要任务。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">The participating countries have worked hard to promote trade and investment <button type="button" class="term" data-word="liberalization">liberalization</button> and <button type="button" class="term" data-word="facilitation">facilitation</button>, remove investment and trade barriers and improve the business environment within the region and in all related countries.</p>
+  </div>
+  <div class="answer" id="q1-2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">参与国努力推进贸易和投资自由化、便利化，消除投资与贸易壁垒，改善区域内及各相关国家的营商环境。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">Efforts have been made to build free trade zones, broaden trading areas, improve trade structure, expand areas of mutual investment and industrial cooperation, establish a more balanced, equal and sustainable trading system and develop mutually beneficial economic and trade relations, so as to make the “pie” of cooperation bigger.</p>
+  </div>
+  <div class="answer" id="q1-2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">各方努力建设自由贸易区，拓宽贸易领域，改善贸易结构，扩大相互投资与产业合作的范围，建立更加平衡、平等和可持续的贸易体系，发展互利的经贸关系，把合作的“蛋糕”做大。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">As trade and investment <button type="button" class="term" data-word="liberalization">liberalization</button> and <button type="button" class="term" data-word="facilitation">facilitation</button> are improving, BRI participating countries continue to <button type="button" class="term" data-word="uphold">uphold</button> <button type="button" class="term" data-word="multilateralism">multilateralism</button> and free trade, working hard to create a sound <button type="button" class="term" data-word="institutional">institutional</button> environment for closer economic and trade relations.</p>
+  </div>
+  <div class="answer" id="q1-2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">随着贸易和投资自由化、便利化水平不断提高，共建“一带一路”国家继续维护多边主义和自由贸易，努力为更紧密的经贸往来营造良好的制度环境。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s5">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="en">Trade and investment platforms are playing an increasingly significant role.</p>
+  </div>
+  <div class="answer" id="q1-2-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">贸易和投资平台正发挥越来越重要的作用。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s6">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s6-answer">
+    <span class="label">原文 · 第 6 句</span>
+    <p lang="en">The China International Import <button type="button" class="term" data-word="expo">Expo</button> (CIIE) is the world’s first national-level <button type="button" class="term" data-word="import-themed">import-themed</button> <button type="button" class="term" data-word="expo">expo</button> and has been held for the past five years.</p>
+  </div>
+  <div class="answer" id="q1-2-s6-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">中国国际进口博览会（CIIE）是世界上第一个以进口为主题的国家级博览会，已连续举办五年。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s7">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s7-answer">
+    <span class="label">原文 · 第 7 句</span>
+    <p lang="en">Industrial cooperation are deepening, BRI participating countries have worked hard to <button type="button" class="term" data-word="foster">foster</button> a <button type="button" class="term" data-word="paradigm">paradigm</button> of cooperation based on <button type="button" class="term" data-word="coordinated">coordinated</button> development, mutual benefit and <button type="button" class="term" data-word="win-win">win-win</button> outcomes, which has given a strong boost to upgrading industrial structures and <button type="button" class="term" data-word="optimizing">optimizing</button> industrial chains in the countries involved.</p>
+  </div>
+  <div class="answer" id="q1-2-s7-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">产业合作不断深化。共建“一带一路”国家努力打造协同发展、互利共赢的合作模式，有力推动了有关国家的产业结构升级和产业链优化。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q2" aria-labelledby="heading-2">
+<h2 id="heading-2">第 2 题 汉译英</h2>
+<ol class="pairs">
+<li class="pair" id="q2-s1">
+  <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="zh-CN">中国式现代化是人与自然和谐共生的现代化。</p>
+  </div>
+  <div class="answer" id="q2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Chinese modernization is characterized by <button type="button" class="term" data-word="harmonious coexistence">harmonious coexistence</button> between humanity and nature.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s2">
+  <div class="source" tabindex="0" aria-describedby="q2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="zh-CN">人与自然是生命共同体，无止境地向自然索取甚至破坏自然，必然会遇到大自然的报复。</p>
+  </div>
+  <div class="answer" id="q2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Humanity and nature form a community of life. If we keep taking from nature without limit or even destroy it, nature will <button type="button" class="term" data-word="inevitably">inevitably</button> strike back.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s3">
+  <div class="source" tabindex="0" aria-describedby="q2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="zh-CN">我们坚持可持续发展，坚持节约优先、保护优先、自然恢复为主的方针，要像保护眼睛一样保护自然和生态环境，坚定不移走生产发展、生活富裕、生态良好的文明发展道路，实现中华民族永续发展。</p>
+  </div>
+  <div class="answer" id="q2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">We are committed to sustainable development, giving priority to resource <button type="button" class="term" data-word="conservation">conservation</button> and protection, with natural restoration as the primary approach. We will protect nature and the environment as we protect our own eyes and stay firmly on a path of development that combines greater productivity, <button type="button" class="term" data-word="prosperity">prosperity</button> and a healthy environment, ensuring the lasting development of the Chinese nation.</p>
+  </div>
+</li>
+</ol>
+</section></div>
+  <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
+    <h2 id="vocabulary-heading">高阶词汇</h2>
+    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
+    <details class="glossary"><summary>查看词汇表（27 项）</summary><dl><dt><strong lang="en">automation</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 自动化<span class="term-context">用机器或软件自动执行任务。</span></dd>
+<dt><strong lang="en">conservation</strong><span class="term-category">六级词</span></dt>
+<dd>n. 节约，保护<span class="term-context">resource conservation 指节约资源。</span></dd>
+<dt><strong lang="en">coordinated</strong><span class="term-category">四级外补充 · 原形 coordinate</span></dt>
+<dd>adj. 协调的，协同的<span class="term-context">coordinated development 指协同发展。</span></dd>
+<dt><strong lang="en">disruptions</strong><span class="term-category">四级外补充 · 原形 disruption</span></dt>
+<dd>n. 冲击，扰乱<span class="term-context">指技术变化对既有就业和市场格局造成干扰。</span></dd>
+<dt><strong lang="en">estate</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 房地产业，房地产<span class="term-context">保留题面用词，译文据上下文理解。</span></dd>
+<dt><strong lang="en">Expo</strong><span class="term-category">四级外补充 · 原形 expo</span></dt>
+<dd>n. 博览会<span class="term-context">这里是中国国际进口博览会名称及其类型。</span></dd>
+<dt><strong lang="en">Facilitating</strong><span class="term-category">四级外补充 · 原形 facilitate</span></dt>
+<dd>v./n. 促进，便利化<span class="term-context">指通过简化程序等措施便利贸易和投资。</span></dd>
+<dt><strong lang="en">facilitation</strong><span class="term-category">四级外补充 · 原形 facilitate</span></dt>
+<dd>v./n. 促进，便利化<span class="term-context">指通过简化程序等措施便利贸易和投资。</span></dd>
+<dt><strong lang="en">fade out</strong><span class="term-category">四级外补充</span></dt>
+<dd>v. phr. 逐渐减弱，淡出<span class="term-context">指原有的经济增长动力变弱。</span></dd>
+<dt><strong lang="en">foster</strong><span class="term-category">六级词</span></dt>
+<dd>v. 促进，培育<span class="term-context">这里指逐步形成合作模式。</span></dd>
+<dt><strong lang="en">globalization</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 全球化<span class="term-context">指世界各经济体的联系日趋紧密。</span></dd>
+<dt><strong lang="en">growth drivers</strong><span class="term-category">四级外补充 · 原形 growth driver</span></dt>
+<dd>n. phr. 增长动力<span class="term-context">拉动经济发展的因素。</span></dd>
+<dt><strong lang="en">harmonious coexistence</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. phr. 和谐共生<span class="term-context">指人与自然相互依存地共同发展。</span></dd>
+<dt><strong lang="en">import-themed</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 以进口为主题的<span class="term-context">theme 加 -ed 表示“以……为主题的”。</span></dd>
+<dt><strong lang="en">inevitably</strong><span class="term-category">四级外补充</span></dt>
+<dd>adv. 不可避免地<span class="term-context">强调破坏自然必然带来后果。</span></dd>
+<dt><strong lang="en">institutional</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 制度的<span class="term-context">institutional environment 指制度和规则形成的环境。</span></dd>
+<dt><strong lang="en">just transition</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. phr. 公正转型<span class="term-context">强调转型的成本与收益应公平分配。</span></dd>
+<dt><strong lang="en">liberalization</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 自由化<span class="term-context">trade liberalization 指放宽对贸易的限制。</span></dd>
+<dt><strong lang="en">multilateralism</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 多边主义<span class="term-context">强调多个国家通过规则或制度开展合作。</span></dd>
+<dt><strong lang="en">optimizing</strong><span class="term-category">四级外补充 · 原形 optimize</span></dt>
+<dd>v. 优化<span class="term-context">这里指改进产业链，提高配置效率。</span></dd>
+<dt><strong lang="en">paradigm</strong><span class="term-category">六级词</span></dt>
+<dd>n. 模式，范式<span class="term-context">a paradigm of cooperation 指一套合作模式。</span></dd>
+<dt><strong lang="en">prioritize</strong><span class="term-category">四级外补充</span></dt>
+<dd>v. 优先考虑<span class="term-context">指出应当先支持哪些技术。</span></dd>
+<dt><strong lang="en">prosperity</strong><span class="term-category">六级词</span></dt>
+<dd>n. 繁荣，富裕<span class="term-context">在这里同生产发展和健康生态并列。</span></dd>
+<dt><strong lang="en">spur</strong><span class="term-category">四级外补充</span></dt>
+<dd>v. 刺激，推动<span class="term-context">spur innovation 表示激发创新。</span></dd>
+<dt><strong lang="en">uphold</strong><span class="term-category">六级词</span></dt>
+<dd>v. 维护，坚持<span class="term-context">常接原则、规则或制度。</span></dd>
+<dt><strong lang="en">vulnerable</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 脆弱的，容易受到冲击的<span class="term-context">指转型中容易受影响的群体。</span></dd>
+<dt><strong lang="en">win-win</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 双方或多方受益的<span class="term-context">win-win outcomes 指共赢成果。</span></dd></dl></details>
+  </section>
+  <footer>题面据教材校录，参考译文按句编写。</footer>
+</main>
+<div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
+<script id="word-definitions" type="application/json">{"spur": {"heading": "v. 刺激，推动", "note": "spur innovation 表示激发创新。", "category": "四级外补充"}, "growth drivers": {"heading": "n. phr. 增长动力", "note": "拉动经济发展的因素。", "category": "四级外补充"}, "estate": {"heading": "n. 房地产业，房地产", "note": "保留题面用词，译文据上下文理解。", "category": "四级外补充"}, "globalization": {"heading": "n. 全球化", "note": "指世界各经济体的联系日趋紧密。", "category": "四级外补充"}, "fade out": {"heading": "v. phr. 逐渐减弱，淡出", "note": "指原有的经济增长动力变弱。", "category": "四级外补充"}, "prioritize": {"heading": "v. 优先考虑", "note": "指出应当先支持哪些技术。", "category": "四级外补充"}, "disruptions": {"heading": "n. 冲击，扰乱", "note": "指技术变化对既有就业和市场格局造成干扰。", "category": "四级外补充"}, "automation": {"heading": "n. 自动化", "note": "用机器或软件自动执行任务。", "category": "四级外补充"}, "just transition": {"heading": "n. phr. 公正转型", "note": "强调转型的成本与收益应公平分配。", "category": "四级外补充"}, "vulnerable": {"heading": "adj. 脆弱的，容易受到冲击的", "note": "指转型中容易受影响的群体。", "category": "四级外补充"}, "facilitating": {"heading": "v./n. 促进，便利化", "note": "指通过简化程序等措施便利贸易和投资。", "category": "四级外补充"}, "facilitation": {"heading": "v./n. 促进，便利化", "note": "指通过简化程序等措施便利贸易和投资。", "category": "四级外补充"}, "liberalization": {"heading": "n. 自由化", "note": "trade liberalization 指放宽对贸易的限制。", "category": "四级外补充"}, "multilateralism": {"heading": "n. 多边主义", "note": "强调多个国家通过规则或制度开展合作。", "category": "四级外补充"}, "uphold": {"heading": "v. 维护，坚持", "note": "常接原则、规则或制度。", "category": "六级词"}, "institutional": {"heading": "adj. 制度的", "note": "institutional environment 指制度和规则形成的环境。", "category": "四级外补充"}, "expo": {"heading": "n. 博览会", "note": "这里是中国国际进口博览会名称及其类型。", "category": "四级外补充"}, "import-themed": {"heading": "adj. 以进口为主题的", "note": "theme 加 -ed 表示“以……为主题的”。", "category": "四级外补充"}, "foster": {"heading": "v. 促进，培育", "note": "这里指逐步形成合作模式。", "category": "六级词"}, "paradigm": {"heading": "n. 模式，范式", "note": "a paradigm of cooperation 指一套合作模式。", "category": "六级词"}, "coordinated": {"heading": "adj. 协调的，协同的", "note": "coordinated development 指协同发展。", "category": "四级外补充"}, "win-win": {"heading": "adj. 双方或多方受益的", "note": "win-win outcomes 指共赢成果。", "category": "四级外补充"}, "optimizing": {"heading": "v. 优化", "note": "这里指改进产业链，提高配置效率。", "category": "四级外补充"}, "harmonious coexistence": {"heading": "n. phr. 和谐共生", "note": "指人与自然相互依存地共同发展。", "category": "四级外补充"}, "inevitably": {"heading": "adv. 不可避免地", "note": "强调破坏自然必然带来后果。", "category": "四级外补充"}, "conservation": {"heading": "n. 节约，保护", "note": "resource conservation 指节约资源。", "category": "六级词"}, "prosperity": {"heading": "n. 繁荣，富裕", "note": "在这里同生产发展和健康生态并列。", "category": "六级词"}}</script>
+<script>
+const button = document.getElementById("toggle-answers");
+const exercises = document.getElementById("exercises");
+const answers = [...exercises.querySelectorAll(".answer")];
+let selectedPair = null;
+const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
+const tip = document.getElementById("word-tooltip");
+let activeWord = null;
+
+function hideWord() {
+  if (activeWord) activeWord.removeAttribute("aria-describedby");
+  activeWord = null;
+  tip.hidden = true;
+}
+
+function showWord(word) {
+  if (activeWord === word) return;
+  hideWord();
+  const entry = definitions[word.dataset.word];
+  if (!entry) return;
+  activeWord = word;
+  tip.querySelector("strong").textContent = `${word.textContent} · ${entry.heading}`;
+  tip.querySelector("p").textContent = `${entry.category} · ${entry.note}`;
+  tip.hidden = false;
+  word.setAttribute("aria-describedby", tip.id);
+  const rect = word.getBoundingClientRect();
+  const left = Math.min(Math.max(12, rect.left), innerWidth - tip.offsetWidth - 12);
+  const top = rect.bottom + tip.offsetHeight + 18 <= innerHeight ? rect.bottom + 6 : rect.top - tip.offsetHeight - 6;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${Math.max(6, top)}px`;
+}
+
+exercises.querySelectorAll(".term").forEach(word => {
+  word.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showWord(word); });
+  word.addEventListener("pointerleave", () => { if (activeWord === word && document.activeElement !== word) hideWord(); });
+  word.addEventListener("focus", () => showWord(word));
+  word.addEventListener("blur", () => { if (activeWord === word) hideWord(); });
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideWord(); });
+window.addEventListener("scroll", hideWord, { passive: true });
+window.addEventListener("resize", hideWord);
+
+button.addEventListener("click", () => {
+  hideWord();
+  const show = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(show));
+  for (const answer of answers) {
+    answer.hidden = !show;
+    const source = answer.previousElementSibling;
+    if (show) source.setAttribute("aria-describedby", answer.id);
+    else source.removeAttribute("aria-describedby");
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const word = event.target.closest(".term");
+  if (word) showWord(word);
+  else hideWord();
+  const source = event.target.closest(".source");
+  if (selectedPair) selectedPair.classList.remove("is-selected");
+  selectedPair = source ? source.parentElement : null;
+  if (selectedPair) selectedPair.classList.add("is-selected");
+});
+</script>
+</body></html>

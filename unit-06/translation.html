@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U6 翻译作业 · 逐句对照</title>
+<style>
+:root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.wrap { max-width: 860px; margin: auto; padding-inline: clamp(16px, 4vw, 30px); }
+header { background: #f5f1ea; border-bottom: 1px solid var(--line); padding-block: 29px 23px; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 600 14px/1.5 system-ui, sans-serif; }
+a { color: var(--brand); text-underline-offset: .18em; }
+h1 { font-size: clamp(27px, 5vw, 36px); margin: 11px 0 2px; line-height: 1.25; }
+.meta { color: var(--muted); margin: 0; font-size: 14px; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding-block: 9px; font: 600 13px/1.5 system-ui, sans-serif; }
+.actions a, #toggle-answers { padding: 5px 8px; border-radius: 5px; }
+.actions a { text-decoration: none; }
+.actions a:hover { background: #f0e6dc; }
+#toggle-answers { margin-left: auto; background: var(--brand); color: white; border: 1px solid var(--brand); font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+main.wrap { padding-block: 17px 38px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+section { scroll-margin-top: 94px; margin-top: 26px; }
+h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
+.pairs { margin: 0; padding: 0; list-style: none; }
+.pair { overflow: visible; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; scroll-margin-top: 94px; }
+.pair.new-paragraph { margin-top: 21px; }
+.source, .answer { padding: 11px 16px; }
+.source { cursor: pointer; border-radius: 8px; }
+.answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.pair:has(.source:hover) .answer, .pair:has(.source:focus-within) .answer, .pair.is-selected .answer { background: #fff0b6; }
+.label { display: block; color: var(--muted); font: 650 12px/1.5 system-ui, sans-serif; margin-bottom: 3px; }
+.pair p { margin: 0; }
+.term { display: inline; background: transparent; color: var(--brand); border: 0; padding: 0; font: inherit; font-weight: 650; text-decoration: underline dotted; text-underline-offset: .18em; cursor: help; }
+.term:hover, .term[aria-describedby] { background: #f4e4d6; }
+#word-tooltip { position: fixed; z-index: 3; width: max-content; max-width: min(340px, calc(100vw - 24px)); pointer-events: none; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; box-shadow: 0 5px 19px #3e2d2429; font: 14px/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+#word-tooltip strong { display: block; color: var(--brand); }
+#word-tooltip p { margin: 3px 0 0; }
+.vocabulary h2 { margin-bottom: 4px; }
+.glossary { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.glossary summary { padding: 10px 14px; cursor: pointer; color: var(--brand); font-weight: 650; }
+.glossary dl { margin: 0; padding: 0 14px 5px; }
+.glossary dt { border-top: 1px solid var(--line); padding-top: 8px; }
+.glossary dd { margin: 0 0 9px; }
+.term-category, .term-context { display: block; color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
+@media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
+@media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+</style>
+</head><body>
+<header><div class="wrap">
+  <nav class="breadcrumb" aria-label="站点导航"><a href="../index.html">单元导航</a><a href="index.html">U6 Text A</a></nav>
+  <h1>U6 翻译作业</h1>
+  <p class="meta">Translation · 教材第 92–93 页</p>
+</div></header>
+<nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
+  <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
+  <a href="#vocabulary">高阶词汇</a>
+  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+</div></nav>
+<main class="wrap">
+  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <div id="exercises">
+<section id="q1-1" aria-labelledby="heading-1-1">
+<h2 id="heading-1-1">第 1 题（1）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-1-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">Almost everything about emotions is cultural: what we call them, how we think about them and how we regulate them.</p>
+  </div>
+  <div class="answer" id="q1-1-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">情绪的方方面面几乎都受文化影响，包括我们如何称呼、理解和调节情绪。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">We learn about emotions not only from observation but also from how others respond to us when we have certain emotions.</p>
+  </div>
+  <div class="answer" id="q1-1-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">我们既通过观察来认识情绪，也从自己产生某些情绪时他人的反应中学习。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">We learn <button type="button" class="term" data-word="prescriptive">prescriptive</button> norms that include rules about when to have what emotions.</p>
+  </div>
+  <div class="answer" id="q1-1-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">我们还会习得一些规定性的规范，包括在什么情境下应该产生什么情绪。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">It’s clear from the infant and child literature that we learn a lot about our emotions from our interactions with our <button type="button" class="term" data-word="caregivers">caregivers</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">关于婴幼儿和儿童的研究表明，我们在与照护者的互动中对自身情绪有了许多了解。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s5">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="en">But social learning continues in <button type="button" class="term" data-word="adulthood">adulthood</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">这种社会性学习在成年后仍会继续。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q1-2" aria-labelledby="heading-1-2">
+<h2 id="heading-1-2">第 1 题（2）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-2-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">Culture is that which shapes us; it shapes our identity and influences our behavior.</p>
+  </div>
+  <div class="answer" id="q1-2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">文化塑造了我们及我们的身份认同，也影响着我们的行为。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">Culture is our “way of being”—more specifically, it refers to the shared language, beliefs, values, norms, behavior and material objects that are passed down from one generation to the next.</p>
+  </div>
+  <div class="answer" id="q1-2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">文化是我们的“生活方式”，具体来说，是一代代传承下来的共同语言、信念、价值观、规范、行为和物质事物。</p>
+  </div>
+</li>
+<li class="pair new-paragraph" id="q1-2-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en"><button type="button" class="term" data-word="multiculturalism">Multiculturalism</button> is defined as “a system of beliefs and behavior that recognizes and respects the presence of all diverse groups in an organization or society, acknowledges and values their <button type="button" class="term" data-word="socio-cultural">socio-cultural</button> differences and encourages and enables their continued contribution within an <button type="button" class="term" data-word="inclusive">inclusive</button> cultural context which <button type="button" class="term" data-word="empowers">empowers</button> all within the organization or society”.</p>
+  </div>
+  <div class="answer" id="q1-2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">多元文化主义被定义为“一套信念与行为体系，它承认并尊重组织或社会中各类群体的存在，认可并重视他们的社会文化差异，鼓励并支持他们在包容的文化环境中持续作出贡献，使组织或社会中的每个人都能发挥自身作用”。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q2" aria-labelledby="heading-2">
+<h2 id="heading-2">第 2 题 汉译英</h2>
+<ol class="pairs">
+<li class="pair" id="q2-s1">
+  <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="zh-CN">物质文明和精神文明相协调是对中华文明的传承弘扬，也是对实践的探索及经验的总结。</p>
+  </div>
+  <div class="answer" id="q2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Keeping material and <button type="button" class="term" data-word="cultural-ethical">cultural-ethical</button> advancement in balance <button type="button" class="term" data-word="carries forward">carries forward</button> Chinese civilization and draws on what has been explored and learned in practice.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s2">
+  <div class="source" tabindex="0" aria-describedby="q2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="zh-CN">中国人民勤劳、勇敢、善良，守仁义、尊道德、尚和合、讲诚信，秉持“己欲立而立人，己欲达而达人”的原则，倡导“同舟共济，守望相助”的理念，发扬“大爱无疆，团结协作”的精神，在创造了丰厚的物质文明的同时，也创造了丰富的精神文明。</p>
+  </div>
+  <div class="answer" id="q2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">The Chinese people are hardworking, courageous and kind, <button type="button" class="term" data-word="uphold">uphold</button> <button type="button" class="term" data-word="benevolence">benevolence</button> and <button type="button" class="term" data-word="righteousness">righteousness</button>, value morality and harmony, and act with <button type="button" class="term" data-word="integrity">integrity</button>. They follow the principle that those who wish to establish themselves should help others do the same and that those who wish to succeed should help others succeed. They stand together and support one another through hardship, and show <button type="button" class="term" data-word="boundless">boundless</button> <button type="button" class="term" data-word="compassion">compassion</button>, <button type="button" class="term" data-word="solidarity">solidarity</button> and cooperation. In doing so, they have built both a thriving material civilization and a rich cultural and ethical life.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s3">
+  <div class="source" tabindex="0" aria-describedby="q2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="zh-CN">几千年来，中华民族伟大的民族精神薪火相传、生生不息，成为中国人民的血脉和灵魂。</p>
+  </div>
+  <div class="answer" id="q2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">For thousands of years, this spirit has been passed down from generation to generation and has endured, becoming part of the very <button type="button" class="term" data-word="lifeblood">lifeblood</button> and soul of the Chinese people.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s4">
+  <div class="source" tabindex="0" aria-describedby="q2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="zh-CN">中国共产党传承中华民族优秀传统文化，推动其创造性转化、创新性发展，不断推进中华民族现代文明建设。</p>
+  </div>
+  <div class="answer" id="q2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">The Communist Party of China <button type="button" class="term" data-word="carries forward">carries forward</button> the best of traditional Chinese culture, promotes its creative transformation and innovative development, and continues to build a modern Chinese civilization.</p>
+  </div>
+</li>
+</ol>
+</section></div>
+  <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
+    <h2 id="vocabulary-heading">高阶词汇</h2>
+    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
+    <details class="glossary"><summary>查看词汇表（17 项）</summary><dl><dt><strong lang="en">adulthood</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 成年期<span class="term-context">in adulthood 指进入成年之后。</span></dd>
+<dt><strong lang="en">benevolence</strong><span class="term-category">六级词</span></dt>
+<dd>n. 仁爱，仁德<span class="term-context">uphold benevolence 对应“守仁”。</span></dd>
+<dt><strong lang="en">boundless</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 无边无际的<span class="term-context">boundless compassion 对应“大爱无疆”。</span></dd>
+<dt><strong lang="en">caregivers</strong><span class="term-category">四级外补充 · 原形 caregiver</span></dt>
+<dd>n. 照护者<span class="term-context">如照顾儿童的父母或其他监护人。</span></dd>
+<dt><strong lang="en">carries forward</strong><span class="term-category">四级外补充 · 原形 carry forward</span></dt>
+<dd>v. phr. 传承并发扬<span class="term-context">指延续中华文明或优秀文化传统。</span></dd>
+<dt><strong lang="en">compassion</strong><span class="term-category">六级词</span></dt>
+<dd>n. 同情，关爱<span class="term-context">在文中指对他人广泛而深切的关怀。</span></dd>
+<dt><strong lang="en">cultural-ethical</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 文化与道德的<span class="term-context">cultural-ethical advancement 对应“精神文明建设”。</span></dd>
+<dt><strong lang="en">empowers</strong><span class="term-category">四级外补充 · 原形 empower</span></dt>
+<dd>v. 赋予能力或权力<span class="term-context">在文中指使参与者能够发挥作用。</span></dd>
+<dt><strong lang="en">inclusive</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 包容的<span class="term-context">指允许不同群体持续参与的环境。</span></dd>
+<dt><strong lang="en">integrity</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 诚信，正直<span class="term-context">act with integrity 指诚实守信。</span></dd>
+<dt><strong lang="en">lifeblood</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 命脉，血脉<span class="term-context">比喻不可缺少的核心组成部分。</span></dd>
+<dt><strong lang="en">Multiculturalism</strong><span class="term-category">四级外补充 · 原形 multiculturalism</span></dt>
+<dd>n. 多元文化主义<span class="term-context">承认并尊重多种文化并存。</span></dd>
+<dt><strong lang="en">prescriptive</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 规定性的<span class="term-context">强调在特定情境下应如何感受或行事。</span></dd>
+<dt><strong lang="en">righteousness</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 正义，道义<span class="term-context">与 benevolence 组合对应“仁义”。</span></dd>
+<dt><strong lang="en">socio-cultural</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 社会文化的<span class="term-context">socio- 表示与社会有关。</span></dd>
+<dt><strong lang="en">solidarity</strong><span class="term-category">六级词</span></dt>
+<dd>n. 团结，休戚与共<span class="term-context">强调成员之间相互支持。</span></dd>
+<dt><strong lang="en">uphold</strong><span class="term-category">六级词</span></dt>
+<dd>v. 秉持，维护<span class="term-context">与传统美德搭配。</span></dd></dl></details>
+  </section>
+  <footer>题面据教材校录，参考译文按句编写。</footer>
+</main>
+<div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
+<script id="word-definitions" type="application/json">{"prescriptive": {"heading": "adj. 规定性的", "note": "强调在特定情境下应如何感受或行事。", "category": "四级外补充"}, "caregivers": {"heading": "n. 照护者", "note": "如照顾儿童的父母或其他监护人。", "category": "四级外补充"}, "adulthood": {"heading": "n. 成年期", "note": "in adulthood 指进入成年之后。", "category": "四级外补充"}, "multiculturalism": {"heading": "n. 多元文化主义", "note": "承认并尊重多种文化并存。", "category": "四级外补充"}, "socio-cultural": {"heading": "adj. 社会文化的", "note": "socio- 表示与社会有关。", "category": "四级外补充"}, "inclusive": {"heading": "adj. 包容的", "note": "指允许不同群体持续参与的环境。", "category": "四级外补充"}, "empowers": {"heading": "v. 赋予能力或权力", "note": "在文中指使参与者能够发挥作用。", "category": "四级外补充"}, "cultural-ethical": {"heading": "adj. 文化与道德的", "note": "cultural-ethical advancement 对应“精神文明建设”。", "category": "四级外补充"}, "uphold": {"heading": "v. 秉持，维护", "note": "与传统美德搭配。", "category": "六级词"}, "benevolence": {"heading": "n. 仁爱，仁德", "note": "uphold benevolence 对应“守仁”。", "category": "六级词"}, "righteousness": {"heading": "n. 正义，道义", "note": "与 benevolence 组合对应“仁义”。", "category": "四级外补充"}, "integrity": {"heading": "n. 诚信，正直", "note": "act with integrity 指诚实守信。", "category": "四级外补充"}, "boundless": {"heading": "adj. 无边无际的", "note": "boundless compassion 对应“大爱无疆”。", "category": "四级外补充"}, "compassion": {"heading": "n. 同情，关爱", "note": "在文中指对他人广泛而深切的关怀。", "category": "六级词"}, "solidarity": {"heading": "n. 团结，休戚与共", "note": "强调成员之间相互支持。", "category": "六级词"}, "lifeblood": {"heading": "n. 命脉，血脉", "note": "比喻不可缺少的核心组成部分。", "category": "四级外补充"}, "carries forward": {"heading": "v. phr. 传承并发扬", "note": "指延续中华文明或优秀文化传统。", "category": "四级外补充"}}</script>
+<script>
+const button = document.getElementById("toggle-answers");
+const exercises = document.getElementById("exercises");
+const answers = [...exercises.querySelectorAll(".answer")];
+let selectedPair = null;
+const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
+const tip = document.getElementById("word-tooltip");
+let activeWord = null;
+
+function hideWord() {
+  if (activeWord) activeWord.removeAttribute("aria-describedby");
+  activeWord = null;
+  tip.hidden = true;
+}
+
+function showWord(word) {
+  if (activeWord === word) return;
+  hideWord();
+  const entry = definitions[word.dataset.word];
+  if (!entry) return;
+  activeWord = word;
+  tip.querySelector("strong").textContent = `${word.textContent} · ${entry.heading}`;
+  tip.querySelector("p").textContent = `${entry.category} · ${entry.note}`;
+  tip.hidden = false;
+  word.setAttribute("aria-describedby", tip.id);
+  const rect = word.getBoundingClientRect();
+  const left = Math.min(Math.max(12, rect.left), innerWidth - tip.offsetWidth - 12);
+  const top = rect.bottom + tip.offsetHeight + 18 <= innerHeight ? rect.bottom + 6 : rect.top - tip.offsetHeight - 6;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${Math.max(6, top)}px`;
+}
+
+exercises.querySelectorAll(".term").forEach(word => {
+  word.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showWord(word); });
+  word.addEventListener("pointerleave", () => { if (activeWord === word && document.activeElement !== word) hideWord(); });
+  word.addEventListener("focus", () => showWord(word));
+  word.addEventListener("blur", () => { if (activeWord === word) hideWord(); });
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideWord(); });
+window.addEventListener("scroll", hideWord, { passive: true });
+window.addEventListener("resize", hideWord);
+
+button.addEventListener("click", () => {
+  hideWord();
+  const show = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(show));
+  for (const answer of answers) {
+    answer.hidden = !show;
+    const source = answer.previousElementSibling;
+    if (show) source.setAttribute("aria-describedby", answer.id);
+    else source.removeAttribute("aria-describedby");
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const word = event.target.closest(".term");
+  if (word) showWord(word);
+  else hideWord();
+  const source = event.target.closest(".source");
+  if (selectedPair) selectedPair.classList.remove("is-selected");
+  selectedPair = source ? source.parentElement : null;
+  if (selectedPair) selectedPair.classList.add("is-selected");
+});
+</script>
+</body></html>

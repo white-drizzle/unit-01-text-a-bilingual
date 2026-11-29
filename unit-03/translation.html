@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3 翻译作业 · 逐句对照</title>
+<style>
+:root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.wrap { max-width: 860px; margin: auto; padding-inline: clamp(16px, 4vw, 30px); }
+header { background: #f5f1ea; border-bottom: 1px solid var(--line); padding-block: 29px 23px; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 600 14px/1.5 system-ui, sans-serif; }
+a { color: var(--brand); text-underline-offset: .18em; }
+h1 { font-size: clamp(27px, 5vw, 36px); margin: 11px 0 2px; line-height: 1.25; }
+.meta { color: var(--muted); margin: 0; font-size: 14px; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding-block: 9px; font: 600 13px/1.5 system-ui, sans-serif; }
+.actions a, #toggle-answers { padding: 5px 8px; border-radius: 5px; }
+.actions a { text-decoration: none; }
+.actions a:hover { background: #f0e6dc; }
+#toggle-answers { margin-left: auto; background: var(--brand); color: white; border: 1px solid var(--brand); font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+main.wrap { padding-block: 17px 38px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+section { scroll-margin-top: 94px; margin-top: 26px; }
+h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
+.pairs { margin: 0; padding: 0; list-style: none; }
+.pair { overflow: visible; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; scroll-margin-top: 94px; }
+.pair.new-paragraph { margin-top: 21px; }
+.source, .answer { padding: 11px 16px; }
+.source { cursor: pointer; border-radius: 8px; }
+.answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.pair:has(.source:hover) .answer, .pair:has(.source:focus-within) .answer, .pair.is-selected .answer { background: #fff0b6; }
+.label { display: block; color: var(--muted); font: 650 12px/1.5 system-ui, sans-serif; margin-bottom: 3px; }
+.pair p { margin: 0; }
+.term { display: inline; background: transparent; color: var(--brand); border: 0; padding: 0; font: inherit; font-weight: 650; text-decoration: underline dotted; text-underline-offset: .18em; cursor: help; }
+.term:hover, .term[aria-describedby] { background: #f4e4d6; }
+#word-tooltip { position: fixed; z-index: 3; width: max-content; max-width: min(340px, calc(100vw - 24px)); pointer-events: none; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; box-shadow: 0 5px 19px #3e2d2429; font: 14px/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+#word-tooltip strong { display: block; color: var(--brand); }
+#word-tooltip p { margin: 3px 0 0; }
+.vocabulary h2 { margin-bottom: 4px; }
+.glossary { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.glossary summary { padding: 10px 14px; cursor: pointer; color: var(--brand); font-weight: 650; }
+.glossary dl { margin: 0; padding: 0 14px 5px; }
+.glossary dt { border-top: 1px solid var(--line); padding-top: 8px; }
+.glossary dd { margin: 0 0 9px; }
+.term-category, .term-context { display: block; color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
+@media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
+@media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+</style>
+</head><body>
+<header><div class="wrap">
+  <nav class="breadcrumb" aria-label="站点导航"><a href="../index.html">单元导航</a><a href="index.html">U3 Text A</a></nav>
+  <h1>U3 翻译作业</h1>
+  <p class="meta">Translation · 教材第 46–47 页</p>
+</div></header>
+<nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
+  <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
+  <a href="#vocabulary">高阶词汇</a>
+  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+</div></nav>
+<main class="wrap">
+  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <div id="exercises">
+<section id="q1-1" aria-labelledby="heading-1-1">
+<h2 id="heading-1-1">第 A 题（1）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-1-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">Within a span of about 40 years, China has <button type="button" class="term" data-word="lifted about 800 million people out of absolute poverty">lifted about 800 million people out of absolute poverty</button> and become the second-largest economy in the world.</p>
+  </div>
+  <div class="answer" id="q1-1-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">在大约40年的时间里，中国使约8亿人摆脱了绝对贫困，并成为世界第二大经济体。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">In 1980, China’s <button type="button" class="term" data-word="per capita">per capita</button> GDP was $194.80—10% of Brazil ($1,947.28) and 73% of India ($266.58).</p>
+  </div>
+  <div class="answer" id="q1-1-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">1980年，中国人均国内生产总值为194.80美元，相当于巴西（1,947.28美元）的10%和印度（266.58美元）的73%。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">But thanks to years of good economic management and rapid growth, its <button type="button" class="term" data-word="per capita">per capita</button> GDP increased by more than 52 times, reaching $10,216.6 in 2019—nearly 4.87 times of India’s ($2,099.60) and 1.17 times of Brazil’s ($8,717.20) according to World Bank data.</p>
+  </div>
+  <div class="answer" id="q1-1-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">但得益于多年来良好的经济管理和快速增长，中国人均国内生产总值增至原先的52倍以上，2019年达到10,216.6美元。据世界银行数据，这接近印度（2,099.60美元）的4.87倍，是巴西（8,717.20美元）的1.17倍。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q1-2" aria-labelledby="heading-1-2">
+<h2 id="heading-1-2">第 A 题（2）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-2-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">The Chinese nation has a long history, with <button type="button" class="term" data-word="diligent">diligent</button> and intelligent people and a splendid civilization.</p>
+  </div>
+  <div class="answer" id="q1-2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">中华民族历史悠久，人民勤劳智慧，创造了灿烂的文明。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">For thousands of years, eliminating poverty has been the <button type="button" class="term" data-word="persistent">persistent</button> goal of the Chinese people.</p>
+  </div>
+  <div class="answer" id="q1-2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">几千年来，消除贫困一直是中国人民不懈追求的目标。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">From the mid-19th century, foreign <button type="button" class="term" data-word="aggression">aggression</button> and the <button type="button" class="term" data-word="decadence">decadence</button> of the Qing Dynasty reduced China to a <button type="button" class="term" data-word="semi-colonial">semi-colonial</button>, <button type="button" class="term" data-word="semi-feudal">semi-feudal</button> society and hundreds of millions of its people were <button type="button" class="term" data-word="plunged into">plunged into</button> poverty, even extreme poverty.</p>
+  </div>
+  <div class="answer" id="q1-2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">从19世纪中叶起，外国侵略和清朝腐朽使中国沦为半殖民地半封建社会，数以亿计的中国人陷入贫困，甚至陷入极端贫困。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">But the Chinese people have fought with <button type="button" class="term" data-word="fortitude">fortitude</button> to realize their dream—economic <button type="button" class="term" data-word="prosperity">prosperity</button>, national <button type="button" class="term" data-word="rejuvenation">rejuvenation</button> and a happy and better life.</p>
+  </div>
+  <div class="answer" id="q1-2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">但中国人民始终坚韧奋斗，力求实现经济繁荣、民族复兴和幸福美好生活的梦想。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q2" aria-labelledby="heading-2">
+<h2 id="heading-2">第 B 题 汉译英</h2>
+<ol class="pairs">
+<li class="pair" id="q2-s1">
+  <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="zh-CN">1999年，中共中央召开全国扶贫开发工作会议，对如何实施好扶贫攻坚工作进行了部署。</p>
+  </div>
+  <div class="answer" id="q2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">In 1999, the CPC Central Committee <button type="button" class="term" data-word="convened">convened</button> a national conference on poverty <button type="button" class="term" data-word="alleviation">alleviation</button> and development and <button type="button" class="term" data-word="laid out">laid out</button> how to carry out the poverty <button type="button" class="term" data-word="alleviation">alleviation</button> campaign effectively.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s2">
+  <div class="source" tabindex="0" aria-describedby="q2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="zh-CN">2001年，国务院再次召开扶贫工作会议，发布了《中国农村扶贫开发纲要（2001—2010年）》。</p>
+  </div>
+  <div class="answer" id="q2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">In 2001, the State Council <button type="button" class="term" data-word="convened">convened</button> another conference on poverty <button type="button" class="term" data-word="alleviation">alleviation</button> and issued the Outline for Poverty <button type="button" class="term" data-word="alleviation">Alleviation</button> and Development in China’s Rural Areas (2001–2010).</p>
+  </div>
+</li>
+<li class="pair" id="q2-s3">
+  <div class="source" tabindex="0" aria-describedby="q2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="zh-CN">在中国扶贫工作已经取得初步进展的基础上，扶贫攻坚工作继续推进。</p>
+  </div>
+  <div class="answer" id="q2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Building on the initial progress already made, China continued to advance its poverty <button type="button" class="term" data-word="alleviation">alleviation</button> campaign.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s4">
+  <div class="source" tabindex="0" aria-describedby="q2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="zh-CN">到2000年底，按照当时的扶贫标准，农村贫困人口减少到3 209万人，贫困发生率下降到3.5%。</p>
+  </div>
+  <div class="answer" id="q2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">By the end of 2000, under the poverty standard in force at the time, the rural population living in poverty had fallen to 32.09 million and the poverty <button type="button" class="term" data-word="incidence rate">incidence rate</button> to 3.5 percent.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s5">
+  <div class="source" tabindex="0" aria-describedby="q2-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="zh-CN">过去40年来，中国在消除贫困方面取得了重大进展。</p>
+  </div>
+  <div class="answer" id="q2-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Over the past 40 years, China has made <button type="button" class="term" data-word="substantial">substantial</button> progress in <button type="button" class="term" data-word="eradicating">eradicating</button> poverty.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s6">
+  <div class="source" tabindex="0" aria-describedby="q2-s6-answer">
+    <span class="label">原文 · 第 6 句</span>
+    <p lang="zh-CN">按照现行标准，农村贫困人口减少了7.399亿人。</p>
+  </div>
+  <div class="answer" id="q2-s6-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Under the current standard, the rural population living in poverty has decreased by 739.9 million.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s7">
+  <div class="source" tabindex="0" aria-describedby="q2-s7-answer">
+    <span class="label">原文 · 第 7 句</span>
+    <p lang="zh-CN">中国对世界减贫的贡献超过70%。</p>
+  </div>
+  <div class="answer" id="q2-s7-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">China has accounted for more than 70 percent of global poverty reduction.</p>
+  </div>
+</li>
+</ol>
+</section></div>
+  <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
+    <h2 id="vocabulary-heading">高阶词汇</h2>
+    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
+    <details class="glossary"><summary>查看词汇表（18 项）</summary><dl><dt><strong lang="en">aggression</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 侵略<span class="term-context">foreign aggression 指外来侵略。</span></dd>
+<dt><strong lang="en">alleviation</strong><span class="term-category">六级词</span></dt>
+<dd>n. 减轻，缓解<span class="term-context">poverty alleviation 为“减贫、扶贫”。</span></dd>
+<dt><strong lang="en">convened</strong><span class="term-category">六级词 · 原形 convene</span></dt>
+<dd>v. 召集，召开<span class="term-context">常接 meeting 或 conference。</span></dd>
+<dt><strong lang="en">decadence</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 腐朽，衰败<span class="term-context">指清朝内部的腐朽与衰落。</span></dd>
+<dt><strong lang="en">diligent</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 勤劳的，勤勉的<span class="term-context">描写人民努力、勤恳。</span></dd>
+<dt><strong lang="en">eradicating</strong><span class="term-category">六级词 · 原形 eradicate</span></dt>
+<dd>v. 根除，彻底消除<span class="term-context">eradicating poverty 表示消除贫困。</span></dd>
+<dt><strong lang="en">fortitude</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 坚韧，坚毅<span class="term-context">fought with fortitude 指以坚忍的精神作斗争。</span></dd>
+<dt><strong lang="en">incidence rate</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. phr. 发生率<span class="term-context">poverty incidence rate 是贫困人口占比。</span></dd>
+<dt><strong lang="en">laid out</strong><span class="term-category">四级外补充 · 原形 lay out</span></dt>
+<dd>v. phr. 阐明，作出部署<span class="term-context">这里指安排具体工作。</span></dd>
+<dt><strong lang="en">lifted about 800 million people out of absolute poverty</strong><span class="term-category">四级外补充 · 原形 lift people out of poverty</span></dt>
+<dd>v. phr. 使约8亿人摆脱绝对贫困<span class="term-context">lift A out of poverty 表示使 A 脱贫。</span></dd>
+<dt><strong lang="en">per capita</strong><span class="term-category">四级外补充</span></dt>
+<dd>adv./adj. 人均，每人<span class="term-context">per capita GDP 是人均国内生产总值。</span></dd>
+<dt><strong lang="en">persistent</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 持续的，坚持不懈的<span class="term-context">persistent goal 指长期努力追求的目标。</span></dd>
+<dt><strong lang="en">plunged into</strong><span class="term-category">四级外补充 · 原形 plunge into</span></dt>
+<dd>v. phr. 陷入，使陷入<span class="term-context">were plunged into poverty 指被迫陷入贫困。</span></dd>
+<dt><strong lang="en">prosperity</strong><span class="term-category">六级词</span></dt>
+<dd>n. 繁荣<span class="term-context">economic prosperity 指经济繁荣。</span></dd>
+<dt><strong lang="en">rejuvenation</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 复兴，恢复活力<span class="term-context">national rejuvenation 指民族复兴。</span></dd>
+<dt><strong lang="en">semi-colonial</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 半殖民地的<span class="term-context">semi- 表示“半”或“不完全”。</span></dd>
+<dt><strong lang="en">semi-feudal</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 半封建的<span class="term-context">与 semi-colonial 并列修饰 society。</span></dd>
+<dt><strong lang="en">substantial</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 重大的，可观的<span class="term-context">修饰 progress，说明有明显成效。</span></dd></dl></details>
+  </section>
+  <footer>题面据教材校录，参考译文按句编写。</footer>
+</main>
+<div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
+<script id="word-definitions" type="application/json">{"lifted about 800 million people out of absolute poverty": {"heading": "v. phr. 使约8亿人摆脱绝对贫困", "note": "lift A out of poverty 表示使 A 脱贫。", "category": "四级外补充"}, "per capita": {"heading": "adv./adj. 人均，每人", "note": "per capita GDP 是人均国内生产总值。", "category": "四级外补充"}, "diligent": {"heading": "adj. 勤劳的，勤勉的", "note": "描写人民努力、勤恳。", "category": "四级外补充"}, "persistent": {"heading": "adj. 持续的，坚持不懈的", "note": "persistent goal 指长期努力追求的目标。", "category": "四级外补充"}, "aggression": {"heading": "n. 侵略", "note": "foreign aggression 指外来侵略。", "category": "四级外补充"}, "decadence": {"heading": "n. 腐朽，衰败", "note": "指清朝内部的腐朽与衰落。", "category": "四级外补充"}, "semi-colonial": {"heading": "adj. 半殖民地的", "note": "semi- 表示“半”或“不完全”。", "category": "四级外补充"}, "semi-feudal": {"heading": "adj. 半封建的", "note": "与 semi-colonial 并列修饰 society。", "category": "四级外补充"}, "plunged into": {"heading": "v. phr. 陷入，使陷入", "note": "were plunged into poverty 指被迫陷入贫困。", "category": "四级外补充"}, "fortitude": {"heading": "n. 坚韧，坚毅", "note": "fought with fortitude 指以坚忍的精神作斗争。", "category": "四级外补充"}, "prosperity": {"heading": "n. 繁荣", "note": "economic prosperity 指经济繁荣。", "category": "六级词"}, "rejuvenation": {"heading": "n. 复兴，恢复活力", "note": "national rejuvenation 指民族复兴。", "category": "四级外补充"}, "convened": {"heading": "v. 召集，召开", "note": "常接 meeting 或 conference。", "category": "六级词"}, "alleviation": {"heading": "n. 减轻，缓解", "note": "poverty alleviation 为“减贫、扶贫”。", "category": "六级词"}, "laid out": {"heading": "v. phr. 阐明，作出部署", "note": "这里指安排具体工作。", "category": "四级外补充"}, "incidence rate": {"heading": "n. phr. 发生率", "note": "poverty incidence rate 是贫困人口占比。", "category": "四级外补充"}, "substantial": {"heading": "adj. 重大的，可观的", "note": "修饰 progress，说明有明显成效。", "category": "四级外补充"}, "eradicating": {"heading": "v. 根除，彻底消除", "note": "eradicating poverty 表示消除贫困。", "category": "六级词"}}</script>
+<script>
+const button = document.getElementById("toggle-answers");
+const exercises = document.getElementById("exercises");
+const answers = [...exercises.querySelectorAll(".answer")];
+let selectedPair = null;
+const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
+const tip = document.getElementById("word-tooltip");
+let activeWord = null;
+
+function hideWord() {
+  if (activeWord) activeWord.removeAttribute("aria-describedby");
+  activeWord = null;
+  tip.hidden = true;
+}
+
+function showWord(word) {
+  if (activeWord === word) return;
+  hideWord();
+  const entry = definitions[word.dataset.word];
+  if (!entry) return;
+  activeWord = word;
+  tip.querySelector("strong").textContent = `${word.textContent} · ${entry.heading}`;
+  tip.querySelector("p").textContent = `${entry.category} · ${entry.note}`;
+  tip.hidden = false;
+  word.setAttribute("aria-describedby", tip.id);
+  const rect = word.getBoundingClientRect();
+  const left = Math.min(Math.max(12, rect.left), innerWidth - tip.offsetWidth - 12);
+  const top = rect.bottom + tip.offsetHeight + 18 <= innerHeight ? rect.bottom + 6 : rect.top - tip.offsetHeight - 6;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${Math.max(6, top)}px`;
+}
+
+exercises.querySelectorAll(".term").forEach(word => {
+  word.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showWord(word); });
+  word.addEventListener("pointerleave", () => { if (activeWord === word && document.activeElement !== word) hideWord(); });
+  word.addEventListener("focus", () => showWord(word));
+  word.addEventListener("blur", () => { if (activeWord === word) hideWord(); });
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideWord(); });
+window.addEventListener("scroll", hideWord, { passive: true });
+window.addEventListener("resize", hideWord);
+
+button.addEventListener("click", () => {
+  hideWord();
+  const show = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(show));
+  for (const answer of answers) {
+    answer.hidden = !show;
+    const source = answer.previousElementSibling;
+    if (show) source.setAttribute("aria-describedby", answer.id);
+    else source.removeAttribute("aria-describedby");
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const word = event.target.closest(".term");
+  if (word) showWord(word);
+  else hideWord();
+  const source = event.target.closest(".source");
+  if (selectedPair) selectedPair.classList.remove("is-selected");
+  selectedPair = source ? source.parentElement : null;
+  if (selectedPair) selectedPair.classList.add("is-selected");
+});
+</script>
+</body></html>

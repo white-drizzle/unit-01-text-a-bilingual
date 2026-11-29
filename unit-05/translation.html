@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U5 翻译作业 · 逐句对照</title>
+<style>
+:root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.wrap { max-width: 860px; margin: auto; padding-inline: clamp(16px, 4vw, 30px); }
+header { background: #f5f1ea; border-bottom: 1px solid var(--line); padding-block: 29px 23px; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 600 14px/1.5 system-ui, sans-serif; }
+a { color: var(--brand); text-underline-offset: .18em; }
+h1 { font-size: clamp(27px, 5vw, 36px); margin: 11px 0 2px; line-height: 1.25; }
+.meta { color: var(--muted); margin: 0; font-size: 14px; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding-block: 9px; font: 600 13px/1.5 system-ui, sans-serif; }
+.actions a, #toggle-answers { padding: 5px 8px; border-radius: 5px; }
+.actions a { text-decoration: none; }
+.actions a:hover { background: #f0e6dc; }
+#toggle-answers { margin-left: auto; background: var(--brand); color: white; border: 1px solid var(--brand); font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+main.wrap { padding-block: 17px 38px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+section { scroll-margin-top: 94px; margin-top: 26px; }
+h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
+.pairs { margin: 0; padding: 0; list-style: none; }
+.pair { overflow: visible; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; scroll-margin-top: 94px; }
+.pair.new-paragraph { margin-top: 21px; }
+.source, .answer { padding: 11px 16px; }
+.source { cursor: pointer; border-radius: 8px; }
+.answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.pair:has(.source:hover) .answer, .pair:has(.source:focus-within) .answer, .pair.is-selected .answer { background: #fff0b6; }
+.label { display: block; color: var(--muted); font: 650 12px/1.5 system-ui, sans-serif; margin-bottom: 3px; }
+.pair p { margin: 0; }
+.term { display: inline; background: transparent; color: var(--brand); border: 0; padding: 0; font: inherit; font-weight: 650; text-decoration: underline dotted; text-underline-offset: .18em; cursor: help; }
+.term:hover, .term[aria-describedby] { background: #f4e4d6; }
+#word-tooltip { position: fixed; z-index: 3; width: max-content; max-width: min(340px, calc(100vw - 24px)); pointer-events: none; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; box-shadow: 0 5px 19px #3e2d2429; font: 14px/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+#word-tooltip strong { display: block; color: var(--brand); }
+#word-tooltip p { margin: 3px 0 0; }
+.vocabulary h2 { margin-bottom: 4px; }
+.glossary { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.glossary summary { padding: 10px 14px; cursor: pointer; color: var(--brand); font-weight: 650; }
+.glossary dl { margin: 0; padding: 0 14px 5px; }
+.glossary dt { border-top: 1px solid var(--line); padding-top: 8px; }
+.glossary dd { margin: 0 0 9px; }
+.term-category, .term-context { display: block; color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
+@media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
+@media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+</style>
+</head><body>
+<header><div class="wrap">
+  <nav class="breadcrumb" aria-label="站点导航"><a href="../index.html">单元导航</a><a href="index.html">U5 Text A</a></nav>
+  <h1>U5 翻译作业</h1>
+  <p class="meta">Translation · 教材第 77–78 页</p>
+</div></header>
+<nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
+  <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
+  <a href="#vocabulary">高阶词汇</a>
+  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+</div></nav>
+<main class="wrap">
+  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <div id="exercises">
+<section id="q1-1" aria-labelledby="heading-1-1">
+<h2 id="heading-1-1">第 1 题（1）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-1-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">“Universal harmony under Heaven” is an ideal world described in <button type="button" class="term" data-word="the book of rites">The Book of Rites</button>, a vision pursued by the ancient Chinese.</p>
+  </div>
+  <div class="answer" id="q1-1-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">“天下大同”是《礼记》中描绘的理想世界，也是中国古人追求的愿景。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">In such a world, the people under Heaven are considered one family and everyone is equal, friendly and ready to help each other.</p>
+  </div>
+  <div class="answer" id="q1-1-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">在这个世界里，天下人亲如一家，人人平等，彼此友善，乐于互助。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">This is called <button type="button" class="term" data-word="datong">datong</button> (universal harmony) in Chinese.</p>
+  </div>
+  <div class="answer" id="q1-1-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">中文称之为“大同”。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">As time goes by, other ideas about politics, economy, science and technology and cultural <button type="button" class="term" data-word="assimilation">assimilation</button> have been <button type="button" class="term" data-word="incorporated">incorporated</button> into this <button type="button" class="term" data-word="aspiration">aspiration</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">随着时间推移，有关政治、经济、科技和文化交融的其他理念也融入了这一理想。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s5">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="en">The <button type="button" class="term" data-word="datong">datong</button> ideal originated in China, but it has many similarities with the Western idea of <button type="button" class="term" data-word="utopia">utopia</button>, as well as modern visions of communism and a global village.</p>
+  </div>
+  <div class="answer" id="q1-1-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">大同理想源于中国，却与西方的乌托邦思想以及现代的共产主义和地球村愿景有许多相似之处。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s6">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s6-answer">
+    <span class="label">原文 · 第 6 句</span>
+    <p lang="en">President Xi Jinping has referred to the traditional ideal of “universal harmony” on several occasions.</p>
+  </div>
+  <div class="answer" id="q1-1-s6-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">习近平主席曾多次提到“大同”这一传统理想。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s7">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s7-answer">
+    <span class="label">原文 · 第 7 句</span>
+    <p lang="en">Speaking at the meeting marking the 40th anniversary of the launch of reform and <button type="button" class="term" data-word="opening-up">opening-up</button> in December 2018, he said, “Since ancient times, the <button type="button" class="term" data-word="broad-minded">broad-minded</button> Chinese nation has pursued ‘universal harmony under Heaven’ and ‘<button type="button" class="term" data-word="coexistence">coexistence</button> of all nations in harmony’, and confidently and generously maintained contacts and conducted cultural exchanges with other nations.</p>
+  </div>
+  <div class="answer" id="q1-1-s7-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">2018年12月，他在庆祝改革开放40周年大会上说：“自古以来，胸怀宽广的中华民族就追求‘天下大同’和‘协和万邦’，以自信而大度的态度同其他民族保持往来、开展文化交流。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s8">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s8-answer">
+    <span class="label">原文 · 第 8 句</span>
+    <p lang="en">The camel bells along the Silk Road and the numerous foreign visitors to Chang’an, the <button type="button" class="term" data-word="prosperous">prosperous</button> capital of the Tang Dynasty, were both memories of a good past”.</p>
+  </div>
+  <div class="answer" id="q1-1-s8-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">丝绸之路上的驼铃声和众多到访繁华的唐都长安的外国宾客，都是美好的历史记忆。”</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q1-2" aria-labelledby="heading-1-2">
+<h2 id="heading-1-2">第 1 题（2）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-2-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">China is a country with a rich <button type="button" class="term" data-word="cultural heritage">cultural heritage</button>.</p>
+  </div>
+  <div class="answer" id="q1-2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">中国拥有丰富的文化遗产。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">In recent years, the Chinese government has emphasized the teaching of excellent traditional Chinese culture.</p>
+  </div>
+  <div class="answer" id="q1-2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">近年来，中国政府强调开展中华优秀传统文化教育。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">However, the failure to clearly define children’s perspective and position in Chinese society has <button type="button" class="term" data-word="hindered">hindered</button> the <button type="button" class="term" data-word="effectiveness">effectiveness</button> of this educational objective.</p>
+  </div>
+  <div class="answer" id="q1-2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">然而，由于未能明确儿童的视角及其在中国社会中的地位，这一教育目标的落实效果受到影响。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">At the beginning of the 21st century, China <button type="button" class="term" data-word="initiated">initiated</button> the reform of the moral education <button type="button" class="term" data-word="curriculum">curriculum</button> based on the theory of <button type="button" class="term" data-word="life-based">life-based</button> moral education.</p>
+  </div>
+  <div class="answer" id="q1-2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">21世纪初，中国以生活化道德教育理论为基础，启动了德育课程改革。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s5">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="en">This reform sought to reduce <button type="button" class="term" data-word="reliance">reliance</button> on the learning of abstract moral concept while enhancing children’s respect for their daily life experiences and guiding them to construct their own moral lives.</p>
+  </div>
+  <div class="answer" id="q1-2-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">这项改革旨在减少对抽象道德概念学习的依赖，让儿童更加重视自己的日常生活经验，并引导他们构建自己的道德生活。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s6">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s6-answer">
+    <span class="label">原文 · 第 6 句</span>
+    <p lang="en">These efforts are an important <button type="button" class="term" data-word="manifestation">manifestation</button> of children’s position in society.</p>
+  </div>
+  <div class="answer" id="q1-2-s6-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">这些努力是儿童社会地位的重要体现。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q2" aria-labelledby="heading-2">
+<h2 id="heading-2">第 2 题 汉译英</h2>
+<ol class="pairs">
+<li class="pair" id="q2-s1">
+  <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="zh-CN">孔子常被称为伟大的教育家。</p>
+  </div>
+  <div class="answer" id="q2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="en"><button type="button" class="term" data-word="confucius">Confucius</button> is often described as a great educator.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s2">
+  <div class="source" tabindex="0" aria-describedby="q2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="zh-CN">如果孔子今天是你的老师，你会如何评估他的教育方法？</p>
+  </div>
+  <div class="answer" id="q2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">If <button type="button" class="term" data-word="confucius">Confucius</button> were your teacher today, how would you assess his teaching methods?</p>
+  </div>
+</li>
+<li class="pair" id="q2-s3">
+  <div class="source" tabindex="0" aria-describedby="q2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="zh-CN">你想上他的课吗？</p>
+  </div>
+  <div class="answer" id="q2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Would you like to take his class?</p>
+  </div>
+</li>
+<li class="pair" id="q2-s4">
+  <div class="source" tabindex="0" aria-describedby="q2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="zh-CN">众所周知，孔子打破了那个时代只限富家子弟读书的传统教育体系。</p>
+  </div>
+  <div class="answer" id="q2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">As is well known, <button type="button" class="term" data-word="confucius">Confucius</button> <button type="button" class="term" data-word="broke with">broke with</button> the traditional education system of his time, which restricted schooling to children from wealthy families.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s5">
+  <div class="source" tabindex="0" aria-describedby="q2-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="zh-CN">据说他对求学者总是来者不拒，因材施教。</p>
+  </div>
+  <div class="answer" id="q2-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">He is said to have welcomed everyone who came to learn and <button type="button" class="term" data-word="tailored">tailored</button> his teaching to each student’s abilities.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s6">
+  <div class="source" tabindex="0" aria-describedby="q2-s6-answer">
+    <span class="label">原文 · 第 6 句</span>
+    <p lang="zh-CN">作为师者，他总是不耻下问，正如其所说：“三人行，必有我师焉。”</p>
+  </div>
+  <div class="answer" id="q2-s6-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">As a teacher, he was never ashamed to learn from others, regardless of their standing. As he put it, “When three people walk together, one of them can surely be my teacher.”</p>
+  </div>
+</li>
+</ol>
+</section></div>
+  <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
+    <h2 id="vocabulary-heading">高阶词汇</h2>
+    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
+    <details class="glossary"><summary>查看词汇表（21 项）</summary><dl><dt><strong lang="en">aspiration</strong><span class="term-category">六级词</span></dt>
+<dd>n. 志向，愿景<span class="term-context">此处指追求的大同理想。</span></dd>
+<dt><strong lang="en">assimilation</strong><span class="term-category">六级词</span></dt>
+<dd>n. 同化，融合<span class="term-context">cultural assimilation 此处指文化在接触中逐步相融。</span></dd>
+<dt><strong lang="en">broad-minded</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 胸怀宽广的<span class="term-context">形容能够接纳多种观点或文化。</span></dd>
+<dt><strong lang="en">broke with</strong><span class="term-category">四级外补充 · 原形 break with</span></dt>
+<dd>v. phr. 与……决裂，打破<span class="term-context">这里指改变原有的教育传统。</span></dd>
+<dt><strong lang="en">coexistence</strong><span class="term-category">六级词</span></dt>
+<dd>n. 共存，共处<span class="term-context">coexistence of all nations in harmony 对应“协和万邦”。</span></dd>
+<dt><strong lang="en">Confucius</strong><span class="term-category">四级外补充 · 原形 confucius</span></dt>
+<dd>prop. n. 孔子<span class="term-context">中国古代思想家、教育家。</span></dd>
+<dt><strong lang="en">cultural heritage</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. phr. 文化遗产<span class="term-context">由历史传承下来的文化。</span></dd>
+<dt><strong lang="en">curriculum</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 课程体系<span class="term-context">moral education curriculum 指德育课程。</span></dd>
+<dt><strong lang="en">datong</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 大同<span class="term-context">“天下大同”的理想。</span></dd>
+<dt><strong lang="en">effectiveness</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 有效性，实际效果<span class="term-context">强调教育措施取得预期效果的程度。</span></dd>
+<dt><strong lang="en">hindered</strong><span class="term-category">四级外补充 · 原形 hinder</span></dt>
+<dd>v. 阻碍，妨碍<span class="term-context">此处指教育目标的落实效果受到影响。</span></dd>
+<dt><strong lang="en">incorporated</strong><span class="term-category">六级词 · 原形 incorporate</span></dt>
+<dd>v. 纳入，融入<span class="term-context">be incorporated into 是“被纳入到……中”。</span></dd>
+<dt><strong lang="en">initiated</strong><span class="term-category">四级外补充 · 原形 initiate</span></dt>
+<dd>v. 启动，发起<span class="term-context">与 reform 搭配，表示开始改革。</span></dd>
+<dt><strong lang="en">life-based</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 以生活为基础的<span class="term-context">指以实际生活经验为出发点。</span></dd>
+<dt><strong lang="en">manifestation</strong><span class="term-category">六级词</span></dt>
+<dd>n. 表现，体现<span class="term-context">指儿童地位在有关举措中的实际体现。</span></dd>
+<dt><strong lang="en">opening-up</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 对外开放<span class="term-context">reform and opening-up 是“改革开放”。</span></dd>
+<dt><strong lang="en">prosperous</strong><span class="term-category">六级词</span></dt>
+<dd>adj. 繁荣的<span class="term-context">描述唐都长安的兴盛。</span></dd>
+<dt><strong lang="en">reliance</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 依赖<span class="term-context">reliance on 表示“对……的依赖”。</span></dd>
+<dt><strong lang="en">tailored</strong><span class="term-category">四级外补充 · 原形 tailor</span></dt>
+<dd>v. 按需要调整<span class="term-context">tailor teaching to abilities 指因材施教。</span></dd>
+<dt><strong lang="en">The Book of Rites</strong><span class="term-category">四级外补充 · 原形 the book of rites</span></dt>
+<dd>prop. n. 《礼记》<span class="term-context">儒家经典之一，文中用作“大同”观念的出处。</span></dd>
+<dt><strong lang="en">utopia</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 乌托邦，理想国<span class="term-context">指想象中的理想社会。</span></dd></dl></details>
+  </section>
+  <footer>题面据教材校录，参考译文按句编写。</footer>
+</main>
+<div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
+<script id="word-definitions" type="application/json">{"the book of rites": {"heading": "prop. n. 《礼记》", "note": "儒家经典之一，文中用作“大同”观念的出处。", "category": "四级外补充"}, "datong": {"heading": "n. 大同", "note": "“天下大同”的理想。", "category": "四级外补充"}, "assimilation": {"heading": "n. 同化，融合", "note": "cultural assimilation 此处指文化在接触中逐步相融。", "category": "六级词"}, "incorporated": {"heading": "v. 纳入，融入", "note": "be incorporated into 是“被纳入到……中”。", "category": "六级词"}, "aspiration": {"heading": "n. 志向，愿景", "note": "此处指追求的大同理想。", "category": "六级词"}, "utopia": {"heading": "n. 乌托邦，理想国", "note": "指想象中的理想社会。", "category": "四级外补充"}, "opening-up": {"heading": "n. 对外开放", "note": "reform and opening-up 是“改革开放”。", "category": "四级外补充"}, "broad-minded": {"heading": "adj. 胸怀宽广的", "note": "形容能够接纳多种观点或文化。", "category": "四级外补充"}, "coexistence": {"heading": "n. 共存，共处", "note": "coexistence of all nations in harmony 对应“协和万邦”。", "category": "六级词"}, "prosperous": {"heading": "adj. 繁荣的", "note": "描述唐都长安的兴盛。", "category": "六级词"}, "cultural heritage": {"heading": "n. phr. 文化遗产", "note": "由历史传承下来的文化。", "category": "四级外补充"}, "hindered": {"heading": "v. 阻碍，妨碍", "note": "此处指教育目标的落实效果受到影响。", "category": "四级外补充"}, "effectiveness": {"heading": "n. 有效性，实际效果", "note": "强调教育措施取得预期效果的程度。", "category": "四级外补充"}, "initiated": {"heading": "v. 启动，发起", "note": "与 reform 搭配，表示开始改革。", "category": "四级外补充"}, "curriculum": {"heading": "n. 课程体系", "note": "moral education curriculum 指德育课程。", "category": "四级外补充"}, "life-based": {"heading": "adj. 以生活为基础的", "note": "指以实际生活经验为出发点。", "category": "四级外补充"}, "reliance": {"heading": "n. 依赖", "note": "reliance on 表示“对……的依赖”。", "category": "四级外补充"}, "manifestation": {"heading": "n. 表现，体现", "note": "指儿童地位在有关举措中的实际体现。", "category": "六级词"}, "confucius": {"heading": "prop. n. 孔子", "note": "中国古代思想家、教育家。", "category": "四级外补充"}, "broke with": {"heading": "v. phr. 与……决裂，打破", "note": "这里指改变原有的教育传统。", "category": "四级外补充"}, "tailored": {"heading": "v. 按需要调整", "note": "tailor teaching to abilities 指因材施教。", "category": "四级外补充"}}</script>
+<script>
+const button = document.getElementById("toggle-answers");
+const exercises = document.getElementById("exercises");
+const answers = [...exercises.querySelectorAll(".answer")];
+let selectedPair = null;
+const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
+const tip = document.getElementById("word-tooltip");
+let activeWord = null;
+
+function hideWord() {
+  if (activeWord) activeWord.removeAttribute("aria-describedby");
+  activeWord = null;
+  tip.hidden = true;
+}
+
+function showWord(word) {
+  if (activeWord === word) return;
+  hideWord();
+  const entry = definitions[word.dataset.word];
+  if (!entry) return;
+  activeWord = word;
+  tip.querySelector("strong").textContent = `${word.textContent} · ${entry.heading}`;
+  tip.querySelector("p").textContent = `${entry.category} · ${entry.note}`;
+  tip.hidden = false;
+  word.setAttribute("aria-describedby", tip.id);
+  const rect = word.getBoundingClientRect();
+  const left = Math.min(Math.max(12, rect.left), innerWidth - tip.offsetWidth - 12);
+  const top = rect.bottom + tip.offsetHeight + 18 <= innerHeight ? rect.bottom + 6 : rect.top - tip.offsetHeight - 6;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${Math.max(6, top)}px`;
+}
+
+exercises.querySelectorAll(".term").forEach(word => {
+  word.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showWord(word); });
+  word.addEventListener("pointerleave", () => { if (activeWord === word && document.activeElement !== word) hideWord(); });
+  word.addEventListener("focus", () => showWord(word));
+  word.addEventListener("blur", () => { if (activeWord === word) hideWord(); });
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideWord(); });
+window.addEventListener("scroll", hideWord, { passive: true });
+window.addEventListener("resize", hideWord);
+
+button.addEventListener("click", () => {
+  hideWord();
+  const show = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(show));
+  for (const answer of answers) {
+    answer.hidden = !show;
+    const source = answer.previousElementSibling;
+    if (show) source.setAttribute("aria-describedby", answer.id);
+    else source.removeAttribute("aria-describedby");
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const word = event.target.closest(".term");
+  if (word) showWord(word);
+  else hideWord();
+  const source = event.target.closest(".source");
+  if (selectedPair) selectedPair.classList.remove("is-selected");
+  selectedPair = source ? source.parentElement : null;
+  if (selectedPair) selectedPair.classList.add("is-selected");
+});
+</script>
+</body></html>

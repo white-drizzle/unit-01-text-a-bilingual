@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U2 翻译作业 · 逐句对照</title>
+<style>
+:root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.wrap { max-width: 860px; margin: auto; padding-inline: clamp(16px, 4vw, 30px); }
+header { background: #f5f1ea; border-bottom: 1px solid var(--line); padding-block: 29px 23px; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 600 14px/1.5 system-ui, sans-serif; }
+a { color: var(--brand); text-underline-offset: .18em; }
+h1 { font-size: clamp(27px, 5vw, 36px); margin: 11px 0 2px; line-height: 1.25; }
+.meta { color: var(--muted); margin: 0; font-size: 14px; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding-block: 9px; font: 600 13px/1.5 system-ui, sans-serif; }
+.actions a, #toggle-answers { padding: 5px 8px; border-radius: 5px; }
+.actions a { text-decoration: none; }
+.actions a:hover { background: #f0e6dc; }
+#toggle-answers { margin-left: auto; background: var(--brand); color: white; border: 1px solid var(--brand); font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+main.wrap { padding-block: 17px 38px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+section { scroll-margin-top: 94px; margin-top: 26px; }
+h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
+.pairs { margin: 0; padding: 0; list-style: none; }
+.pair { overflow: visible; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; scroll-margin-top: 94px; }
+.pair.new-paragraph { margin-top: 21px; }
+.source, .answer { padding: 11px 16px; }
+.source { cursor: pointer; border-radius: 8px; }
+.answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.pair:has(.source:hover) .answer, .pair:has(.source:focus-within) .answer, .pair.is-selected .answer { background: #fff0b6; }
+.label { display: block; color: var(--muted); font: 650 12px/1.5 system-ui, sans-serif; margin-bottom: 3px; }
+.pair p { margin: 0; }
+.term { display: inline; background: transparent; color: var(--brand); border: 0; padding: 0; font: inherit; font-weight: 650; text-decoration: underline dotted; text-underline-offset: .18em; cursor: help; }
+.term:hover, .term[aria-describedby] { background: #f4e4d6; }
+#word-tooltip { position: fixed; z-index: 3; width: max-content; max-width: min(340px, calc(100vw - 24px)); pointer-events: none; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; box-shadow: 0 5px 19px #3e2d2429; font: 14px/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+#word-tooltip strong { display: block; color: var(--brand); }
+#word-tooltip p { margin: 3px 0 0; }
+.vocabulary h2 { margin-bottom: 4px; }
+.glossary { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.glossary summary { padding: 10px 14px; cursor: pointer; color: var(--brand); font-weight: 650; }
+.glossary dl { margin: 0; padding: 0 14px 5px; }
+.glossary dt { border-top: 1px solid var(--line); padding-top: 8px; }
+.glossary dd { margin: 0 0 9px; }
+.term-category, .term-context { display: block; color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
+@media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
+@media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+</style>
+</head><body>
+<header><div class="wrap">
+  <nav class="breadcrumb" aria-label="站点导航"><a href="../index.html">单元导航</a><a href="index.html">U2 Text A</a></nav>
+  <h1>U2 翻译作业</h1>
+  <p class="meta">Translation · 教材第 31–32 页</p>
+</div></header>
+<nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
+  <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
+  <a href="#vocabulary">高阶词汇</a>
+  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+</div></nav>
+<main class="wrap">
+  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <div id="exercises">
+<section id="q1-1" aria-labelledby="heading-1-1">
+<h2 id="heading-1-1">第 1 题（1）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-1-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">The world is facing a seemingly permanent <button type="button" class="term" data-word="slowdown">slowdown</button> in economic growth after the global financial crisis.</p>
+  </div>
+  <div class="answer" id="q1-1-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">全球金融危机之后，世界经济增长似乎陷入了长期放缓。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">Trade and investment growth has been on the decline for several years and it appears that the reasons for this development are rather <button type="button" class="term" data-word="structural">structural</button> than <button type="button" class="term" data-word="cyclical">cyclical</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">贸易和投资增速已经连续数年下滑，这一变化似乎更多源于结构性因素，而非周期性因素。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en"><button type="button" class="term" data-word="monetary">Monetary</button> and <button type="button" class="term" data-word="fiscal">fiscal</button> policies in the Organisation for Economic Cooperation and Development (<button type="button" class="term" data-word="oecd">OECD</button>) countries, as well as in <button type="button" class="term" data-word="emerging markets">emerging markets</button> are facing severe limitations of effectiveness.</p>
+  </div>
+  <div class="answer" id="q1-1-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">经济合作与发展组织（OECD）成员国以及新兴市场的货币政策和财政政策，效果都受到严重限制。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">Therefore, new ways of stimulating growth are <button type="button" class="term" data-word="high on the agenda">high on the agenda</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">因此，寻找刺激经济增长的新办法已成为当务之急。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s5">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="en">In order to <button type="button" class="term" data-word="foster">foster</button> investment in industry and services and increase employment opportunities, <button type="button" class="term" data-word="infrastructure">infrastructure</button> investment on a large scale, as well as trade and investment agreements have become central to the economic policy debate.</p>
+  </div>
+  <div class="answer" id="q1-1-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">为促进工业和服务业投资、增加就业机会，大规模基础设施投资以及贸易和投资协定已成为经济政策讨论的核心议题。</p>
+  </div>
+</li>
+<li class="pair" id="q1-1-s6">
+  <div class="source" tabindex="0" aria-describedby="q1-1-s6-answer">
+    <span class="label">原文 · 第 6 句</span>
+    <p lang="en">The <button type="button" class="term" data-word="scaling up">scaling up</button> of <button type="button" class="term" data-word="infrastructure">infrastructure</button> investment is seen as a strategic <button type="button" class="term" data-word="pathway">pathway</button> to lift global growth and <button type="button" class="term" data-word="foster">foster</button> employment creation and <button type="button" class="term" data-word="sustainable development">sustainable development</button>.</p>
+  </div>
+  <div class="answer" id="q1-1-s6-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">扩大基础设施投资被视为提振全球经济增长、创造就业机会并促进可持续发展的战略途径。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q1-2" aria-labelledby="heading-1-2">
+<h2 id="heading-1-2">第 1 题（2）英译中</h2>
+<ol class="pairs">
+<li class="pair" id="q1-2-s1">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="en">As an important global economic development strategy, the Belt and Road Initiative <button type="button" class="term" data-word="injects">injects</button> enormous positive energy into the economic development of China and the world.</p>
+  </div>
+  <div class="answer" id="q1-2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">作为一项重要的全球经济发展战略，“一带一路”倡议为中国和世界的经济发展注入了巨大的正能量。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s2">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="en">The Initiative shows both the past glory in Asia and Europe and the rule for creating glory.</p>
+  </div>
+  <div class="answer" id="q1-2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">这项倡议既展现了亚洲和欧洲昔日的辉煌，也揭示了创造辉煌的规律。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s3">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="en">The history and reality of the Silk Road trade have collaborated to make the Initiative very attractive.</p>
+  </div>
+  <div class="answer" id="q1-2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">丝绸之路贸易的历史与现实，共同赋予这项倡议很强的吸引力。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s4">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="en">The development of the Belt and Road is a natural return to and an innovation of modern <button type="button" class="term" data-word="geopolitics">geopolitics</button>, as it <button type="button" class="term" data-word="sheds light on">sheds light on</button> both the past and the future and provides a new way to <button type="button" class="term" data-word="avert">avert</button> multiple “global risks”.</p>
+  </div>
+  <div class="answer" id="q1-2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">“一带一路”的发展是对现代地缘政治的自然回归和创新，因为它既有助于理解过去、展望未来，也为规避多种“全球性风险”提供了新的途径。</p>
+  </div>
+</li>
+<li class="pair" id="q1-2-s5">
+  <div class="source" tabindex="0" aria-describedby="q1-2-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="en">Thus, the Initiative <button type="button" class="term" data-word="ushers in">ushers in</button> a new era for the development of China and the world.</p>
+  </div>
+  <div class="answer" id="q1-2-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">因此，这项倡议开启了中国与世界发展的新时期。</p>
+  </div>
+</li>
+</ol>
+</section>
+<section id="q2" aria-labelledby="heading-2">
+<h2 id="heading-2">第 2 题 汉译英</h2>
+<ol class="pairs">
+<li class="pair" id="q2-s1">
+  <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
+    <span class="label">原文 · 第 1 句</span>
+    <p lang="zh-CN">“一带一路”，也被称为“新丝绸之路”，是中国于2013年发起的一项基础设施建设倡议。</p>
+  </div>
+  <div class="answer" id="q2-s1-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">The Belt and Road Initiative (BRI), also known as the New Silk Road, is an <button type="button" class="term" data-word="infrastructure">infrastructure</button> development initiative launched by China in 2013.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s2">
+  <div class="source" tabindex="0" aria-describedby="q2-s2-answer">
+    <span class="label">原文 · 第 2 句</span>
+    <p lang="zh-CN">严格来说，该倡议包括丝绸之路经济带和21世纪海上丝绸之路两个子项目（subproject）。</p>
+  </div>
+  <div class="answer" id="q2-s2-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Strictly speaking, it consists of two <button type="button" class="term" data-word="subprojects">subprojects</button>: the Silk Road Economic Belt and the 21st-Century <button type="button" class="term" data-word="maritime">Maritime</button> Silk Road.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s3">
+  <div class="source" tabindex="0" aria-describedby="q2-s3-answer">
+    <span class="label">原文 · 第 3 句</span>
+    <p lang="zh-CN">“一带一路”对全世界而言是一项重大的公益事业，体现在和平、经济增长、开放、创新、绿色发展、文化交流等各个领域。</p>
+  </div>
+  <div class="answer" id="q2-s3-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">The Belt and Road is a major <button type="button" class="term" data-word="undertaking">undertaking</button> for the global public good that spans such areas as peace, economic growth, openness, innovation, green development and cultural exchange.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s4">
+  <div class="source" tabindex="0" aria-describedby="q2-s4-answer">
+    <span class="label">原文 · 第 4 句</span>
+    <p lang="zh-CN">具体来说，“一带一路”倡议包括基础设施互联互通、金融一体化、政策协调、自由贸易、人文交流这五大支柱（pillar）。</p>
+  </div>
+  <div class="answer" id="q2-s4-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Specifically, the initiative rests on five <button type="button" class="term" data-word="pillars">pillars</button>: <button type="button" class="term" data-word="infrastructure">infrastructure</button> <button type="button" class="term" data-word="connectivity">connectivity</button>, financial integration, policy coordination, free trade and <button type="button" class="term" data-word="people-to-people exchanges">people-to-people exchanges</button>.</p>
+  </div>
+</li>
+<li class="pair" id="q2-s5">
+  <div class="source" tabindex="0" aria-describedby="q2-s5-answer">
+    <span class="label">原文 · 第 5 句</span>
+    <p lang="zh-CN">与西方话语中描述的“一带一路”不同，它是一个包容性的合作项目，而非与中国正式结盟的计划。</p>
+  </div>
+  <div class="answer" id="q2-s5-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">Contrary to how the BRI is <button type="button" class="term" data-word="portrayed">portrayed</button> in Western <button type="button" class="term" data-word="discourse">discourse</button>, it is an <button type="button" class="term" data-word="inclusive">inclusive</button> cooperation project rather than a plan to form a formal <button type="button" class="term" data-word="alliance">alliance</button> with China.</p>
+  </div>
+</li>
+</ol>
+</section></div>
+  <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
+    <h2 id="vocabulary-heading">高阶词汇</h2>
+    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
+    <details class="glossary"><summary>查看词汇表（28 项）</summary><dl><dt><strong lang="en">alliance</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 联盟<span class="term-context">form a formal alliance 指正式结盟。</span></dd>
+<dt><strong lang="en">avert</strong><span class="term-category">六级词</span></dt>
+<dd>v. 避免，防止<span class="term-context">avert risks 表示避免风险发生。</span></dd>
+<dt><strong lang="en">connectivity</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 互联互通<span class="term-context">基础设施彼此连接并能协同运转。</span></dd>
+<dt><strong lang="en">cyclical</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 周期性的<span class="term-context">指随经济周期起伏而发生的。</span></dd>
+<dt><strong lang="en">discourse</strong><span class="term-category">六级词</span></dt>
+<dd>n. 话语<span class="term-context">指特定群体讨论一个议题时所使用的表达框架。</span></dd>
+<dt><strong lang="en">emerging markets</strong><span class="term-category">四级外补充 · 原形 emerging market</span></dt>
+<dd>n. phr. 新兴市场<span class="term-context">指正在加快工业化或市场化的发展中经济体。</span></dd>
+<dt><strong lang="en">fiscal</strong><span class="term-category">六级词</span></dt>
+<dd>adj. 财政的<span class="term-context">fiscal policy 指政府借助税收、支出等调节经济的政策。</span></dd>
+<dt><strong lang="en">foster</strong><span class="term-category">六级词</span></dt>
+<dd>v. 促进，培育<span class="term-context">后面可接投资、就业或发展等被促进的事物。</span></dd>
+<dt><strong lang="en">geopolitics</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 地缘政治<span class="term-context">关注地理因素怎样影响国家关系与政治。</span></dd>
+<dt><strong lang="en">high on the agenda</strong><span class="term-category">四级外补充</span></dt>
+<dd>phr. 列在议程前列<span class="term-context">表示需要优先讨论或处理。</span></dd>
+<dt><strong lang="en">inclusive</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 包容的<span class="term-context">表示向不同的参与者开放。</span></dd>
+<dt><strong lang="en">infrastructure</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 基础设施<span class="term-context">如交通、电网和通信网络。</span></dd>
+<dt><strong lang="en">injects</strong><span class="term-category">六级词 · 原形 inject</span></dt>
+<dd>v. 注入<span class="term-context">inject A into B 可比喻为某事注入活力。</span></dd>
+<dt><strong lang="en">Maritime</strong><span class="term-category">六级词 · 原形 maritime</span></dt>
+<dd>adj. 海上的，海运的<span class="term-context">这里是“21世纪海上丝绸之路”名称的一部分。</span></dd>
+<dt><strong lang="en">Monetary</strong><span class="term-category">四级外补充 · 原形 monetary</span></dt>
+<dd>adj. 货币的<span class="term-context">与 fiscal 并列修饰 policies。货币政策涉及利率和货币供给。</span></dd>
+<dt><strong lang="en">OECD</strong><span class="term-category">四级外补充 · 原形 oecd</span></dt>
+<dd>abbr. 经济合作与发展组织<span class="term-context">Organisation for Economic Cooperation and Development 的缩写。</span></dd>
+<dt><strong lang="en">pathway</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 途径<span class="term-context">strategic pathway 指实现某项目标的战略途径。</span></dd>
+<dt><strong lang="en">people-to-people exchanges</strong><span class="term-category">四级外补充 · 原形 people-to-people exchange</span></dt>
+<dd>n. phr. 人文交流<span class="term-context">着重不同国家民众之间的交流。</span></dd>
+<dt><strong lang="en">pillars</strong><span class="term-category">四级外补充 · 原形 pillar</span></dt>
+<dd>n. 支柱<span class="term-context">这里比喻倡议的核心组成部分。</span></dd>
+<dt><strong lang="en">portrayed</strong><span class="term-category">六级词 · 原形 portray</span></dt>
+<dd>v. 描绘，描述<span class="term-context">be portrayed in 指在某类表达中被呈现出来。</span></dd>
+<dt><strong lang="en">scaling up</strong><span class="term-category">四级外补充 · 原形 scale up</span></dt>
+<dd>v. phr. 扩大规模<span class="term-context">这里指加大基础设施投资规模。</span></dd>
+<dt><strong lang="en">sheds light on</strong><span class="term-category">四级外补充 · 原形 shed light on</span></dt>
+<dd>v. phr. 使更易理解，阐明<span class="term-context">文中用于理解过去和未来。</span></dd>
+<dt><strong lang="en">slowdown</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 放缓，减速<span class="term-context">与 economic growth 连用，表示经济增速下降。</span></dd>
+<dt><strong lang="en">structural</strong><span class="term-category">四级外补充</span></dt>
+<dd>adj. 结构性的<span class="term-context">本句指经济结构带来的长期问题。</span></dd>
+<dt><strong lang="en">subprojects</strong><span class="term-category">四级外补充 · 原形 subproject</span></dt>
+<dd>n. 子项目<span class="term-context">整体项目下面的组成部分。</span></dd>
+<dt><strong lang="en">sustainable development</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. phr. 可持续发展<span class="term-context">强调长期发展能力。</span></dd>
+<dt><strong lang="en">undertaking</strong><span class="term-category">四级外补充</span></dt>
+<dd>n. 事业，重大任务<span class="term-context">这里指一项面向全球公共利益的事业。</span></dd>
+<dt><strong lang="en">ushers in</strong><span class="term-category">四级外补充 · 原形 usher in</span></dt>
+<dd>v. phr. 开启，迎来<span class="term-context">常接 a new era。</span></dd></dl></details>
+  </section>
+  <footer>题面据教材校录，参考译文按句编写。</footer>
+</main>
+<div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
+<script id="word-definitions" type="application/json">{"slowdown": {"heading": "n. 放缓，减速", "note": "与 economic growth 连用，表示经济增速下降。", "category": "四级外补充"}, "structural": {"heading": "adj. 结构性的", "note": "本句指经济结构带来的长期问题。", "category": "四级外补充"}, "cyclical": {"heading": "adj. 周期性的", "note": "指随经济周期起伏而发生的。", "category": "四级外补充"}, "monetary": {"heading": "adj. 货币的", "note": "与 fiscal 并列修饰 policies。货币政策涉及利率和货币供给。", "category": "四级外补充"}, "fiscal": {"heading": "adj. 财政的", "note": "fiscal policy 指政府借助税收、支出等调节经济的政策。", "category": "六级词"}, "oecd": {"heading": "abbr. 经济合作与发展组织", "note": "Organisation for Economic Cooperation and Development 的缩写。", "category": "四级外补充"}, "emerging markets": {"heading": "n. phr. 新兴市场", "note": "指正在加快工业化或市场化的发展中经济体。", "category": "四级外补充"}, "high on the agenda": {"heading": "phr. 列在议程前列", "note": "表示需要优先讨论或处理。", "category": "四级外补充"}, "foster": {"heading": "v. 促进，培育", "note": "后面可接投资、就业或发展等被促进的事物。", "category": "六级词"}, "infrastructure": {"heading": "n. 基础设施", "note": "如交通、电网和通信网络。", "category": "四级外补充"}, "scaling up": {"heading": "v. phr. 扩大规模", "note": "这里指加大基础设施投资规模。", "category": "四级外补充"}, "pathway": {"heading": "n. 途径", "note": "strategic pathway 指实现某项目标的战略途径。", "category": "四级外补充"}, "sustainable development": {"heading": "n. phr. 可持续发展", "note": "强调长期发展能力。", "category": "四级外补充"}, "injects": {"heading": "v. 注入", "note": "inject A into B 可比喻为某事注入活力。", "category": "六级词"}, "geopolitics": {"heading": "n. 地缘政治", "note": "关注地理因素怎样影响国家关系与政治。", "category": "四级外补充"}, "sheds light on": {"heading": "v. phr. 使更易理解，阐明", "note": "文中用于理解过去和未来。", "category": "四级外补充"}, "avert": {"heading": "v. 避免，防止", "note": "avert risks 表示避免风险发生。", "category": "六级词"}, "ushers in": {"heading": "v. phr. 开启，迎来", "note": "常接 a new era。", "category": "四级外补充"}, "subprojects": {"heading": "n. 子项目", "note": "整体项目下面的组成部分。", "category": "四级外补充"}, "maritime": {"heading": "adj. 海上的，海运的", "note": "这里是“21世纪海上丝绸之路”名称的一部分。", "category": "六级词"}, "undertaking": {"heading": "n. 事业，重大任务", "note": "这里指一项面向全球公共利益的事业。", "category": "四级外补充"}, "pillars": {"heading": "n. 支柱", "note": "这里比喻倡议的核心组成部分。", "category": "四级外补充"}, "connectivity": {"heading": "n. 互联互通", "note": "基础设施彼此连接并能协同运转。", "category": "四级外补充"}, "people-to-people exchanges": {"heading": "n. phr. 人文交流", "note": "着重不同国家民众之间的交流。", "category": "四级外补充"}, "portrayed": {"heading": "v. 描绘，描述", "note": "be portrayed in 指在某类表达中被呈现出来。", "category": "六级词"}, "discourse": {"heading": "n. 话语", "note": "指特定群体讨论一个议题时所使用的表达框架。", "category": "六级词"}, "inclusive": {"heading": "adj. 包容的", "note": "表示向不同的参与者开放。", "category": "四级外补充"}, "alliance": {"heading": "n. 联盟", "note": "form a formal alliance 指正式结盟。", "category": "四级外补充"}}</script>
+<script>
+const button = document.getElementById("toggle-answers");
+const exercises = document.getElementById("exercises");
+const answers = [...exercises.querySelectorAll(".answer")];
+let selectedPair = null;
+const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
+const tip = document.getElementById("word-tooltip");
+let activeWord = null;
+
+function hideWord() {
+  if (activeWord) activeWord.removeAttribute("aria-describedby");
+  activeWord = null;
+  tip.hidden = true;
+}
+
+function showWord(word) {
+  if (activeWord === word) return;
+  hideWord();
+  const entry = definitions[word.dataset.word];
+  if (!entry) return;
+  activeWord = word;
+  tip.querySelector("strong").textContent = `${word.textContent} · ${entry.heading}`;
+  tip.querySelector("p").textContent = `${entry.category} · ${entry.note}`;
+  tip.hidden = false;
+  word.setAttribute("aria-describedby", tip.id);
+  const rect = word.getBoundingClientRect();
+  const left = Math.min(Math.max(12, rect.left), innerWidth - tip.offsetWidth - 12);
+  const top = rect.bottom + tip.offsetHeight + 18 <= innerHeight ? rect.bottom + 6 : rect.top - tip.offsetHeight - 6;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${Math.max(6, top)}px`;
+}
+
+exercises.querySelectorAll(".term").forEach(word => {
+  word.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showWord(word); });
+  word.addEventListener("pointerleave", () => { if (activeWord === word && document.activeElement !== word) hideWord(); });
+  word.addEventListener("focus", () => showWord(word));
+  word.addEventListener("blur", () => { if (activeWord === word) hideWord(); });
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideWord(); });
+window.addEventListener("scroll", hideWord, { passive: true });
+window.addEventListener("resize", hideWord);
+
+button.addEventListener("click", () => {
+  hideWord();
+  const show = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(show));
+  for (const answer of answers) {
+    answer.hidden = !show;
+    const source = answer.previousElementSibling;
+    if (show) source.setAttribute("aria-describedby", answer.id);
+    else source.removeAttribute("aria-describedby");
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const word = event.target.closest(".term");
+  if (word) showWord(word);
+  else hideWord();
+  const source = event.target.closest(".source");
+  if (selectedPair) selectedPair.classList.remove("is-selected");
+  selectedPair = source ? source.parentElement : null;
+  if (selectedPair) selectedPair.classList.add("is-selected");
+});
+</script>
+</body></html>
