@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>U8 翻译作业 · 逐句对照</title>
+<title>U8 翻译作业 · 双语对照</title>
 <style>
 :root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
 * { box-sizing: border-box; }
@@ -48,6 +48,17 @@ h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
 @media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
 @media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+.translation-paragraph { border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; }
+.paragraph-source, .paragraph-answer { padding: 11px 16px; }
+.paragraph-answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.translation-paragraph p { margin: 0; }
+@media (max-width: 420px) { .paragraph-source, .paragraph-answer { padding-inline: 12px; } }
 </style>
 </head><body>
 <header><div class="wrap">
@@ -57,19 +68,22 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 </div></header>
 <nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
   <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
-  <a href="#vocabulary">高阶词汇</a>
-  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+  <a href="#vocabulary">词汇表</a>
+  <div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div>
 </div></nav>
 <main class="wrap">
-  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <p class="hint">带虚线的词可以悬停或点按查看词义。</p>
   <div id="exercises">
-<section id="q1-1" aria-labelledby="heading-1-1">
+<section id="q1-1" aria-labelledby="heading-1-1" data-translation-section>
 <h2 id="heading-1-1">第 1 题（1）英译中</h2>
-<ol class="pairs">
+<ol class="pairs" data-translation-view="sentence">
 <li class="pair" id="q1-1-s1">
   <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
     <span class="label">原文 · 第 1 句</span>
-    <p lang="en">To <button type="button" class="term" data-word="confront">confront</button> the challenge, the Chinese central government <button type="button" class="term" data-word="rolled out">rolled out</button> <button type="button" class="term" data-word="incentives">incentives</button> in many sectors, including <button type="button" class="term" data-word="pv">PV</button>, which led to <button type="button" class="term" data-word="excessive">excessive</button> output eventually, followed by a steep decline in solar <button type="button" class="term" data-word="module">module</button> prices.</p>
+    <p lang="en">To <button type="button" class="term" data-word="confront">confront</button> the challenge, the Chinese central government <button type="button" class="term" data-word="rolled out">rolled out</button> <button type="button" class="term" data-word="incentives">incentives</button> in many <button type="button" class="term" data-word="sectors">sectors</button>, including <button type="button" class="term" data-word="pv">PV</button>, which <button type="button" class="term" data-word="led to">led to</button> <button type="button" class="term" data-word="excessive">excessive</button> <button type="button" class="term" data-word="output">output</button> <button type="button" class="term" data-word="eventually">eventually</button>, followed by a <button type="button" class="term" data-word="steep decline">steep decline</button> in solar <button type="button" class="term" data-word="module">module</button> prices.</p>
   </div>
   <div class="answer" id="q1-1-s1-answer">
     <span class="label">参考译文</span>
@@ -89,7 +103,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-1-s3">
   <div class="source" tabindex="0" aria-describedby="q1-1-s3-answer">
     <span class="label">原文 · 第 3 句</span>
-    <p lang="en">And the government began to <button type="button" class="term" data-word="downplay">downplay</button> the importance of <button type="button" class="term" data-word="subsidies">subsidies</button> by cutting it annually for power connected to the <button type="button" class="term" data-word="grid">grid</button> in 2021, a sign of a maturing industry.</p>
+    <p lang="en">And the government began to <button type="button" class="term" data-word="downplay">downplay</button> the importance of <button type="button" class="term" data-word="subsidies">subsidies</button> by cutting it <button type="button" class="term" data-word="annually">annually</button> for power connected to the <button type="button" class="term" data-word="grid">grid</button> in 2021, a sign of a <button type="button" class="term" data-word="maturing">maturing</button> industry.</p>
   </div>
   <div class="answer" id="q1-1-s3-answer">
     <span class="label">参考译文</span>
@@ -97,14 +111,26 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
 </li>
 </ol>
+<div data-translation-view="paragraph" hidden>
+<div class="translation-paragraph">
+  <div class="paragraph-source">
+    <span class="label">原文</span>
+    <p lang="en">To <button type="button" class="term" data-word="confront">confront</button> the challenge, the Chinese central government <button type="button" class="term" data-word="rolled out">rolled out</button> <button type="button" class="term" data-word="incentives">incentives</button> in many <button type="button" class="term" data-word="sectors">sectors</button>, including <button type="button" class="term" data-word="pv">PV</button>, which <button type="button" class="term" data-word="led to">led to</button> <button type="button" class="term" data-word="excessive">excessive</button> <button type="button" class="term" data-word="output">output</button> <button type="button" class="term" data-word="eventually">eventually</button>, followed by a <button type="button" class="term" data-word="steep decline">steep decline</button> in solar <button type="button" class="term" data-word="module">module</button> prices. Afterwards, the <button type="button" class="term" data-word="imbalanced">imbalanced</button> demand and supply were gradually <button type="button" class="term" data-word="redressed">redressed</button>. And the government began to <button type="button" class="term" data-word="downplay">downplay</button> the importance of <button type="button" class="term" data-word="subsidies">subsidies</button> by cutting it <button type="button" class="term" data-word="annually">annually</button> for power connected to the <button type="button" class="term" data-word="grid">grid</button> in 2021, a sign of a <button type="button" class="term" data-word="maturing">maturing</button> industry.</p>
+  </div>
+  <div class="paragraph-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">为了应对挑战，中国中央政府在包括光伏在内的多个行业推出激励措施。这些措施最终导致产量过剩，随后太阳能组件价格大幅下跌。此后，供需失衡逐步得到纠正。2021年，政府开始通过逐年削减并网发电补贴来降低行业对补贴的依赖，这是行业走向成熟的标志。</p>
+  </div>
+</div>
+</div>
 </section>
-<section id="q1-2" aria-labelledby="heading-1-2">
+<section id="q1-2" aria-labelledby="heading-1-2" data-translation-section>
 <h2 id="heading-1-2">第 1 题（2）英译中</h2>
-<ol class="pairs">
+<ol class="pairs" data-translation-view="sentence">
 <li class="pair" id="q1-2-s1">
   <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
     <span class="label">原文 · 第 1 句</span>
-    <p lang="en">As the supply of <button type="button" class="term" data-word="fossil fuels">fossil fuels</button> decreases and their prices rise, coupled with the drop of price in <button type="button" class="term" data-word="thin-film">thin-film</button> <button type="button" class="term" data-word="pv">PV</button> technology, the cost of <button type="button" class="term" data-word="thin-film">thin-film</button> <button type="button" class="term" data-word="pv">PV</button> cells will be <button type="button" class="term" data-word="comparable">comparable</button> to that of conventional energy resources.</p>
+    <p lang="en">As the supply of <button type="button" class="term" data-word="fossil fuels">fossil fuels</button> decreases and their prices rise, <button type="button" class="term" data-word="coupled with">coupled with</button> the drop of price in <button type="button" class="term" data-word="thin-film">thin-film</button> <button type="button" class="term" data-word="pv">PV</button> technology, the cost of <button type="button" class="term" data-word="thin-film">thin-film</button> <button type="button" class="term" data-word="pv">PV</button> cells will be <button type="button" class="term" data-word="comparable">comparable</button> to that of <button type="button" class="term" data-word="conventional">conventional</button> energy resources.</p>
   </div>
   <div class="answer" id="q1-2-s1-answer">
     <span class="label">参考译文</span>
@@ -114,7 +140,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-2-s2">
   <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
     <span class="label">原文 · 第 2 句</span>
-    <p lang="en">In the year of 2050, <button type="button" class="term" data-word="pv">PV</button> <button type="button" class="term" data-word="installation capacity">installation capacity</button> will reach 600 <button type="button" class="term" data-word="gw">GW</button>, accounting for 5% of the national current power <button type="button" class="term" data-word="installation capacity">installation capacity</button>.</p>
+    <p lang="en">In the year of 2050, <button type="button" class="term" data-word="pv">PV</button> <button type="button" class="term" data-word="installation capacity">installation capacity</button> will reach 600 <button type="button" class="term" data-word="gw">GW</button>, <button type="button" class="term" data-word="accounting for">accounting for</button> 5% of the national current power <button type="button" class="term" data-word="installation capacity">installation capacity</button>.</p>
   </div>
   <div class="answer" id="q1-2-s2-answer">
     <span class="label">参考译文</span>
@@ -124,7 +150,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-2-s3">
   <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
     <span class="label">原文 · 第 3 句</span>
-    <p lang="en">At that time, the objective to master the related technologies of a 1000 <button type="button" class="term" data-word="mw">MW</button> <button type="button" class="term" data-word="pv">PV</button> power plant will be achieved.</p>
+    <p lang="en">At that time, the <button type="button" class="term" data-word="objective">objective</button> to <button type="button" class="term" data-word="master">master</button> the related technologies of a 1000 <button type="button" class="term" data-word="mw">MW</button> <button type="button" class="term" data-word="pv">PV</button> power plant will be achieved.</p>
   </div>
   <div class="answer" id="q1-2-s3-answer">
     <span class="label">参考译文</span>
@@ -132,10 +158,22 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
 </li>
 </ol>
+<div data-translation-view="paragraph" hidden>
+<div class="translation-paragraph">
+  <div class="paragraph-source">
+    <span class="label">原文</span>
+    <p lang="en">As the supply of <button type="button" class="term" data-word="fossil fuels">fossil fuels</button> decreases and their prices rise, <button type="button" class="term" data-word="coupled with">coupled with</button> the drop of price in <button type="button" class="term" data-word="thin-film">thin-film</button> <button type="button" class="term" data-word="pv">PV</button> technology, the cost of <button type="button" class="term" data-word="thin-film">thin-film</button> <button type="button" class="term" data-word="pv">PV</button> cells will be <button type="button" class="term" data-word="comparable">comparable</button> to that of <button type="button" class="term" data-word="conventional">conventional</button> energy resources. In the year of 2050, <button type="button" class="term" data-word="pv">PV</button> <button type="button" class="term" data-word="installation capacity">installation capacity</button> will reach 600 <button type="button" class="term" data-word="gw">GW</button>, <button type="button" class="term" data-word="accounting for">accounting for</button> 5% of the national current power <button type="button" class="term" data-word="installation capacity">installation capacity</button>. At that time, the <button type="button" class="term" data-word="objective">objective</button> to <button type="button" class="term" data-word="master">master</button> the related technologies of a 1000 <button type="button" class="term" data-word="mw">MW</button> <button type="button" class="term" data-word="pv">PV</button> power plant will be achieved.</p>
+  </div>
+  <div class="paragraph-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">随着化石燃料供应减少、价格上涨，加上薄膜光伏技术成本下降，薄膜光伏电池的成本将与常规能源的成本相当。到2050年，光伏装机容量将达到600吉瓦，相当于文章写作时全国发电总装机容量的5%。届时，将实现掌握1,000兆瓦光伏电站相关技术的目标。</p>
+  </div>
+</div>
+</div>
 </section>
-<section id="q2" aria-labelledby="heading-2">
+<section id="q2" aria-labelledby="heading-2" data-translation-section>
 <h2 id="heading-2">第 2 题 汉译英</h2>
-<ol class="pairs">
+<ol class="pairs" data-translation-view="sentence">
 <li class="pair" id="q2-s1">
   <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
     <span class="label">原文 · 第 1 句</span>
@@ -143,7 +181,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s1-answer">
     <span class="label">参考译文</span>
-    <p lang="en"><button type="button" class="term" data-word="hydropower">Hydropower</button> has reached large-scale industrial <button type="button" class="term" data-word="deployment">deployment</button> and now accounts for 16 percent of the global <button type="button" class="term" data-word="electricity mix">electricity mix</button>.</p>
+    <p lang="en"><button type="button" class="term" data-word="hydropower">Hydropower</button> has reached <button type="button" class="term" data-word="large-scale">large-scale</button> industrial <button type="button" class="term" data-word="deployment">deployment</button> and now <button type="button" class="term" data-word="accounts for">accounts for</button> 16 percent of the global <button type="button" class="term" data-word="electricity mix">electricity mix</button>.</p>
   </div>
 </li>
 <li class="pair" id="q2-s2">
@@ -153,7 +191,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s2-answer">
     <span class="label">参考译文</span>
-    <p lang="en">The wind and solar power industries are growing rapidly, with global <button type="button" class="term" data-word="installed capacity">installed capacity</button> increasing by about 40 percent a year.</p>
+    <p lang="en">The wind and solar power industries are growing rapidly, with global <button type="button" class="term" data-word="installed capacity">installed capacity</button> <button type="button" class="term" data-word="increasing by">increasing by</button> about 40 percent a year.</p>
   </div>
 </li>
 <li class="pair" id="q2-s3">
@@ -163,7 +201,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s3-answer">
     <span class="label">参考译文</span>
-    <p lang="en"><button type="button" class="term" data-word="biomass">Biomass</button> fuels and <button type="button" class="term" data-word="biomass">biomass</button> power can serve as an important supplement to <button type="button" class="term" data-word="fossil fuels">fossil fuels</button> and <button type="button" class="term" data-word="substitute for">substitute for</button> them in the future, and their technologies and industries are also developing rapidly.</p>
+    <p lang="en"><button type="button" class="term" data-word="biomass">Biomass</button> fuels and <button type="button" class="term" data-word="biomass">biomass</button> power can serve as an important <button type="button" class="term" data-word="supplement to">supplement to</button> <button type="button" class="term" data-word="fossil fuels">fossil fuels</button> and <button type="button" class="term" data-word="substitute for">substitute for</button> them in the future, and their technologies and industries are also developing rapidly.</p>
   </div>
 </li>
 <li class="pair" id="q2-s4">
@@ -173,27 +211,51 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s4-answer">
     <span class="label">参考译文</span>
-    <p lang="en"><button type="button" class="term" data-word="harnessing">Harnessing</button> <button type="button" class="term" data-word="renewable energy">renewable energy</button> is a major part of China’s energy development strategy, but a number of key technical challenges still need urgent attention.</p>
+    <p lang="en"><button type="button" class="term" data-word="harnessing">Harnessing</button> <button type="button" class="term" data-word="renewable energy">renewable energy</button> is a major part of China’s energy development strategy, but a number of key technical challenges still need <button type="button" class="term" data-word="urgent">urgent</button> attention.</p>
   </div>
 </li>
 </ol>
+<div data-translation-view="paragraph" hidden>
+<div class="translation-paragraph">
+  <div class="paragraph-source">
+    <span class="label">原文</span>
+    <p lang="zh-CN">目前，水力发电已实现大规模工业化，在全球电力结构中占比达16%。风力发电、太阳能发电产业发展迅速，全球装机容量年增长率约为40%。作为未来化石燃料的重要补充和替代来源，生物质燃料和生物质发电的技术和产业发展也很快。利用可再生能源是中国的一项重大能源发展战略，但仍有一系列关键技术亟待解决。</p>
+  </div>
+  <div class="paragraph-answer">
+    <span class="label">参考译文</span>
+    <p lang="en"><button type="button" class="term" data-word="hydropower">Hydropower</button> has reached <button type="button" class="term" data-word="large-scale">large-scale</button> industrial <button type="button" class="term" data-word="deployment">deployment</button> and now <button type="button" class="term" data-word="accounts for">accounts for</button> 16 percent of the global <button type="button" class="term" data-word="electricity mix">electricity mix</button>. The wind and solar power industries are growing rapidly, with global <button type="button" class="term" data-word="installed capacity">installed capacity</button> <button type="button" class="term" data-word="increasing by">increasing by</button> about 40 percent a year. <button type="button" class="term" data-word="biomass">Biomass</button> fuels and <button type="button" class="term" data-word="biomass">biomass</button> power can serve as an important <button type="button" class="term" data-word="supplement to">supplement to</button> <button type="button" class="term" data-word="fossil fuels">fossil fuels</button> and <button type="button" class="term" data-word="substitute for">substitute for</button> them in the future, and their technologies and industries are also developing rapidly. <button type="button" class="term" data-word="harnessing">Harnessing</button> <button type="button" class="term" data-word="renewable energy">renewable energy</button> is a major part of China’s energy development strategy, but a number of key technical challenges still need <button type="button" class="term" data-word="urgent">urgent</button> attention.</p>
+  </div>
+</div>
+</div>
 </section></div>
   <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
-    <h2 id="vocabulary-heading">高阶词汇</h2>
-    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
-    <details class="glossary"><summary>查看词汇表（25 项）</summary><dl><dt><strong lang="en">Biomass</strong><span class="term-category">四级外补充 · 原形 biomass</span></dt>
+    <h2 id="vocabulary-heading">词汇表</h2>
+    <p class="hint">高阶词汇 20 项，四级重点 22 项。四级重点以约 490 分的阅读水平为参考，侧重熟词生义和搭配。</p>
+    <details class="glossary"><summary>查看词汇表（42 项）</summary><dl><dt><strong lang="en">accounting for</strong><span class="term-category">四级重点 · 原形 account</span></dt>
+<dd>动词短语 占……比例<span class="term-context">account for 后接百分比，说明光伏装机容量占参照总容量的比例。</span></dd>
+<dt><strong lang="en">accounts for</strong><span class="term-category">四级重点 · 原形 account</span></dt>
+<dd>动词短语 占……比例<span class="term-context">这里说明水力发电在全球电力结构中的比例。</span></dd>
+<dt><strong lang="en">annually</strong><span class="term-category">四级重点 · 原形 annual</span></dt>
+<dd>adv. 每年，逐年<span class="term-context">cut annually 表示按年削减。</span></dd>
+<dt><strong lang="en">Biomass</strong><span class="term-category">四级外补充 · 原形 biomass</span></dt>
 <dd>n. 生物质<span class="term-context">可用作燃料或发电原料的有机物。</span></dd>
-<dt><strong lang="en">comparable</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">comparable</strong><span class="term-category">四级重点</span></dt>
 <dd>adj. 可相比的，相当的<span class="term-context">be comparable to 表示成本接近。</span></dd>
-<dt><strong lang="en">confront</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">confront</strong><span class="term-category">四级重点</span></dt>
 <dd>v. 面对，应对<span class="term-context">confront the challenge 指主动应对挑战。</span></dd>
+<dt><strong lang="en">conventional</strong><span class="term-category">四级重点</span></dt>
+<dd>adj. 常规的，传统的<span class="term-context">conventional energy resources 指传统能源，与新型技术形成对照。</span></dd>
+<dt><strong lang="en">coupled with</strong><span class="term-category">四级重点 · 原形 couple</span></dt>
+<dd>短语 加上，与……相结合<span class="term-context">句中把燃料价格变化与光伏技术降价两个因素联系起来。</span></dd>
 <dt><strong lang="en">deployment</strong><span class="term-category">六级词</span></dt>
 <dd>n. 部署，投入应用<span class="term-context">指水力发电大规模投入工业应用。</span></dd>
 <dt><strong lang="en">downplay</strong><span class="term-category">四级外补充</span></dt>
 <dd>v. 淡化，降低重要性<span class="term-context">此处指降低对补贴的重视或依赖。</span></dd>
 <dt><strong lang="en">electricity mix</strong><span class="term-category">四级外补充</span></dt>
 <dd>n. phr. 电力结构<span class="term-context">不同发电来源在总电量中的构成。</span></dd>
-<dt><strong lang="en">excessive</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">eventually</strong><span class="term-category">四级重点</span></dt>
+<dd>adv. 最终<span class="term-context">说明经过一段发展过程后出现产量过剩。</span></dd>
+<dt><strong lang="en">excessive</strong><span class="term-category">四级重点</span></dt>
 <dd>adj. 过多的，过度的<span class="term-context">excessive output 指产量超过需求。</span></dd>
 <dt><strong lang="en">fossil fuels</strong><span class="term-category">四级外补充 · 原形 fossil fuel</span></dt>
 <dd>n. phr. 化石燃料<span class="term-context">如煤、石油和天然气。</span></dd>
@@ -201,22 +263,36 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <dd>n. 电网<span class="term-context">connected to the grid 为“并网”。</span></dd>
 <dt><strong lang="en">GW</strong><span class="term-category">四级外补充 · 原形 gw</span></dt>
 <dd>abbr. 吉瓦<span class="term-context">1 吉瓦等于 1,000 兆瓦。</span></dd>
-<dt><strong lang="en">Harnessing</strong><span class="term-category">四级外补充 · 原形 harness</span></dt>
+<dt><strong lang="en">Harnessing</strong><span class="term-category">四级重点 · 原形 harness</span></dt>
 <dd>v. 利用，开发<span class="term-context">harness renewable energy 指开发利用可再生能源。</span></dd>
 <dt><strong lang="en">Hydropower</strong><span class="term-category">四级外补充 · 原形 hydropower</span></dt>
 <dd>n. 水力发电<span class="term-context">利用水流或落差发电。</span></dd>
 <dt><strong lang="en">imbalanced</strong><span class="term-category">四级外补充</span></dt>
 <dd>adj. 失衡的<span class="term-context">描述需求和供给之间不平衡。</span></dd>
-<dt><strong lang="en">incentives</strong><span class="term-category">四级外补充 · 原形 incentive</span></dt>
+<dt><strong lang="en">incentives</strong><span class="term-category">四级重点 · 原形 incentive</span></dt>
 <dd>n. 激励措施<span class="term-context">此处指鼓励行业发展的政策。</span></dd>
+<dt><strong lang="en">increasing by</strong><span class="term-category">四级重点 · 原形 increase</span></dt>
+<dd>动词短语 增加了<span class="term-context">increase by 后接增幅，本句指全球装机容量每年增长约40%。</span></dd>
 <dt><strong lang="en">installation capacity</strong><span class="term-category">四级外补充 · 原形 installed capacity</span></dt>
 <dd>n. phr. 装机容量<span class="term-context">装设的发电设备额定容量之和。</span></dd>
 <dt><strong lang="en">installed capacity</strong><span class="term-category">四级外补充</span></dt>
 <dd>n. phr. 装机容量<span class="term-context">装设的发电设备额定容量之和。</span></dd>
+<dt><strong lang="en">large-scale</strong><span class="term-category">四级重点 · 原形 scale</span></dt>
+<dd>adj. 大规模的<span class="term-context">large-scale industrial deployment 指工业化应用已达到较大规模。</span></dd>
+<dt><strong lang="en">led to</strong><span class="term-category">四级重点 · 原形 lead</span></dt>
+<dd>动词短语 导致<span class="term-context">lead to 后接结果，这里是激励措施导致产量过剩。</span></dd>
+<dt><strong lang="en">master</strong><span class="term-category">四级重点</span></dt>
+<dd>v. 掌握<span class="term-context">master the technologies 表示熟练掌握相关技术，而非“主人”。</span></dd>
+<dt><strong lang="en">maturing</strong><span class="term-category">四级重点 · 原形 mature</span></dt>
+<dd>adj. 日趋成熟的<span class="term-context">a maturing industry 指正在逐步走向成熟的行业。</span></dd>
 <dt><strong lang="en">module</strong><span class="term-category">四级外补充</span></dt>
 <dd>n. 组件，模块<span class="term-context">solar module 指光伏组件。</span></dd>
 <dt><strong lang="en">MW</strong><span class="term-category">四级外补充 · 原形 mw</span></dt>
 <dd>abbr. 兆瓦<span class="term-context">1 兆瓦等于 1,000 千瓦。</span></dd>
+<dt><strong lang="en">objective</strong><span class="term-category">四级重点</span></dt>
+<dd>n. 目标<span class="term-context">the objective to master... 指掌握相关技术这一目标。</span></dd>
+<dt><strong lang="en">output</strong><span class="term-category">四级重点</span></dt>
+<dd>n. 产量<span class="term-context">excessive output 指生产数量超过实际需求。</span></dd>
 <dt><strong lang="en">PV</strong><span class="term-category">四级外补充 · 原形 pv</span></dt>
 <dd>abbr. 光伏<span class="term-context">photovoltaic 的缩写。</span></dd>
 <dt><strong lang="en">redressed</strong><span class="term-category">四级外补充 · 原形 redress</span></dt>
@@ -225,21 +301,27 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <dd>n. phr. 可再生能源<span class="term-context">如风能、太阳能或水能。</span></dd>
 <dt><strong lang="en">rolled out</strong><span class="term-category">四级外补充 · 原形 roll out</span></dt>
 <dd>v. phr. 推出，开始实施<span class="term-context">常用于政策、产品或服务。</span></dd>
+<dt><strong lang="en">sectors</strong><span class="term-category">四级重点 · 原形 sector</span></dt>
+<dd>n. 行业，部门<span class="term-context">这里指政府推出激励措施的多个行业。</span></dd>
+<dt><strong lang="en">steep decline</strong><span class="term-category">四级重点 · 原形 steep</span></dt>
+<dd>名词短语 大幅下降<span class="term-context">steep 与 decline 搭配，强调价格下降的幅度大。</span></dd>
 <dt><strong lang="en">subsidies</strong><span class="term-category">六级词 · 原形 subsidy</span></dt>
 <dd>n. 补贴<span class="term-context">指政府提供的财政支持。</span></dd>
 <dt><strong lang="en">substitute for</strong><span class="term-category">四级外补充</span></dt>
 <dd>v. phr. 替代<span class="term-context">指生物质能源作为部分化石燃料的替代来源。</span></dd>
+<dt><strong lang="en">supplement to</strong><span class="term-category">四级重点 · 原形 supplement</span></dt>
+<dd>名词短语 对……的补充<span class="term-context">a supplement to fossil fuels 指生物质能源可作为化石燃料的补充来源。</span></dd>
 <dt><strong lang="en">thin-film</strong><span class="term-category">四级外补充</span></dt>
-<dd>adj. 薄膜的<span class="term-context">thin-film PV cells 指薄膜光伏电池。</span></dd></dl></details>
+<dd>adj. 薄膜的<span class="term-context">thin-film PV cells 指薄膜光伏电池。</span></dd>
+<dt><strong lang="en">urgent</strong><span class="term-category">四级重点</span></dt>
+<dd>adj. 紧迫的<span class="term-context">need urgent attention 表示问题需要及时重视和处理。</span></dd></dl></details>
   </section>
   <footer>题面据教材校录，参考译文按句编写。</footer>
 </main>
 <div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
-<script id="word-definitions" type="application/json">{"confront": {"heading": "v. 面对，应对", "note": "confront the challenge 指主动应对挑战。", "category": "四级外补充"}, "rolled out": {"heading": "v. phr. 推出，开始实施", "note": "常用于政策、产品或服务。", "category": "四级外补充"}, "incentives": {"heading": "n. 激励措施", "note": "此处指鼓励行业发展的政策。", "category": "四级外补充"}, "pv": {"heading": "abbr. 光伏", "note": "photovoltaic 的缩写。", "category": "四级外补充"}, "excessive": {"heading": "adj. 过多的，过度的", "note": "excessive output 指产量超过需求。", "category": "四级外补充"}, "module": {"heading": "n. 组件，模块", "note": "solar module 指光伏组件。", "category": "四级外补充"}, "imbalanced": {"heading": "adj. 失衡的", "note": "描述需求和供给之间不平衡。", "category": "四级外补充"}, "redressed": {"heading": "v. 纠正，补救", "note": "指纠正供需失衡。", "category": "四级外补充"}, "downplay": {"heading": "v. 淡化，降低重要性", "note": "此处指降低对补贴的重视或依赖。", "category": "四级外补充"}, "subsidies": {"heading": "n. 补贴", "note": "指政府提供的财政支持。", "category": "六级词"}, "grid": {"heading": "n. 电网", "note": "connected to the grid 为“并网”。", "category": "六级词"}, "thin-film": {"heading": "adj. 薄膜的", "note": "thin-film PV cells 指薄膜光伏电池。", "category": "四级外补充"}, "fossil fuels": {"heading": "n. phr. 化石燃料", "note": "如煤、石油和天然气。", "category": "四级外补充"}, "comparable": {"heading": "adj. 可相比的，相当的", "note": "be comparable to 表示成本接近。", "category": "四级外补充"}, "installation capacity": {"heading": "n. phr. 装机容量", "note": "装设的发电设备额定容量之和。", "category": "四级外补充"}, "installed capacity": {"heading": "n. phr. 装机容量", "note": "装设的发电设备额定容量之和。", "category": "四级外补充"}, "gw": {"heading": "abbr. 吉瓦", "note": "1 吉瓦等于 1,000 兆瓦。", "category": "四级外补充"}, "mw": {"heading": "abbr. 兆瓦", "note": "1 兆瓦等于 1,000 千瓦。", "category": "四级外补充"}, "hydropower": {"heading": "n. 水力发电", "note": "利用水流或落差发电。", "category": "四级外补充"}, "deployment": {"heading": "n. 部署，投入应用", "note": "指水力发电大规模投入工业应用。", "category": "六级词"}, "electricity mix": {"heading": "n. phr. 电力结构", "note": "不同发电来源在总电量中的构成。", "category": "四级外补充"}, "biomass": {"heading": "n. 生物质", "note": "可用作燃料或发电原料的有机物。", "category": "四级外补充"}, "substitute for": {"heading": "v. phr. 替代", "note": "指生物质能源作为部分化石燃料的替代来源。", "category": "四级外补充"}, "harnessing": {"heading": "v. 利用，开发", "note": "harness renewable energy 指开发利用可再生能源。", "category": "四级外补充"}, "renewable energy": {"heading": "n. phr. 可再生能源", "note": "如风能、太阳能或水能。", "category": "四级外补充"}}</script>
+<script id="word-definitions" type="application/json">{"confront": {"heading": "v. 面对，应对", "note": "confront the challenge 指主动应对挑战。", "category": "四级重点"}, "rolled out": {"heading": "v. phr. 推出，开始实施", "note": "常用于政策、产品或服务。", "category": "四级外补充"}, "incentives": {"heading": "n. 激励措施", "note": "此处指鼓励行业发展的政策。", "category": "四级重点"}, "pv": {"heading": "abbr. 光伏", "note": "photovoltaic 的缩写。", "category": "四级外补充"}, "excessive": {"heading": "adj. 过多的，过度的", "note": "excessive output 指产量超过需求。", "category": "四级重点"}, "module": {"heading": "n. 组件，模块", "note": "solar module 指光伏组件。", "category": "四级外补充"}, "imbalanced": {"heading": "adj. 失衡的", "note": "描述需求和供给之间不平衡。", "category": "四级外补充"}, "redressed": {"heading": "v. 纠正，补救", "note": "指纠正供需失衡。", "category": "四级外补充"}, "downplay": {"heading": "v. 淡化，降低重要性", "note": "此处指降低对补贴的重视或依赖。", "category": "四级外补充"}, "subsidies": {"heading": "n. 补贴", "note": "指政府提供的财政支持。", "category": "六级词"}, "grid": {"heading": "n. 电网", "note": "connected to the grid 为“并网”。", "category": "六级词"}, "thin-film": {"heading": "adj. 薄膜的", "note": "thin-film PV cells 指薄膜光伏电池。", "category": "四级外补充"}, "fossil fuels": {"heading": "n. phr. 化石燃料", "note": "如煤、石油和天然气。", "category": "四级外补充"}, "comparable": {"heading": "adj. 可相比的，相当的", "note": "be comparable to 表示成本接近。", "category": "四级重点"}, "installation capacity": {"heading": "n. phr. 装机容量", "note": "装设的发电设备额定容量之和。", "category": "四级外补充"}, "installed capacity": {"heading": "n. phr. 装机容量", "note": "装设的发电设备额定容量之和。", "category": "四级外补充"}, "gw": {"heading": "abbr. 吉瓦", "note": "1 吉瓦等于 1,000 兆瓦。", "category": "四级外补充"}, "mw": {"heading": "abbr. 兆瓦", "note": "1 兆瓦等于 1,000 千瓦。", "category": "四级外补充"}, "hydropower": {"heading": "n. 水力发电", "note": "利用水流或落差发电。", "category": "四级外补充"}, "deployment": {"heading": "n. 部署，投入应用", "note": "指水力发电大规模投入工业应用。", "category": "六级词"}, "electricity mix": {"heading": "n. phr. 电力结构", "note": "不同发电来源在总电量中的构成。", "category": "四级外补充"}, "biomass": {"heading": "n. 生物质", "note": "可用作燃料或发电原料的有机物。", "category": "四级外补充"}, "substitute for": {"heading": "v. phr. 替代", "note": "指生物质能源作为部分化石燃料的替代来源。", "category": "四级外补充"}, "harnessing": {"heading": "v. 利用，开发", "note": "harness renewable energy 指开发利用可再生能源。", "category": "四级重点"}, "renewable energy": {"heading": "n. phr. 可再生能源", "note": "如风能、太阳能或水能。", "category": "四级外补充"}, "led to": {"heading": "动词短语 导致", "note": "lead to 后接结果，这里是激励措施导致产量过剩。", "category": "四级重点"}, "sectors": {"heading": "n. 行业，部门", "note": "这里指政府推出激励措施的多个行业。", "category": "四级重点"}, "output": {"heading": "n. 产量", "note": "excessive output 指生产数量超过实际需求。", "category": "四级重点"}, "eventually": {"heading": "adv. 最终", "note": "说明经过一段发展过程后出现产量过剩。", "category": "四级重点"}, "steep decline": {"heading": "名词短语 大幅下降", "note": "steep 与 decline 搭配，强调价格下降的幅度大。", "category": "四级重点"}, "annually": {"heading": "adv. 每年，逐年", "note": "cut annually 表示按年削减。", "category": "四级重点"}, "maturing": {"heading": "adj. 日趋成熟的", "note": "a maturing industry 指正在逐步走向成熟的行业。", "category": "四级重点"}, "coupled with": {"heading": "短语 加上，与……相结合", "note": "句中把燃料价格变化与光伏技术降价两个因素联系起来。", "category": "四级重点"}, "conventional": {"heading": "adj. 常规的，传统的", "note": "conventional energy resources 指传统能源，与新型技术形成对照。", "category": "四级重点"}, "accounting for": {"heading": "动词短语 占……比例", "note": "account for 后接百分比，说明光伏装机容量占参照总容量的比例。", "category": "四级重点"}, "objective": {"heading": "n. 目标", "note": "the objective to master... 指掌握相关技术这一目标。", "category": "四级重点"}, "master": {"heading": "v. 掌握", "note": "master the technologies 表示熟练掌握相关技术，而非“主人”。", "category": "四级重点"}, "large-scale": {"heading": "adj. 大规模的", "note": "large-scale industrial deployment 指工业化应用已达到较大规模。", "category": "四级重点"}, "accounts for": {"heading": "动词短语 占……比例", "note": "这里说明水力发电在全球电力结构中的比例。", "category": "四级重点"}, "increasing by": {"heading": "动词短语 增加了", "note": "increase by 后接增幅，本句指全球装机容量每年增长约40%。", "category": "四级重点"}, "supplement to": {"heading": "名词短语 对……的补充", "note": "a supplement to fossil fuels 指生物质能源可作为化石燃料的补充来源。", "category": "四级重点"}, "urgent": {"heading": "adj. 紧迫的", "note": "need urgent attention 表示问题需要及时重视和处理。", "category": "四级重点"}}</script>
 <script>
-const button = document.getElementById("toggle-answers");
 const exercises = document.getElementById("exercises");
-const answers = [...exercises.querySelectorAll(".answer")];
 let selectedPair = null;
 const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
 const tip = document.getElementById("word-tooltip");
@@ -278,18 +360,6 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") hide
 window.addEventListener("scroll", hideWord, { passive: true });
 window.addEventListener("resize", hideWord);
 
-button.addEventListener("click", () => {
-  hideWord();
-  const show = button.getAttribute("aria-pressed") !== "true";
-  button.setAttribute("aria-pressed", String(show));
-  for (const answer of answers) {
-    answer.hidden = !show;
-    const source = answer.previousElementSibling;
-    if (show) source.setAttribute("aria-describedby", answer.id);
-    else source.removeAttribute("aria-describedby");
-  }
-});
-
 document.addEventListener("click", (event) => {
   const word = event.target.closest(".term");
   if (word) showWord(word);
@@ -299,5 +369,28 @@ document.addEventListener("click", (event) => {
   selectedPair = source ? source.parentElement : null;
   if (selectedPair) selectedPair.classList.add("is-selected");
 });
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
 </script>
 </body></html>

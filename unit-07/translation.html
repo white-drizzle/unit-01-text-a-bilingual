@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>U7 翻译作业 · 逐句对照</title>
+<title>U7 翻译作业 · 双语对照</title>
 <style>
 :root { color-scheme: light; --ink: #242322; --muted: #6b6059; --brand: #8b3a3a; --line: #e4dfd7; --paper: #fdfbf7; }
 * { box-sizing: border-box; }
@@ -48,6 +48,17 @@ h2 { color: #6f3030; font-size: 21px; margin: 0 0 12px; }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 12px; }
 @media (max-width: 420px) { #toggle-answers { margin-left: 0; } .source, .answer { padding-inline: 12px; } }
 @media print { .toolbar, .breadcrumb, .hint, #word-tooltip { display: none; } .pair { break-inside: avoid; } }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+.translation-paragraph { border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 10px; }
+.paragraph-source, .paragraph-answer { padding: 11px 16px; }
+.paragraph-answer { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #faf6ef; }
+.translation-paragraph p { margin: 0; }
+@media (max-width: 420px) { .paragraph-source, .paragraph-answer { padding-inline: 12px; } }
 </style>
 </head><body>
 <header><div class="wrap">
@@ -57,19 +68,22 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 </div></header>
 <nav class="toolbar" aria-label="题目导航"><div class="wrap actions">
   <a href="#q1-1">英译中（1）</a><a href="#q1-2">英译中（2）</a><a href="#q2">汉译英</a>
-  <a href="#vocabulary">高阶词汇</a>
-  <button type="button" id="toggle-answers" aria-controls="exercises" aria-pressed="true">显示参考译文</button>
+  <a href="#vocabulary">词汇表</a>
+  <div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div>
 </div></nav>
 <main class="wrap">
-  <p class="hint">悬停或点按虚线词汇查看语境义。聚焦原文可高亮对应译文，练习时可隐藏参考译文。</p>
+  <p class="hint">带虚线的词可以悬停或点按查看词义。</p>
   <div id="exercises">
-<section id="q1-1" aria-labelledby="heading-1-1">
+<section id="q1-1" aria-labelledby="heading-1-1" data-translation-section>
 <h2 id="heading-1-1">第 1 题（1）英译中</h2>
-<ol class="pairs">
+<ol class="pairs" data-translation-view="sentence">
 <li class="pair" id="q1-1-s1">
   <div class="source" tabindex="0" aria-describedby="q1-1-s1-answer">
     <span class="label">原文 · 第 1 句</span>
-    <p lang="en">By 2025, AI will be <button type="button" class="term" data-word="integrated">integrated</button> into many aspects of our daily lives, from education to entertainment, from health to finance.</p>
+    <p lang="en">By 2025, AI will be <button type="button" class="term" data-word="integrated">integrated</button> into many <button type="button" class="term" data-word="aspects">aspects</button> of our daily lives, from education to entertainment, from health to finance.</p>
   </div>
   <div class="answer" id="q1-1-s1-answer">
     <span class="label">参考译文</span>
@@ -79,7 +93,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-1-s2">
   <div class="source" tabindex="0" aria-describedby="q1-1-s2-answer">
     <span class="label">原文 · 第 2 句</span>
-    <p lang="en">AI will enable us to do more with less time and effort, improving our productivity and <button type="button" class="term" data-word="well-being">well-being</button>.</p>
+    <p lang="en">AI will enable us to do more with less time and effort, improving our <button type="button" class="term" data-word="productivity">productivity</button> and <button type="button" class="term" data-word="well-being">well-being</button>.</p>
   </div>
   <div class="answer" id="q1-1-s2-answer">
     <span class="label">参考译文</span>
@@ -109,7 +123,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-1-s5">
   <div class="source" tabindex="0" aria-describedby="q1-1-s5-answer">
     <span class="label">原文 · 第 5 句</span>
-    <p lang="en">AI can also help us learn new skills, access new information and express ourselves creatively with <button type="button" class="term" data-word="generative ai">generative AI</button>.</p>
+    <p lang="en">AI can also help us learn new skills, <button type="button" class="term" data-word="access new information">access new information</button> and express ourselves creatively with <button type="button" class="term" data-word="generative ai">generative AI</button>.</p>
   </div>
   <div class="answer" id="q1-1-s5-answer">
     <span class="label">参考译文</span>
@@ -117,14 +131,26 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
 </li>
 </ol>
+<div data-translation-view="paragraph" hidden>
+<div class="translation-paragraph">
+  <div class="paragraph-source">
+    <span class="label">原文</span>
+    <p lang="en">By 2025, AI will be <button type="button" class="term" data-word="integrated">integrated</button> into many <button type="button" class="term" data-word="aspects">aspects</button> of our daily lives, from education to entertainment, from health to finance. AI will enable us to do more with less time and effort, improving our <button type="button" class="term" data-word="productivity">productivity</button> and <button type="button" class="term" data-word="well-being">well-being</button>. As we can see, the latest development in the field of AI is not only about replacing humans but also about <button type="button" class="term" data-word="augmenting">augmenting</button> them. In the next few years, AI will continue to help us perform tasks that are too difficult, dangerous or <button type="button" class="term" data-word="tedious">tedious</button> for us, such as driving, <button type="button" class="term" data-word="diagnosing">diagnosing</button> diseases or translating languages. AI can also help us learn new skills, <button type="button" class="term" data-word="access new information">access new information</button> and express ourselves creatively with <button type="button" class="term" data-word="generative ai">generative AI</button>.</p>
+  </div>
+  <div class="paragraph-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">到2025年，人工智能将融入日常生活的许多方面，从教育到娱乐，从健康到金融。人工智能将使我们用更少的时间和精力完成更多事情，提高生产效率和生活质量。可以看到，人工智能领域的最新进展既涉及替代部分人力，也涉及增强人的能力。未来几年，人工智能将继续帮助我们完成过于困难、危险或繁琐的任务，如驾驶、诊断疾病或翻译不同语言。借助生成式人工智能，我们还可以学习新技能、获取新信息，并以富有创意的方式表达自己。</p>
+  </div>
+</div>
+</div>
 </section>
-<section id="q1-2" aria-labelledby="heading-1-2">
+<section id="q1-2" aria-labelledby="heading-1-2" data-translation-section>
 <h2 id="heading-1-2">第 1 题（2）英译中</h2>
-<ol class="pairs">
+<ol class="pairs" data-translation-view="sentence">
 <li class="pair" id="q1-2-s1">
   <div class="source" tabindex="0" aria-describedby="q1-2-s1-answer">
     <span class="label">原文 · 第 1 句</span>
-    <p lang="en">Chinese technology enterprises should <button type="button" class="term" data-word="pool more resources">pool more resources</button> into the basic research of crucial technologies, improve independent innovation capacities and strengthen exchanges and cooperation with companies both at home and abroad so as to build an open, <button type="button" class="term" data-word="collaborative">collaborative</button> and innovative AI industrial <button type="button" class="term" data-word="ecosystem">ecosystem</button>.</p>
+    <p lang="en">Chinese technology <button type="button" class="term" data-word="enterprises">enterprises</button> should <button type="button" class="term" data-word="pool more resources">pool more resources</button> into the basic research of <button type="button" class="term" data-word="crucial technologies">crucial technologies</button>, improve independent <button type="button" class="term" data-word="innovation capacities">innovation capacities</button> and strengthen exchanges and cooperation with companies both at home and abroad so as to build an open, <button type="button" class="term" data-word="collaborative">collaborative</button> and innovative AI industrial <button type="button" class="term" data-word="ecosystem">ecosystem</button>.</p>
   </div>
   <div class="answer" id="q1-2-s1-answer">
     <span class="label">参考译文</span>
@@ -134,7 +160,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-2-s2">
   <div class="source" tabindex="0" aria-describedby="q1-2-s2-answer">
     <span class="label">原文 · 第 2 句</span>
-    <p lang="en">Moreover, the <button type="button" class="term" data-word="multimodal">multimodal</button> large language model, which possesses the ability to generate <button type="button" class="term" data-word="high-resolution">high-resolution</button> video clips based on given <button type="button" class="term" data-word="text prompts">text prompts</button>, is an <button type="button" class="term" data-word="undeniable">undeniable</button> future development direction for <button type="button" class="term" data-word="generative ai">generative AI</button> technology and will <button type="button" class="term" data-word="inject">inject</button> strong <button type="button" class="term" data-word="impetus">impetus</button> into a new round of industrial development.</p>
+    <p lang="en">Moreover, the <button type="button" class="term" data-word="multimodal">multimodal</button> large language model, which <button type="button" class="term" data-word="possesses">possesses</button> the ability to generate <button type="button" class="term" data-word="high-resolution">high-resolution</button> video clips based on given <button type="button" class="term" data-word="text prompts">text prompts</button>, is an <button type="button" class="term" data-word="undeniable">undeniable</button> future development direction for <button type="button" class="term" data-word="generative ai">generative AI</button> technology and will <button type="button" class="term" data-word="inject">inject</button> strong <button type="button" class="term" data-word="impetus">impetus</button> into <button type="button" class="term" data-word="a new round of">a new round of</button> industrial development.</p>
   </div>
   <div class="answer" id="q1-2-s2-answer">
     <span class="label">参考译文</span>
@@ -144,7 +170,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <li class="pair" id="q1-2-s3">
   <div class="source" tabindex="0" aria-describedby="q1-2-s3-answer">
     <span class="label">原文 · 第 3 句</span>
-    <p lang="en">With the wide application of AI technology, the demand for <button type="button" class="term" data-word="infrastructure">infrastructure</button> such as <button type="button" class="term" data-word="computing power">computing power</button>, <button type="button" class="term" data-word="servers">servers</button> and chips will grow <button type="button" class="term" data-word="exponentially">exponentially</button>, which will significantly promote the coordinated development of <button type="button" class="term" data-word="upstream">upstream</button> and <button type="button" class="term" data-word="downstream">downstream</button> <button type="button" class="term" data-word="segments">segments</button> of China’s AI industrial chain.</p>
+    <p lang="en">With the wide application of AI technology, the demand for <button type="button" class="term" data-word="infrastructure">infrastructure</button> such as <button type="button" class="term" data-word="computing power">computing power</button>, <button type="button" class="term" data-word="servers">servers</button> and chips will grow <button type="button" class="term" data-word="exponentially">exponentially</button>, which will <button type="button" class="term" data-word="significantly">significantly</button> promote the <button type="button" class="term" data-word="coordinated development">coordinated development</button> of <button type="button" class="term" data-word="upstream">upstream</button> and <button type="button" class="term" data-word="downstream">downstream</button> <button type="button" class="term" data-word="segments">segments</button> of China’s AI industrial chain.</p>
   </div>
   <div class="answer" id="q1-2-s3-answer">
     <span class="label">参考译文</span>
@@ -152,10 +178,22 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
 </li>
 </ol>
+<div data-translation-view="paragraph" hidden>
+<div class="translation-paragraph">
+  <div class="paragraph-source">
+    <span class="label">原文</span>
+    <p lang="en">Chinese technology <button type="button" class="term" data-word="enterprises">enterprises</button> should <button type="button" class="term" data-word="pool more resources">pool more resources</button> into the basic research of <button type="button" class="term" data-word="crucial technologies">crucial technologies</button>, improve independent <button type="button" class="term" data-word="innovation capacities">innovation capacities</button> and strengthen exchanges and cooperation with companies both at home and abroad so as to build an open, <button type="button" class="term" data-word="collaborative">collaborative</button> and innovative AI industrial <button type="button" class="term" data-word="ecosystem">ecosystem</button>. Moreover, the <button type="button" class="term" data-word="multimodal">multimodal</button> large language model, which <button type="button" class="term" data-word="possesses">possesses</button> the ability to generate <button type="button" class="term" data-word="high-resolution">high-resolution</button> video clips based on given <button type="button" class="term" data-word="text prompts">text prompts</button>, is an <button type="button" class="term" data-word="undeniable">undeniable</button> future development direction for <button type="button" class="term" data-word="generative ai">generative AI</button> technology and will <button type="button" class="term" data-word="inject">inject</button> strong <button type="button" class="term" data-word="impetus">impetus</button> into <button type="button" class="term" data-word="a new round of">a new round of</button> industrial development. With the wide application of AI technology, the demand for <button type="button" class="term" data-word="infrastructure">infrastructure</button> such as <button type="button" class="term" data-word="computing power">computing power</button>, <button type="button" class="term" data-word="servers">servers</button> and chips will grow <button type="button" class="term" data-word="exponentially">exponentially</button>, which will <button type="button" class="term" data-word="significantly">significantly</button> promote the <button type="button" class="term" data-word="coordinated development">coordinated development</button> of <button type="button" class="term" data-word="upstream">upstream</button> and <button type="button" class="term" data-word="downstream">downstream</button> <button type="button" class="term" data-word="segments">segments</button> of China’s AI industrial chain.</p>
+  </div>
+  <div class="paragraph-answer">
+    <span class="label">参考译文</span>
+    <p lang="zh-CN">中国科技企业应把更多资源集中投入关键技术的基础研究，提高自主创新能力，加强与国内外企业的交流合作，构建开放、协同、创新的人工智能产业生态。此外，多模态大语言模型能够根据给定的文本提示生成高分辨率视频片段，无疑是生成式人工智能技术未来的发展方向之一，将为新一轮产业发展注入强劲动力。随着人工智能技术的广泛应用，对算力、服务器和芯片等基础设施的需求将呈指数增长，从而有力推动中国人工智能产业链上下游各环节协调发展。</p>
+  </div>
+</div>
+</div>
 </section>
-<section id="q2" aria-labelledby="heading-2">
+<section id="q2" aria-labelledby="heading-2" data-translation-section>
 <h2 id="heading-2">第 2 题 汉译英</h2>
-<ol class="pairs">
+<ol class="pairs" data-translation-view="sentence">
 <li class="pair" id="q2-s1">
   <div class="source" tabindex="0" aria-describedby="q2-s1-answer">
     <span class="label">原文 · 第 1 句</span>
@@ -163,7 +201,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s1-answer">
     <span class="label">参考译文</span>
-    <p lang="en">As <button type="button" class="term" data-word="generative ai">generative AI</button> and deep learning <button type="button" class="term" data-word="algorithms">algorithms</button> improve, AI can address more complex problems and is becoming an important tool for innovation in how businesses deliver services.</p>
+    <p lang="en">As <button type="button" class="term" data-word="generative ai">generative AI</button> and deep learning <button type="button" class="term" data-word="algorithms">algorithms</button> improve, AI can <button type="button" class="term" data-word="address">address</button> more complex problems and is becoming an important tool for innovation in how businesses deliver services.</p>
   </div>
 </li>
 <li class="pair" id="q2-s2">
@@ -173,7 +211,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s2-answer">
     <span class="label">参考译文</span>
-    <p lang="en">Most companies will make a major shift in their technology investment priorities by spending more on implementing AI and adopting <button type="button" class="term" data-word="ai-enhanced">AI-enhanced</button> products and services.</p>
+    <p lang="en">Most companies will make a <button type="button" class="term" data-word="major shift">major shift</button> in their technology <button type="button" class="term" data-word="investment priorities">investment priorities</button> by spending more on <button type="button" class="term" data-word="implementing">implementing</button> AI and <button type="button" class="term" data-word="adopting">adopting</button> <button type="button" class="term" data-word="ai-enhanced">AI-enhanced</button> products and services.</p>
   </div>
 </li>
 <li class="pair" id="q2-s3">
@@ -193,25 +231,53 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </div>
   <div class="answer" id="q2-s4-answer">
     <span class="label">参考译文</span>
-    <p lang="en">AI has considerable potential in business services: it can analyze customer behavior to deliver more precise and <button type="button" class="term" data-word="personalized">personalized</button> services, help companies refine and adjust their strategies, and improve performance.</p>
+    <p lang="en">AI has <button type="button" class="term" data-word="considerable potential">considerable potential</button> in business services: it can analyze customer behavior to deliver more <button type="button" class="term" data-word="precise">precise</button> and <button type="button" class="term" data-word="personalized">personalized</button> services, help companies <button type="button" class="term" data-word="refine">refine</button> and adjust their strategies, and improve <button type="button" class="term" data-word="performance">performance</button>.</p>
   </div>
 </li>
 </ol>
+<div data-translation-view="paragraph" hidden>
+<div class="translation-paragraph">
+  <div class="paragraph-source">
+    <span class="label">原文</span>
+    <p lang="zh-CN">随着生成式人工智能和深度学习算法的优化，人工智能技术可以用来解决更复杂的问题，正逐渐成为推动企业服务模式创新的重要工具。大多数企业的技术投资重心将经历重大转变，即增加对人工智能实施和人工智能增强型产品和服务采用的投入。生成式人工智能技术正在推动制造业、运输业、能源业、医疗保健业和零售业等各行各业的数字化转型。在企业服务领域，人工智能技术具有巨大的应用潜力，因为它可以通过分析客户行为来为客户提供更准确、更个性化的服务，帮助公司优化和调整战略，并改善其绩效。</p>
+  </div>
+  <div class="paragraph-answer">
+    <span class="label">参考译文</span>
+    <p lang="en">As <button type="button" class="term" data-word="generative ai">generative AI</button> and deep learning <button type="button" class="term" data-word="algorithms">algorithms</button> improve, AI can <button type="button" class="term" data-word="address">address</button> more complex problems and is becoming an important tool for innovation in how businesses deliver services. Most companies will make a <button type="button" class="term" data-word="major shift">major shift</button> in their technology <button type="button" class="term" data-word="investment priorities">investment priorities</button> by spending more on <button type="button" class="term" data-word="implementing">implementing</button> AI and <button type="button" class="term" data-word="adopting">adopting</button> <button type="button" class="term" data-word="ai-enhanced">AI-enhanced</button> products and services. <button type="button" class="term" data-word="generative ai">Generative AI</button> is driving <button type="button" class="term" data-word="digital transformation">digital transformation</button> across industries, including manufacturing, transportation, energy, healthcare and retail. AI has <button type="button" class="term" data-word="considerable potential">considerable potential</button> in business services: it can analyze customer behavior to deliver more <button type="button" class="term" data-word="precise">precise</button> and <button type="button" class="term" data-word="personalized">personalized</button> services, help companies <button type="button" class="term" data-word="refine">refine</button> and adjust their strategies, and improve <button type="button" class="term" data-word="performance">performance</button>.</p>
+  </div>
+</div>
+</div>
 </section></div>
   <section class="vocabulary" id="vocabulary" aria-labelledby="vocabulary-heading">
-    <h2 id="vocabulary-heading">高阶词汇</h2>
-    <p class="hint">六级词、六级词派生和四级外补充词义按本页语境整理。</p>
-    <details class="glossary"><summary>查看词汇表（26 项）</summary><dl><dt><strong lang="en">AI-enhanced</strong><span class="term-category">四级外补充 · 原形 ai-enhanced</span></dt>
+    <h2 id="vocabulary-heading">词汇表</h2>
+    <p class="hint">高阶词汇 19 项，四级重点 26 项。四级重点以约 490 分的阅读水平为参考，侧重熟词生义和搭配。</p>
+    <details class="glossary"><summary>查看词汇表（45 项）</summary><dl><dt><strong lang="en">a new round of</strong><span class="term-category">四级重点 · 原形 round</span></dt>
+<dd>短语 新一轮的<span class="term-context">常与 development 等名词连用，表示新一轮发展。</span></dd>
+<dt><strong lang="en">access new information</strong><span class="term-category">四级重点 · 原形 access</span></dt>
+<dd>v. phr. 获取新信息<span class="term-context">access 在此作动词，表示获取或使用信息。</span></dd>
+<dt><strong lang="en">address</strong><span class="term-category">四级重点</span></dt>
+<dd>v. 处理，解决<span class="term-context">address problems 指设法应对或解决问题，address 在此不是“地址”。</span></dd>
+<dt><strong lang="en">adopting</strong><span class="term-category">四级重点 · 原形 adopt</span></dt>
+<dd>v. 采用<span class="term-context">adopting products and services 指开始使用相关产品和服务。</span></dd>
+<dt><strong lang="en">AI-enhanced</strong><span class="term-category">四级外补充 · 原形 ai-enhanced</span></dt>
 <dd>adj. 人工智能增强型的<span class="term-context">通过人工智能提升功能或效果。</span></dd>
 <dt><strong lang="en">algorithms</strong><span class="term-category">四级外补充 · 原形 algorithm</span></dt>
 <dd>n. 算法<span class="term-context">完成任务或解决问题的运算步骤。</span></dd>
+<dt><strong lang="en">aspects</strong><span class="term-category">四级重点 · 原形 aspect</span></dt>
+<dd>n. 方面<span class="term-context">many aspects of daily life 指日常生活中的许多方面。</span></dd>
 <dt><strong lang="en">augmenting</strong><span class="term-category">六级词 · 原形 augment</span></dt>
 <dd>v. 增强，扩充<span class="term-context">augmenting humans 指增强人的能力。</span></dd>
-<dt><strong lang="en">collaborative</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">collaborative</strong><span class="term-category">四级重点</span></dt>
 <dd>adj. 协同的，合作的<span class="term-context">形容多方共同参与的产业环境。</span></dd>
 <dt><strong lang="en">computing power</strong><span class="term-category">四级外补充</span></dt>
 <dd>n. phr. 算力<span class="term-context">设备处理计算任务的能力。</span></dd>
-<dt><strong lang="en">diagnosing</strong><span class="term-category">四级外补充 · 原形 diagnose</span></dt>
+<dt><strong lang="en">considerable potential</strong><span class="term-category">四级重点 · 原形 considerable</span></dt>
+<dd>n. phr. 相当大的潜力<span class="term-context">considerable 强调潜力的程度较大。</span></dd>
+<dt><strong lang="en">coordinated development</strong><span class="term-category">四级重点 · 原形 coordinate</span></dt>
+<dd>n. phr. 协调发展<span class="term-context">指产业链不同环节相互配合、共同发展。</span></dd>
+<dt><strong lang="en">crucial technologies</strong><span class="term-category">四级重点 · 原形 crucial</span></dt>
+<dd>n. phr. 关键技术<span class="term-context">crucial 强调技术对整体发展具有重要作用。</span></dd>
+<dt><strong lang="en">diagnosing</strong><span class="term-category">四级重点 · 原形 diagnose</span></dt>
 <dd>v. 诊断<span class="term-context">diagnosing diseases 指判定所患疾病。</span></dd>
 <dt><strong lang="en">digital transformation</strong><span class="term-category">四级外补充</span></dt>
 <dd>n. phr. 数字化转型<span class="term-context">通过数字技术改造业务和运营模式。</span></dd>
@@ -219,6 +285,8 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <dd>adj. 上游的／下游的<span class="term-context">分别指产业链前端和后端。</span></dd>
 <dt><strong lang="en">ecosystem</strong><span class="term-category">六级词</span></dt>
 <dd>n. 生态体系<span class="term-context">引申为企业、技术和机构互相支持的产业网络。</span></dd>
+<dt><strong lang="en">enterprises</strong><span class="term-category">四级重点 · 原形 enterprise</span></dt>
+<dd>n. 企业<span class="term-context">technology enterprises 指从事技术研发和应用的企业。</span></dd>
 <dt><strong lang="en">exponentially</strong><span class="term-category">四级外补充</span></dt>
 <dd>adv. 以指数速度<span class="term-context">表示增长量随当前规模变大而加速上升。</span></dd>
 <dt><strong lang="en">generative AI</strong><span class="term-category">四级外补充 · 原形 generative ai</span></dt>
@@ -227,23 +295,43 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <dd>adj. 高分辨率的<span class="term-context">表示视频画面能呈现较细致的图像。</span></dd>
 <dt><strong lang="en">impetus</strong><span class="term-category">六级词</span></dt>
 <dd>n. 动力，推动力<span class="term-context">inject strong impetus into 表示“为……注入强劲动力”。</span></dd>
-<dt><strong lang="en">infrastructure</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">implementing</strong><span class="term-category">四级重点 · 原形 implement</span></dt>
+<dd>v. 实施，应用<span class="term-context">implementing AI 指把人工智能方案实际部署和应用到业务中。</span></dd>
+<dt><strong lang="en">infrastructure</strong><span class="term-category">四级重点</span></dt>
 <dd>n. 基础设施<span class="term-context">这里包括算力、服务器和芯片。</span></dd>
 <dt><strong lang="en">inject</strong><span class="term-category">六级词</span></dt>
 <dd>v. 注入<span class="term-context">inject A into B 可比喻为某事带来动力。</span></dd>
-<dt><strong lang="en">integrated</strong><span class="term-category">四级外补充 · 原形 integrate</span></dt>
+<dt><strong lang="en">innovation capacities</strong><span class="term-category">四级重点 · 原形 capacity</span></dt>
+<dd>n. phr. 创新能力<span class="term-context">independent innovation capacities 指自主创新的能力。</span></dd>
+<dt><strong lang="en">integrated</strong><span class="term-category">四级重点 · 原形 integrate</span></dt>
 <dd>v. 融入，整合<span class="term-context">be integrated into 表示融入某个系统或场景。</span></dd>
+<dt><strong lang="en">investment priorities</strong><span class="term-category">四级重点 · 原形 prior</span></dt>
+<dd>n. phr. 投资重点，投资优先事项<span class="term-context">priority 指应优先考虑的事项，复数形式指多个投资重点。</span></dd>
+<dt><strong lang="en">major shift</strong><span class="term-category">四级重点 · 原形 shift</span></dt>
+<dd>n. phr. 重大转变<span class="term-context">指企业技术投资重点发生较大变化。</span></dd>
 <dt><strong lang="en">multimodal</strong><span class="term-category">四级外补充</span></dt>
 <dd>adj. 多模态的<span class="term-context">能处理文本、图像等不同形式的信息。</span></dd>
+<dt><strong lang="en">performance</strong><span class="term-category">四级重点 · 原形 perform</span></dt>
+<dd>n. 业绩，表现<span class="term-context">此处指企业运营或经营方面的整体表现。</span></dd>
 <dt><strong lang="en">personalized</strong><span class="term-category">四级外补充 · 原形 personalize</span></dt>
 <dd>adj. 个性化的<span class="term-context">根据客户的具体需求作出调整。</span></dd>
 <dt><strong lang="en">pool more resources</strong><span class="term-category">四级外补充 · 原形 pool resources</span></dt>
 <dd>v. phr. 集中更多资源<span class="term-context">pool 此处是动词，表示汇聚投入。</span></dd>
-<dt><strong lang="en">segments</strong><span class="term-category">四级外补充 · 原形 segment</span></dt>
+<dt><strong lang="en">possesses</strong><span class="term-category">四级重点 · 原形 possess</span></dt>
+<dd>v. 拥有，具备<span class="term-context">possess the ability to do sth. 表示具有做某事的能力。</span></dd>
+<dt><strong lang="en">precise</strong><span class="term-category">四级重点</span></dt>
+<dd>adj. 准确的，精确的<span class="term-context">more precise services 指更准确地满足客户需求的服务。</span></dd>
+<dt><strong lang="en">productivity</strong><span class="term-category">四级重点 · 原形 produce</span></dt>
+<dd>n. 生产效率<span class="term-context">表示单位时间和投入所能完成的工作量或工作效率。</span></dd>
+<dt><strong lang="en">refine</strong><span class="term-category">四级重点</span></dt>
+<dd>v. 改进，优化<span class="term-context">refine strategies 指在原有基础上改进战略。</span></dd>
+<dt><strong lang="en">segments</strong><span class="term-category">四级重点 · 原形 segment</span></dt>
 <dd>n. 部分，环节<span class="term-context">这里指产业链中不同的业务环节。</span></dd>
 <dt><strong lang="en">servers</strong><span class="term-category">四级外补充 · 原形 server</span></dt>
 <dd>n. 服务器<span class="term-context">为用户或其他设备提供计算服务。</span></dd>
-<dt><strong lang="en">tedious</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">significantly</strong><span class="term-category">四级重点 · 原形 significant</span></dt>
+<dd>adv. 显著地，大幅地<span class="term-context">修饰 promote，强调促进作用的程度。</span></dd>
+<dt><strong lang="en">tedious</strong><span class="term-category">四级重点</span></dt>
 <dd>adj. 繁琐乏味的<span class="term-context">多用于费时或重复性高的任务。</span></dd>
 <dt><strong lang="en">text prompts</strong><span class="term-category">四级外补充 · 原形 text prompt</span></dt>
 <dd>n. phr. 文本提示<span class="term-context">用来指导模型生成内容的文字输入。</span></dd>
@@ -251,17 +339,15 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <dd>adj. 无可否认的<span class="term-context">强调趋势很明确。</span></dd>
 <dt><strong lang="en">upstream</strong><span class="term-category">四级外补充 · 原形 upstream, downstream</span></dt>
 <dd>adj. 上游的／下游的<span class="term-context">分别指产业链前端和后端。</span></dd>
-<dt><strong lang="en">well-being</strong><span class="term-category">四级外补充</span></dt>
+<dt><strong lang="en">well-being</strong><span class="term-category">四级重点</span></dt>
 <dd>n. 福祉，身心健康<span class="term-context">这里指整体生活质量。</span></dd></dl></details>
   </section>
   <footer>题面据教材校录，参考译文按句编写。</footer>
 </main>
 <div id="word-tooltip" role="tooltip" hidden><strong></strong><p></p></div>
-<script id="word-definitions" type="application/json">{"integrated": {"heading": "v. 融入，整合", "note": "be integrated into 表示融入某个系统或场景。", "category": "四级外补充"}, "well-being": {"heading": "n. 福祉，身心健康", "note": "这里指整体生活质量。", "category": "四级外补充"}, "augmenting": {"heading": "v. 增强，扩充", "note": "augmenting humans 指增强人的能力。", "category": "六级词"}, "tedious": {"heading": "adj. 繁琐乏味的", "note": "多用于费时或重复性高的任务。", "category": "四级外补充"}, "diagnosing": {"heading": "v. 诊断", "note": "diagnosing diseases 指判定所患疾病。", "category": "四级外补充"}, "generative ai": {"heading": "n. phr. 生成式人工智能", "note": "能依据输入生成文本、图像等新内容。", "category": "四级外补充"}, "pool more resources": {"heading": "v. phr. 集中更多资源", "note": "pool 此处是动词，表示汇聚投入。", "category": "四级外补充"}, "collaborative": {"heading": "adj. 协同的，合作的", "note": "形容多方共同参与的产业环境。", "category": "四级外补充"}, "ecosystem": {"heading": "n. 生态体系", "note": "引申为企业、技术和机构互相支持的产业网络。", "category": "六级词"}, "multimodal": {"heading": "adj. 多模态的", "note": "能处理文本、图像等不同形式的信息。", "category": "四级外补充"}, "high-resolution": {"heading": "adj. 高分辨率的", "note": "表示视频画面能呈现较细致的图像。", "category": "四级外补充"}, "text prompts": {"heading": "n. phr. 文本提示", "note": "用来指导模型生成内容的文字输入。", "category": "四级外补充"}, "undeniable": {"heading": "adj. 无可否认的", "note": "强调趋势很明确。", "category": "四级外补充"}, "inject": {"heading": "v. 注入", "note": "inject A into B 可比喻为某事带来动力。", "category": "六级词"}, "impetus": {"heading": "n. 动力，推动力", "note": "inject strong impetus into 表示“为……注入强劲动力”。", "category": "六级词"}, "infrastructure": {"heading": "n. 基础设施", "note": "这里包括算力、服务器和芯片。", "category": "四级外补充"}, "computing power": {"heading": "n. phr. 算力", "note": "设备处理计算任务的能力。", "category": "四级外补充"}, "servers": {"heading": "n. 服务器", "note": "为用户或其他设备提供计算服务。", "category": "四级外补充"}, "exponentially": {"heading": "adv. 以指数速度", "note": "表示增长量随当前规模变大而加速上升。", "category": "四级外补充"}, "upstream": {"heading": "adj. 上游的／下游的", "note": "分别指产业链前端和后端。", "category": "四级外补充"}, "downstream": {"heading": "adj. 上游的／下游的", "note": "分别指产业链前端和后端。", "category": "四级外补充"}, "segments": {"heading": "n. 部分，环节", "note": "这里指产业链中不同的业务环节。", "category": "四级外补充"}, "algorithms": {"heading": "n. 算法", "note": "完成任务或解决问题的运算步骤。", "category": "四级外补充"}, "ai-enhanced": {"heading": "adj. 人工智能增强型的", "note": "通过人工智能提升功能或效果。", "category": "四级外补充"}, "digital transformation": {"heading": "n. phr. 数字化转型", "note": "通过数字技术改造业务和运营模式。", "category": "四级外补充"}, "personalized": {"heading": "adj. 个性化的", "note": "根据客户的具体需求作出调整。", "category": "四级外补充"}}</script>
+<script id="word-definitions" type="application/json">{"integrated": {"heading": "v. 融入，整合", "note": "be integrated into 表示融入某个系统或场景。", "category": "四级重点"}, "well-being": {"heading": "n. 福祉，身心健康", "note": "这里指整体生活质量。", "category": "四级重点"}, "augmenting": {"heading": "v. 增强，扩充", "note": "augmenting humans 指增强人的能力。", "category": "六级词"}, "tedious": {"heading": "adj. 繁琐乏味的", "note": "多用于费时或重复性高的任务。", "category": "四级重点"}, "diagnosing": {"heading": "v. 诊断", "note": "diagnosing diseases 指判定所患疾病。", "category": "四级重点"}, "generative ai": {"heading": "n. phr. 生成式人工智能", "note": "能依据输入生成文本、图像等新内容。", "category": "四级外补充"}, "pool more resources": {"heading": "v. phr. 集中更多资源", "note": "pool 此处是动词，表示汇聚投入。", "category": "四级外补充"}, "collaborative": {"heading": "adj. 协同的，合作的", "note": "形容多方共同参与的产业环境。", "category": "四级重点"}, "ecosystem": {"heading": "n. 生态体系", "note": "引申为企业、技术和机构互相支持的产业网络。", "category": "六级词"}, "multimodal": {"heading": "adj. 多模态的", "note": "能处理文本、图像等不同形式的信息。", "category": "四级外补充"}, "high-resolution": {"heading": "adj. 高分辨率的", "note": "表示视频画面能呈现较细致的图像。", "category": "四级外补充"}, "text prompts": {"heading": "n. phr. 文本提示", "note": "用来指导模型生成内容的文字输入。", "category": "四级外补充"}, "undeniable": {"heading": "adj. 无可否认的", "note": "强调趋势很明确。", "category": "四级外补充"}, "inject": {"heading": "v. 注入", "note": "inject A into B 可比喻为某事带来动力。", "category": "六级词"}, "impetus": {"heading": "n. 动力，推动力", "note": "inject strong impetus into 表示“为……注入强劲动力”。", "category": "六级词"}, "infrastructure": {"heading": "n. 基础设施", "note": "这里包括算力、服务器和芯片。", "category": "四级重点"}, "computing power": {"heading": "n. phr. 算力", "note": "设备处理计算任务的能力。", "category": "四级外补充"}, "servers": {"heading": "n. 服务器", "note": "为用户或其他设备提供计算服务。", "category": "四级外补充"}, "exponentially": {"heading": "adv. 以指数速度", "note": "表示增长量随当前规模变大而加速上升。", "category": "四级外补充"}, "upstream": {"heading": "adj. 上游的／下游的", "note": "分别指产业链前端和后端。", "category": "四级外补充"}, "downstream": {"heading": "adj. 上游的／下游的", "note": "分别指产业链前端和后端。", "category": "四级外补充"}, "segments": {"heading": "n. 部分，环节", "note": "这里指产业链中不同的业务环节。", "category": "四级重点"}, "algorithms": {"heading": "n. 算法", "note": "完成任务或解决问题的运算步骤。", "category": "四级外补充"}, "ai-enhanced": {"heading": "adj. 人工智能增强型的", "note": "通过人工智能提升功能或效果。", "category": "四级外补充"}, "digital transformation": {"heading": "n. phr. 数字化转型", "note": "通过数字技术改造业务和运营模式。", "category": "四级外补充"}, "personalized": {"heading": "adj. 个性化的", "note": "根据客户的具体需求作出调整。", "category": "四级外补充"}, "aspects": {"heading": "n. 方面", "note": "many aspects of daily life 指日常生活中的许多方面。", "category": "四级重点"}, "productivity": {"heading": "n. 生产效率", "note": "表示单位时间和投入所能完成的工作量或工作效率。", "category": "四级重点"}, "access new information": {"heading": "v. phr. 获取新信息", "note": "access 在此作动词，表示获取或使用信息。", "category": "四级重点"}, "enterprises": {"heading": "n. 企业", "note": "technology enterprises 指从事技术研发和应用的企业。", "category": "四级重点"}, "crucial technologies": {"heading": "n. phr. 关键技术", "note": "crucial 强调技术对整体发展具有重要作用。", "category": "四级重点"}, "innovation capacities": {"heading": "n. phr. 创新能力", "note": "independent innovation capacities 指自主创新的能力。", "category": "四级重点"}, "possesses": {"heading": "v. 拥有，具备", "note": "possess the ability to do sth. 表示具有做某事的能力。", "category": "四级重点"}, "a new round of": {"heading": "短语 新一轮的", "note": "常与 development 等名词连用，表示新一轮发展。", "category": "四级重点"}, "significantly": {"heading": "adv. 显著地，大幅地", "note": "修饰 promote，强调促进作用的程度。", "category": "四级重点"}, "coordinated development": {"heading": "n. phr. 协调发展", "note": "指产业链不同环节相互配合、共同发展。", "category": "四级重点"}, "address": {"heading": "v. 处理，解决", "note": "address problems 指设法应对或解决问题，address 在此不是“地址”。", "category": "四级重点"}, "major shift": {"heading": "n. phr. 重大转变", "note": "指企业技术投资重点发生较大变化。", "category": "四级重点"}, "investment priorities": {"heading": "n. phr. 投资重点，投资优先事项", "note": "priority 指应优先考虑的事项，复数形式指多个投资重点。", "category": "四级重点"}, "implementing": {"heading": "v. 实施，应用", "note": "implementing AI 指把人工智能方案实际部署和应用到业务中。", "category": "四级重点"}, "adopting": {"heading": "v. 采用", "note": "adopting products and services 指开始使用相关产品和服务。", "category": "四级重点"}, "considerable potential": {"heading": "n. phr. 相当大的潜力", "note": "considerable 强调潜力的程度较大。", "category": "四级重点"}, "precise": {"heading": "adj. 准确的，精确的", "note": "more precise services 指更准确地满足客户需求的服务。", "category": "四级重点"}, "refine": {"heading": "v. 改进，优化", "note": "refine strategies 指在原有基础上改进战略。", "category": "四级重点"}, "performance": {"heading": "n. 业绩，表现", "note": "此处指企业运营或经营方面的整体表现。", "category": "四级重点"}}</script>
 <script>
-const button = document.getElementById("toggle-answers");
 const exercises = document.getElementById("exercises");
-const answers = [...exercises.querySelectorAll(".answer")];
 let selectedPair = null;
 const definitions = JSON.parse(document.getElementById("word-definitions").textContent);
 const tip = document.getElementById("word-tooltip");
@@ -300,18 +386,6 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") hide
 window.addEventListener("scroll", hideWord, { passive: true });
 window.addEventListener("resize", hideWord);
 
-button.addEventListener("click", () => {
-  hideWord();
-  const show = button.getAttribute("aria-pressed") !== "true";
-  button.setAttribute("aria-pressed", String(show));
-  for (const answer of answers) {
-    answer.hidden = !show;
-    const source = answer.previousElementSibling;
-    if (show) source.setAttribute("aria-describedby", answer.id);
-    else source.removeAttribute("aria-describedby");
-  }
-});
-
 document.addEventListener("click", (event) => {
   const word = event.target.closest(".term");
   if (word) showWord(word);
@@ -321,5 +395,28 @@ document.addEventListener("click", (event) => {
   selectedPair = source ? source.parentElement : null;
   if (selectedPair) selectedPair.classList.add("is-selected");
 });
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
 </script>
 </body></html>
