@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U1 选词填空 · 携手应对全球治理挑战</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes p { font-size:15px; color:#554d45; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U1 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U1 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">携手应对全球治理挑战 · 教材第 13 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <span id="progress" aria-live="polite">已填 0 / 15</span>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div></div>
+<main class="wrap">
+<section id="practice">
+<div class="row"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="while" data-tip="尽管，虽然">while</button><button type="button" class="word" lang="en" data-base="journey" data-tip="旅程，历程">journey</button><button type="button" class="word" lang="en" data-base="furthermore" data-tip="此外，而且">furthermore</button><button type="button" class="word" lang="en" data-base="reshape" data-tip="重塑，转化">reshape</button><button type="button" class="word" lang="en" data-base="adopt" data-tip="采用，采取">adopt</button><button type="button" class="word" lang="en" data-base="meet" data-tip="应对，迎接">meet</button><button type="button" class="word" lang="en" data-base="rigorous" data-tip="严谨的，严格的">rigorous</button><button type="button" class="word" lang="en" data-base="step" data-tip="步骤，步伐">step</button><button type="button" class="word" lang="en" data-base="engagement" data-tip="参与，投入">engagement</button><button type="button" class="word" lang="en" data-base="benefit" data-tip="益处，成果">benefit</button><button type="button" class="word" lang="en" data-base="path" data-tip="道路，途径">path</button><button type="button" class="word" lang="en" data-base="overcome" data-tip="克服">overcome</button><button type="button" class="word" lang="en" data-base="equitable" data-tip="公平的，公正的">equitable</button><button type="button" class="word" lang="en" data-base="request" data-tip="要求，请求">request</button><button type="button" class="word" lang="en" data-base="foster" data-tip="培养，培育">foster</button><button type="button" class="word" lang="en" data-base="obstacle" data-tip="障碍，阻力">obstacle</button><button type="button" class="word" lang="en" data-base="forefront" data-tip="首要位置，最前沿">forefront</button><button type="button" class="word" lang="en" data-base="inclusive" data-tip="包容的">inclusive</button><button type="button" class="word" lang="en" data-base="embrace" data-tip="欣然接受">embrace</button><button type="button" class="word" lang="en" data-base="opportunity" data-tip="机会，机遇">opportunity</button></div>
+<div id="passage"><p lang="en">In today’s rapidly changing world, the importance of global governance cannot be overstated. We must work together to <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the challenges. Collaboration is key to <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the obstacles and ensuring a better future for all. Our ability to adapt, innovate and <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> changes will play an important role in shaping the <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> to sustainable development. By <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> a sense of hope and optimism, we can inspire others to join us on this <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>.</p>
+<p lang="en">It is important to set clear goals and create a workable plan to achieve them. Each <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> taken should be filled with determination and guided by a deep sense of purpose. <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> there may be setbacks along the way, we can <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> and ingeniously <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> challenges into opportunities for growth. Effective global governance requires the active <label class="gap"><span>(11)</span><input aria-label="第 11 空" id="gap-11" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of individuals, communities and nations. By <label class="gap"><span>(12)</span><input aria-label="第 12 空" id="gap-12" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> an inclusive and equitable approach, we can ensure that the <label class="gap"><span>(13)</span><input aria-label="第 13 空" id="gap-13" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of global governance are shared by all and that no one is left behind. <label class="gap"><span>(14)</span><input aria-label="第 14 空" id="gap-14" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>, environmental awareness should be at the <label class="gap"><span>(15)</span><input aria-label="第 15 空" id="gap-15" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of the decision-making process in order to protect our planet for future generations.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">In today’s rapidly changing world, the importance of global governance cannot be overstated.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">在当今快速变化的世界，全球治理的重要性怎么强调都不为过。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2">We must work together to <a class="solution" href="#answer-1" data-tip="1. 应对，迎接 · meet the challenges 意为“应对挑战”。前面的 to 表示目的，后接动词原形。"><sup>1</sup>meet</a> the challenges.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">我们必须共同努力，应对这些挑战。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-3" data-translation="z-1-3" tabindex="0" aria-describedby="z-1-3">Collaboration is key to <a class="solution" href="#answer-2" data-tip="2. 克服 · be key to 中的 to 是介词，后接动名词。overcoming 与后面的 ensuring 并列。"><sup>2</sup>overcoming</a> the obstacles and ensuring a better future for all.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-3">要克服障碍、让所有人拥有更美好的未来，合作至关重要。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-4" data-translation="z-1-4" tabindex="0" aria-describedby="z-1-4">Our ability to adapt, innovate and <a class="solution" href="#answer-3" data-tip="3. 欣然接受 · adapt、innovate 和 embrace 共用前面的 to。embrace changes 指主动接受变化。"><sup>3</sup>embrace</a> changes will play an important role in shaping the <a class="solution" href="#answer-4" data-tip="4. 道路，途径 · the path to 后面接目标，整组词表示“通向可持续发展的道路”。"><sup>4</sup>path</a> to sustainable development.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-4">我们适应环境、锐意创新、拥抱变化的能力，将在开辟可持续发展道路的过程中发挥重要作用。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-5" data-translation="z-1-5" tabindex="0" aria-describedby="z-1-5">By <a class="solution" href="#answer-5" data-tip="5. 培养，培育 · by 后接动名词表示方式。foster a sense of hope 指让人心怀希望。"><sup>5</sup>fostering</a> a sense of hope and optimism, we can inspire others to join us on this <a class="solution" href="#answer-6" data-tip="6. 旅程，历程 · on this journey 把共同追求目标的过程比作一段旅程。this 后用单数名词。"><sup>6</sup>journey</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-5">通过培育希望和乐观精神，我们可以鼓励更多人和我们一起踏上这段旅程。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">In today’s rapidly changing world, the importance of global governance cannot be overstated.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2">We must work together to <a class="solution" href="#answer-1" data-tip="1. 应对，迎接 · meet the challenges 意为“应对挑战”。前面的 to 表示目的，后接动词原形。"><sup>1</sup>meet</a> the challenges.</span> <span class="sentence-en" id="s-para-1-3" data-translation="z-para-1-3" tabindex="0" aria-describedby="z-para-1-3">Collaboration is key to <a class="solution" href="#answer-2" data-tip="2. 克服 · be key to 中的 to 是介词，后接动名词。overcoming 与后面的 ensuring 并列。"><sup>2</sup>overcoming</a> the obstacles and ensuring a better future for all.</span> <span class="sentence-en" id="s-para-1-4" data-translation="z-para-1-4" tabindex="0" aria-describedby="z-para-1-4">Our ability to adapt, innovate and <a class="solution" href="#answer-3" data-tip="3. 欣然接受 · adapt、innovate 和 embrace 共用前面的 to。embrace changes 指主动接受变化。"><sup>3</sup>embrace</a> changes will play an important role in shaping the <a class="solution" href="#answer-4" data-tip="4. 道路，途径 · the path to 后面接目标，整组词表示“通向可持续发展的道路”。"><sup>4</sup>path</a> to sustainable development.</span> <span class="sentence-en" id="s-para-1-5" data-translation="z-para-1-5" tabindex="0" aria-describedby="z-para-1-5">By <a class="solution" href="#answer-5" data-tip="5. 培养，培育 · by 后接动名词表示方式。foster a sense of hope 指让人心怀希望。"><sup>5</sup>fostering</a> a sense of hope and optimism, we can inspire others to join us on this <a class="solution" href="#answer-6" data-tip="6. 旅程，历程 · on this journey 把共同追求目标的过程比作一段旅程。this 后用单数名词。"><sup>6</sup>journey</a>.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">在当今快速变化的世界，全球治理的重要性怎么强调都不为过。</span><span class="sentence-zh" id="z-para-1-2">我们必须共同努力，应对这些挑战。</span><span class="sentence-zh" id="z-para-1-3">要克服障碍、让所有人拥有更美好的未来，合作至关重要。</span><span class="sentence-zh" id="z-para-1-4">我们适应环境、锐意创新、拥抱变化的能力，将在开辟可持续发展道路的过程中发挥重要作用。</span><span class="sentence-zh" id="z-para-1-5">通过培育希望和乐观精神，我们可以鼓励更多人和我们一起踏上这段旅程。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">It is important to set clear goals and create a workable plan to achieve them.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">我们需要明确目标，并制定切实可行的计划来实现这些目标。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-2" data-translation="z-2-2" tabindex="0" aria-describedby="z-2-2">Each <a class="solution" href="#answer-7" data-tip="7. 步骤，步伐 · Each 后接单数名词。taken 是过去分词，修饰 step，合起来指“迈出的每一步”。"><sup>7</sup>step</a> taken should be filled with determination and guided by a deep sense of purpose.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-2">我们迈出的每一步都应带着坚定的决心，受强烈的使命感指引。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-3" data-translation="z-2-3" tabindex="0" aria-describedby="z-2-3"><a class="solution" href="#answer-8" data-tip="8. 尽管，虽然 · 前半句提出可能遇到的挫折，后半句说仍有办法应对。While 引导让步状语从句，句首大写。"><sup>8</sup>While</a> there may be setbacks along the way, we can <a class="solution" href="#answer-9" data-tip="9. 严谨地 · 与副词 ingeniously 并列，共同修饰 reshape。形容词 rigorous 需加 -ly。"><sup>9</sup>rigorously</a> and ingeniously <a class="solution" href="#answer-10" data-tip="10. 重塑，转化 · reshape A into B 表示“把 A 转化为 B”。情态动词 can 后用原形。"><sup>10</sup>reshape</a> challenges into opportunities for growth.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-3">尽管途中可能遇到挫折，我们仍能以严谨而巧妙的方式将挑战转化为成长的机会。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-4" data-translation="z-2-4" tabindex="0" aria-describedby="z-2-4">Effective global governance requires the active <a class="solution" href="#answer-11" data-tip="11. 参与，投入 · 形容词 active 修饰名词，the active engagement of 指各方的积极参与。"><sup>11</sup>engagement</a> of individuals, communities and nations.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-4">有效的全球治理需要个人、社区和各国积极参与。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-5" data-translation="z-2-5" tabindex="0" aria-describedby="z-2-5">By <a class="solution" href="#answer-12" data-tip="12. 采用，采取 · adopt an approach 表示“采用一种做法”。by 表示方式，后接动名词。"><sup>12</sup>adopting</a> an inclusive and equitable approach, we can ensure that the <a class="solution" href="#answer-13" data-tip="13. 益处，成果 · 后面的 are shared 提示主语是复数。the benefits of global governance 指全球治理带来的好处。"><sup>13</sup>benefits</a> of global governance are shared by all and that no one is left behind.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-5">采取包容、公平的做法，才能确保人人共享全球治理的成果，谁也不掉队。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-6" data-translation="z-2-6" tabindex="0" aria-describedby="z-2-6"><a class="solution" href="#answer-14" data-tip="14. 此外，而且 · 句首用逗号隔开，承接上文，再补充一项关于环境保护的主张。"><sup>14</sup>Furthermore</a>, environmental awareness should be at the <a class="solution" href="#answer-15" data-tip="15. 首要位置，最前沿 · at the forefront of 表示“处于……的首要位置”，强调决策时优先考虑环境因素。"><sup>15</sup>forefront</a> of the decision-making process in order to protect our planet for future generations.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-6">此外，为了给子孙后代保护好地球，决策时应把环境保护放在首位。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">It is important to set clear goals and create a workable plan to achieve them.</span> <span class="sentence-en" id="s-para-2-2" data-translation="z-para-2-2" tabindex="0" aria-describedby="z-para-2-2">Each <a class="solution" href="#answer-7" data-tip="7. 步骤，步伐 · Each 后接单数名词。taken 是过去分词，修饰 step，合起来指“迈出的每一步”。"><sup>7</sup>step</a> taken should be filled with determination and guided by a deep sense of purpose.</span> <span class="sentence-en" id="s-para-2-3" data-translation="z-para-2-3" tabindex="0" aria-describedby="z-para-2-3"><a class="solution" href="#answer-8" data-tip="8. 尽管，虽然 · 前半句提出可能遇到的挫折，后半句说仍有办法应对。While 引导让步状语从句，句首大写。"><sup>8</sup>While</a> there may be setbacks along the way, we can <a class="solution" href="#answer-9" data-tip="9. 严谨地 · 与副词 ingeniously 并列，共同修饰 reshape。形容词 rigorous 需加 -ly。"><sup>9</sup>rigorously</a> and ingeniously <a class="solution" href="#answer-10" data-tip="10. 重塑，转化 · reshape A into B 表示“把 A 转化为 B”。情态动词 can 后用原形。"><sup>10</sup>reshape</a> challenges into opportunities for growth.</span> <span class="sentence-en" id="s-para-2-4" data-translation="z-para-2-4" tabindex="0" aria-describedby="z-para-2-4">Effective global governance requires the active <a class="solution" href="#answer-11" data-tip="11. 参与，投入 · 形容词 active 修饰名词，the active engagement of 指各方的积极参与。"><sup>11</sup>engagement</a> of individuals, communities and nations.</span> <span class="sentence-en" id="s-para-2-5" data-translation="z-para-2-5" tabindex="0" aria-describedby="z-para-2-5">By <a class="solution" href="#answer-12" data-tip="12. 采用，采取 · adopt an approach 表示“采用一种做法”。by 表示方式，后接动名词。"><sup>12</sup>adopting</a> an inclusive and equitable approach, we can ensure that the <a class="solution" href="#answer-13" data-tip="13. 益处，成果 · 后面的 are shared 提示主语是复数。the benefits of global governance 指全球治理带来的好处。"><sup>13</sup>benefits</a> of global governance are shared by all and that no one is left behind.</span> <span class="sentence-en" id="s-para-2-6" data-translation="z-para-2-6" tabindex="0" aria-describedby="z-para-2-6"><a class="solution" href="#answer-14" data-tip="14. 此外，而且 · 句首用逗号隔开，承接上文，再补充一项关于环境保护的主张。"><sup>14</sup>Furthermore</a>, environmental awareness should be at the <a class="solution" href="#answer-15" data-tip="15. 首要位置，最前沿 · at the forefront of 表示“处于……的首要位置”，强调决策时优先考虑环境因素。"><sup>15</sup>forefront</a> of the decision-making process in order to protect our planet for future generations.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">我们需要明确目标，并制定切实可行的计划来实现这些目标。</span><span class="sentence-zh" id="z-para-2-2">我们迈出的每一步都应带着坚定的决心，受强烈的使命感指引。</span><span class="sentence-zh" id="z-para-2-3">尽管途中可能遇到挫折，我们仍能以严谨而巧妙的方式将挑战转化为成长的机会。</span><span class="sentence-zh" id="z-para-2-4">有效的全球治理需要个人、社区和各国积极参与。</span><span class="sentence-zh" id="z-para-2-5">采取包容、公平的做法，才能确保人人共享全球治理的成果，谁也不掉队。</span><span class="sentence-zh" id="z-para-2-6">此外，为了给子孙后代保护好地球，决策时应把环境保护放在首位。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1"><strong lang="en">meet</strong>　应对，迎接
+<p>meet the challenges 意为“应对挑战”。前面的 to 表示目的，后接动词原形。</p></li>
+<li id="answer-2"><strong lang="en">overcome → overcoming</strong>　克服
+<p>be key to 中的 to 是介词，后接动名词。overcoming 与后面的 ensuring 并列。</p></li>
+<li id="answer-3"><strong lang="en">embrace</strong>　欣然接受
+<p>adapt、innovate 和 embrace 共用前面的 to。embrace changes 指主动接受变化。</p></li>
+<li id="answer-4"><strong lang="en">path</strong>　道路，途径
+<p>the path to 后面接目标，整组词表示“通向可持续发展的道路”。</p></li>
+<li id="answer-5"><strong lang="en">foster → fostering</strong>　培养，培育
+<p>by 后接动名词表示方式。foster a sense of hope 指让人心怀希望。</p></li>
+<li id="answer-6"><strong lang="en">journey</strong>　旅程，历程
+<p>on this journey 把共同追求目标的过程比作一段旅程。this 后用单数名词。</p></li>
+<li id="answer-7"><strong lang="en">step</strong>　步骤，步伐
+<p>Each 后接单数名词。taken 是过去分词，修饰 step，合起来指“迈出的每一步”。</p></li>
+<li id="answer-8"><strong lang="en">while → While</strong>　尽管，虽然
+<p>前半句提出可能遇到的挫折，后半句说仍有办法应对。While 引导让步状语从句，句首大写。</p></li>
+<li id="answer-9"><strong lang="en">rigorous → rigorously</strong>　严谨地
+<p>与副词 ingeniously 并列，共同修饰 reshape。形容词 rigorous 需加 -ly。</p></li>
+<li id="answer-10"><strong lang="en">reshape</strong>　重塑，转化
+<p>reshape A into B 表示“把 A 转化为 B”。情态动词 can 后用原形。</p></li>
+<li id="answer-11"><strong lang="en">engagement</strong>　参与，投入
+<p>形容词 active 修饰名词，the active engagement of 指各方的积极参与。</p></li>
+<li id="answer-12"><strong lang="en">adopt → adopting</strong>　采用，采取
+<p>adopt an approach 表示“采用一种做法”。by 表示方式，后接动名词。</p></li>
+<li id="answer-13"><strong lang="en">benefit → benefits</strong>　益处，成果
+<p>后面的 are shared 提示主语是复数。the benefits of global governance 指全球治理带来的好处。</p></li>
+<li id="answer-14"><strong lang="en">furthermore → Furthermore</strong>　此外，而且
+<p>句首用逗号隔开，承接上文，再补充一项关于环境保护的主张。</p></li>
+<li id="answer-15"><strong lang="en">forefront</strong>　首要位置，最前沿
+<p>at the forefront of 表示“处于……的首要位置”，强调决策时优先考虑环境因素。</p></li></ol>
+</section>
+<footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["meet", "overcoming", "embrace", "path", "fostering", "journey", "step", "While", "rigorously", "reshape", "engagement", "adopting", "benefits", "Furthermore", "forefront"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeTip(); });
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", inputs.some((input, i) => values[i] === base ||
+        (input.dataset.picked === base && values[i] !== "")));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      const picked = input.dataset.picked;
+      if (picked && !normalize(input.value).startsWith(picked.slice(0, 3))) delete input.dataset.picked;
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      input.dataset.picked = normalize(input.value);
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    for (const input of inputs) {
+      input.value = "";
+      delete input.dataset.picked;
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("progress").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

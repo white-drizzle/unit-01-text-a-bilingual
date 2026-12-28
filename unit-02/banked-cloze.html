@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U2 选词填空 · 中国与中亚的旅游合作</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes p { font-size:15px; color:#554d45; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U2 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U2 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">中国与中亚的旅游合作 · 教材第 30–31 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <span id="progress" aria-live="polite">已填 0 / 10</span>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div></div>
+<main class="wrap">
+<section id="practice">
+<div class="row"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="envisage" data-tip="设想，展望">envisage</button><button type="button" class="word" lang="en" data-base="expand" data-tip="扩大">expand</button><button type="button" class="word" lang="en" data-base="necessitate" data-tip="使成为必要">necessitate</button><button type="button" class="word" lang="en" data-base="initiative" data-tip="倡议，主动性">initiative</button><button type="button" class="word" lang="en" data-base="cooperation" data-tip="合作">cooperation</button><button type="button" class="word" lang="en" data-base="emergency" data-tip="紧急情况，突发事件">emergency</button><button type="button" class="word" lang="en" data-base="envisage" data-tip="设想，展望">envisage</button><button type="button" class="word" lang="en" data-base="connective" data-tip="连接的，起连接作用的">connective</button><button type="button" class="word" lang="en" data-base="promote" data-tip="促进，推动">promote</button><button type="button" class="word" lang="en" data-base="exchange" data-tip="交流，往来">exchange</button><button type="button" class="word" lang="en" data-base="institution" data-tip="制度，机构">institution</button><button type="button" class="word" lang="en" data-base="crucial" data-tip="至关重要的">crucial</button><button type="button" class="word" lang="en" data-base="route" data-tip="线路，路线">route</button><button type="button" class="word" lang="en" data-base="cross-border" data-tip="跨境的">cross-border</button><button type="button" class="word" lang="en" data-base="diversify" data-tip="使多样化">diversify</button></div>
+<div id="passage"><p lang="en">China should strengthen exchanges and cooperation with Central Asian countries in the field of tourism. Tourism can not only <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> economic exchanges and <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> but also play a <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> role in people-to-people exchanges and cooperation.</p>
+<p lang="en">China and Central Asian countries should vigorously promote <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> in the field of tourism, simplify procedures and <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the scale of personnel <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>. China’s provinces along the route should be encouraged to carry out cooperation with the five Central Asian countries on the theme of Southern Regional Education Board and jointly build tourism <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> and products. We should strengthen cooperation in tourism security, formulate relevant rules and regulations and establish mechanisms to deal with <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> so as to provide <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> guarantee and a good environment for tourism exchanges between China and Central Asian countries and promote the vigorous development of <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> tourism.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">China should strengthen exchanges and cooperation with Central Asian countries in the field of tourism.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">中国应加强与中亚国家在旅游领域的交流与合作。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2">Tourism can not only <a class="solution" href="#answer-1" data-tip="1. 促进，推动 · can 后用动词原形。not only 后的 promote 和 but also 后的 play 并列。"><sup>1</sup>promote</a> economic exchanges and <a class="solution" href="#answer-2" data-tip="2. 合作 · economic exchanges and cooperation 意为“经济交流与合作”。and 连接两个名词。"><sup>2</sup>cooperation</a> but also play a <a class="solution" href="#answer-3" data-tip="3. 至关重要的 · play a crucial role in 是“在……中发挥关键作用”。空格位于冠词和名词之间，需要形容词。"><sup>3</sup>crucial</a> role in people-to-people exchanges and cooperation.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">旅游业既能促进经济交流与合作，也能在人文交流与合作中发挥关键作用。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">China should strengthen exchanges and cooperation with Central Asian countries in the field of tourism.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2">Tourism can not only <a class="solution" href="#answer-1" data-tip="1. 促进，推动 · can 后用动词原形。not only 后的 promote 和 but also 后的 play 并列。"><sup>1</sup>promote</a> economic exchanges and <a class="solution" href="#answer-2" data-tip="2. 合作 · economic exchanges and cooperation 意为“经济交流与合作”。and 连接两个名词。"><sup>2</sup>cooperation</a> but also play a <a class="solution" href="#answer-3" data-tip="3. 至关重要的 · play a crucial role in 是“在……中发挥关键作用”。空格位于冠词和名词之间，需要形容词。"><sup>3</sup>crucial</a> role in people-to-people exchanges and cooperation.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">中国应加强与中亚国家在旅游领域的交流与合作。</span><span class="sentence-zh" id="z-para-1-2">旅游业既能促进经济交流与合作，也能在人文交流与合作中发挥关键作用。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">China and Central Asian countries should vigorously promote <a class="solution" href="#answer-4" data-tip="4. 互联互通 · promote 后需要名词作宾语。将词库中的 connective 变为名词 connectivity。"><sup>4</sup>connectivity</a> in the field of tourism, simplify procedures and <a class="solution" href="#answer-5" data-tip="5. 扩大 · expand the scale of 意为“扩大……的规模”，与 promote、simplify 并列，共用 should。"><sup>5</sup>expand</a> the scale of personnel <a class="solution" href="#answer-6" data-tip="6. 交流，往来 · personnel exchanges 指人员交流活动，常用复数形式。"><sup>6</sup>exchanges</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">中国和中亚国家应大力推动旅游领域的互联互通，简化手续，扩大人员交流规模。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-2" data-translation="z-2-2" tabindex="0" aria-describedby="z-2-2">China’s provinces along the route should be encouraged to carry out cooperation with the five Central Asian countries on the theme of Southern Regional Education Board and jointly build tourism <a class="solution" href="#answer-7" data-tip="7. 线路，路线 · tourism routes and products 表示“旅游线路和产品”。routes 与复数名词 products 并列。"><sup>7</sup>routes</a> and products.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-2">应鼓励中国沿线各省围绕“南部地区教育委员会”这一主题，与中亚五国开展合作，共同开发旅游线路和产品。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-3" data-translation="z-2-3" tabindex="0" aria-describedby="z-2-3">We should strengthen cooperation in tourism security, formulate relevant rules and regulations and establish mechanisms to deal with <a class="solution" href="#answer-8" data-tip="8. 紧急情况，突发事件 · deal with 后接名词。这里泛指多种突发事件，emergency 变复数时将 y 改为 ies。"><sup>8</sup>emergencies</a> so as to provide <a class="solution" href="#answer-9" data-tip="9. 制度上的 · guarantee 在这里是名词，需要形容词修饰。institutional guarantee 指制度保障。"><sup>9</sup>institutional</a> guarantee and a good environment for tourism exchanges between China and Central Asian countries and promote the vigorous development of <a class="solution" href="#answer-10" data-tip="10. 跨境的 · cross-border 是带连字符的复合形容词，修饰 tourism，表示跨越国境的旅游活动。"><sup>10</sup>cross-border</a> tourism.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-3">我们应加强旅游安全合作，制定相关规章制度，建立应对突发事件的机制，为中国与中亚国家的旅游交流提供制度保障、营造良好环境，推动跨境旅游蓬勃发展。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">China and Central Asian countries should vigorously promote <a class="solution" href="#answer-4" data-tip="4. 互联互通 · promote 后需要名词作宾语。将词库中的 connective 变为名词 connectivity。"><sup>4</sup>connectivity</a> in the field of tourism, simplify procedures and <a class="solution" href="#answer-5" data-tip="5. 扩大 · expand the scale of 意为“扩大……的规模”，与 promote、simplify 并列，共用 should。"><sup>5</sup>expand</a> the scale of personnel <a class="solution" href="#answer-6" data-tip="6. 交流，往来 · personnel exchanges 指人员交流活动，常用复数形式。"><sup>6</sup>exchanges</a>.</span> <span class="sentence-en" id="s-para-2-2" data-translation="z-para-2-2" tabindex="0" aria-describedby="z-para-2-2">China’s provinces along the route should be encouraged to carry out cooperation with the five Central Asian countries on the theme of Southern Regional Education Board and jointly build tourism <a class="solution" href="#answer-7" data-tip="7. 线路，路线 · tourism routes and products 表示“旅游线路和产品”。routes 与复数名词 products 并列。"><sup>7</sup>routes</a> and products.</span> <span class="sentence-en" id="s-para-2-3" data-translation="z-para-2-3" tabindex="0" aria-describedby="z-para-2-3">We should strengthen cooperation in tourism security, formulate relevant rules and regulations and establish mechanisms to deal with <a class="solution" href="#answer-8" data-tip="8. 紧急情况，突发事件 · deal with 后接名词。这里泛指多种突发事件，emergency 变复数时将 y 改为 ies。"><sup>8</sup>emergencies</a> so as to provide <a class="solution" href="#answer-9" data-tip="9. 制度上的 · guarantee 在这里是名词，需要形容词修饰。institutional guarantee 指制度保障。"><sup>9</sup>institutional</a> guarantee and a good environment for tourism exchanges between China and Central Asian countries and promote the vigorous development of <a class="solution" href="#answer-10" data-tip="10. 跨境的 · cross-border 是带连字符的复合形容词，修饰 tourism，表示跨越国境的旅游活动。"><sup>10</sup>cross-border</a> tourism.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">中国和中亚国家应大力推动旅游领域的互联互通，简化手续，扩大人员交流规模。</span><span class="sentence-zh" id="z-para-2-2">应鼓励中国沿线各省围绕“南部地区教育委员会”这一主题，与中亚五国开展合作，共同开发旅游线路和产品。</span><span class="sentence-zh" id="z-para-2-3">我们应加强旅游安全合作，制定相关规章制度，建立应对突发事件的机制，为中国与中亚国家的旅游交流提供制度保障、营造良好环境，推动跨境旅游蓬勃发展。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1"><strong lang="en">promote</strong>　促进，推动
+<p>can 后用动词原形。not only 后的 promote 和 but also 后的 play 并列。</p></li>
+<li id="answer-2"><strong lang="en">cooperation</strong>　合作
+<p>economic exchanges and cooperation 意为“经济交流与合作”。and 连接两个名词。</p></li>
+<li id="answer-3"><strong lang="en">crucial</strong>　至关重要的
+<p>play a crucial role in 是“在……中发挥关键作用”。空格位于冠词和名词之间，需要形容词。</p></li>
+<li id="answer-4"><strong lang="en">connective → connectivity</strong>　互联互通
+<p>promote 后需要名词作宾语。将词库中的 connective 变为名词 connectivity。</p></li>
+<li id="answer-5"><strong lang="en">expand</strong>　扩大
+<p>expand the scale of 意为“扩大……的规模”，与 promote、simplify 并列，共用 should。</p></li>
+<li id="answer-6"><strong lang="en">exchange → exchanges</strong>　交流，往来
+<p>personnel exchanges 指人员交流活动，常用复数形式。</p></li>
+<li id="answer-7"><strong lang="en">route → routes</strong>　线路，路线
+<p>tourism routes and products 表示“旅游线路和产品”。routes 与复数名词 products 并列。</p></li>
+<li id="answer-8"><strong lang="en">emergency → emergencies</strong>　紧急情况，突发事件
+<p>deal with 后接名词。这里泛指多种突发事件，emergency 变复数时将 y 改为 ies。</p></li>
+<li id="answer-9"><strong lang="en">institution → institutional</strong>　制度上的
+<p>guarantee 在这里是名词，需要形容词修饰。institutional guarantee 指制度保障。</p></li>
+<li id="answer-10"><strong lang="en">cross-border</strong>　跨境的
+<p>cross-border 是带连字符的复合形容词，修饰 tourism，表示跨越国境的旅游活动。</p></li></ol>
+</section>
+<footer><p>教材词库中 envisage 出现两次，按原表列出。第 7 空所在句的 Southern Regional Education Board 沿用教材原文。</p><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["promote", "cooperation", "crucial", "connectivity", "expand", "exchanges", "routes", "emergencies", "institutional", "cross-border"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeTip(); });
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", inputs.some((input, i) => values[i] === base ||
+        (input.dataset.picked === base && values[i] !== "")));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      const picked = input.dataset.picked;
+      if (picked && !normalize(input.value).startsWith(picked.slice(0, 3))) delete input.dataset.picked;
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      input.dataset.picked = normalize(input.value);
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    for (const input of inputs) {
+      input.value = "";
+      delete input.dataset.picked;
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("progress").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>
