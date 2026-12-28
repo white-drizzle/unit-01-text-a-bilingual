@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U3 选词填空 · 中国共产党领导人民摆脱贫困的百年历程</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U3 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U3 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">中国共产党领导人民摆脱贫困的百年历程 · 教材第 45 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 10</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
+<main class="wrap">
+<section id="practice">
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="pursue" data-tip="追求，致力于">pursue</button><button type="button" class="word" lang="en" data-base="over" data-tip="在……期间，越过">over</button><button type="button" class="word" lang="en" data-base="dependent" data-tip="依赖的，依靠的">dependent</button><button type="button" class="word" lang="en" data-base="prosper" data-tip="繁荣，兴旺">prosper</button><button type="button" class="word" lang="en" data-base="nation" data-tip="国家，民族">nation</button><button type="button" class="word" lang="en" data-base="aspire" data-tip="立志，渴望">aspire</button><button type="button" class="word" lang="en" data-base="on" data-tip="在……上，与 take 连用表示承担">on</button><button type="button" class="word" lang="en" data-base="lay" data-tip="放置，奠定">lay</button><button type="button" class="word" lang="en" data-base="eradication" data-tip="根除，消除">eradication</button><button type="button" class="word" lang="en" data-base="fearful" data-tip="害怕的，忧虑的">fearful</button><button type="button" class="word" lang="en" data-base="strength" data-tip="力量，实力">strength</button><button type="button" class="word" lang="en" data-base="trust" data-tip="信任，信赖">trust</button><button type="button" class="word" lang="en" data-base="substance" data-tip="物质，实质">substance</button><button type="button" class="word" lang="en" data-base="massive" data-tip="巨大的，大规模的">massive</button><button type="button" class="word" lang="en" data-base="provision" data-tip="提供，供应">provision</button></div>
+<div id="passage"><p lang="en">The strenuous process whereby the CPC has led the Chinese people in the battle against poverty has been extraordinary and difficult. <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the past 100 years, the Party has committed itself to the original <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of seeking happiness for the people, taken <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> its responsibility for the people, honored its promise to the people and made huge sacrifices in fighting to win national <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> and people’s liberation, to make China prosperous and strong and to bring common <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> to all. In the process, it has won the support and <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of the people.</p>
+<p lang="en">Over the past 100 years, the Chinese people, under the leadership of the CPC, have never faltered in <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of progress, have put in unimaginable efforts and have relied on themselves to <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> extreme poverty and march towards shared all-round prosperity.</p>
+<p lang="en">Over the past 100 years, under the leadership of the CPC, China has stood tall, become prosperous, and grown in overall <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> strength. The protection of the rights to subsistence and development and the promotion of equality and justice have <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> solid foundations for well-rounded human development.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">The strenuous process whereby the CPC has led the Chinese people in the battle against poverty has been extraordinary and difficult.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">中国共产党领导中国人民与贫困作斗争，走过了一段非凡而艰辛的历程。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2"><a class="solution" href="#answer-1" data-tip="1. 在……期间 · Over the past 100 years 表示“过去一百年来”，与主句的现在完成时 has committed 呼应。句首要大写。"><sup>1</sup>Over</a> the past 100 years, the Party has committed itself to the original <a class="solution" href="#answer-2" data-tip="2. 愿望，志向 · the original 后需要名词，故将 aspire 变为 aspiration。后面的 of seeking happiness for the people 说明“初心”的具体内容。"><sup>2</sup>aspiration</a> of seeking happiness for the people, taken <a class="solution" href="#answer-3" data-tip="3. 承担 · take on responsibility 表示“承担责任”。这里 taken 与前面的 committed 并列，共用助动词 has。"><sup>3</sup>on</a> its responsibility for the people, honored its promise to the people and made huge sacrifices in fighting to win national <a class="solution" href="#answer-4" data-tip="4. 独立 · national 后要填名词，与 people’s liberation 并列。由 dependent 先变为 independent，再变为名词 independence，组成“民族独立”。"><sup>4</sup>independence</a> and people’s liberation, to make China prosperous and strong and to bring common <a class="solution" href="#answer-5" data-tip="5. 富裕，繁荣 · bring 后需要宾语，common 修饰名词。动词 prosper 的名词形式是 prosperity，common prosperity 即“共同富裕”。"><sup>5</sup>prosperity</a> to all.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">一百年来，党始终坚守为人民谋幸福的初心，担负起对人民的责任，兑现对人民的承诺，为争取民族独立和人民解放、实现国家富强和全体人民共同富裕而奋斗，付出了巨大牺牲。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-3" data-translation="z-1-3" tabindex="0" aria-describedby="z-1-3">In the process, it has won the support and <a class="solution" href="#answer-6" data-tip="6. 信任 · and 连接两个名词，support and trust of the people 指“人民的支持和信任”。trust 在这里作不可数名词。"><sup>6</sup>trust</a> of the people.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-3">在这一过程中，党赢得了人民的支持和信任。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">The strenuous process whereby the CPC has led the Chinese people in the battle against poverty has been extraordinary and difficult.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2"><a class="solution" href="#answer-1" data-tip="1. 在……期间 · Over the past 100 years 表示“过去一百年来”，与主句的现在完成时 has committed 呼应。句首要大写。"><sup>1</sup>Over</a> the past 100 years, the Party has committed itself to the original <a class="solution" href="#answer-2" data-tip="2. 愿望，志向 · the original 后需要名词，故将 aspire 变为 aspiration。后面的 of seeking happiness for the people 说明“初心”的具体内容。"><sup>2</sup>aspiration</a> of seeking happiness for the people, taken <a class="solution" href="#answer-3" data-tip="3. 承担 · take on responsibility 表示“承担责任”。这里 taken 与前面的 committed 并列，共用助动词 has。"><sup>3</sup>on</a> its responsibility for the people, honored its promise to the people and made huge sacrifices in fighting to win national <a class="solution" href="#answer-4" data-tip="4. 独立 · national 后要填名词，与 people’s liberation 并列。由 dependent 先变为 independent，再变为名词 independence，组成“民族独立”。"><sup>4</sup>independence</a> and people’s liberation, to make China prosperous and strong and to bring common <a class="solution" href="#answer-5" data-tip="5. 富裕，繁荣 · bring 后需要宾语，common 修饰名词。动词 prosper 的名词形式是 prosperity，common prosperity 即“共同富裕”。"><sup>5</sup>prosperity</a> to all.</span> <span class="sentence-en" id="s-para-1-3" data-translation="z-para-1-3" tabindex="0" aria-describedby="z-para-1-3">In the process, it has won the support and <a class="solution" href="#answer-6" data-tip="6. 信任 · and 连接两个名词，support and trust of the people 指“人民的支持和信任”。trust 在这里作不可数名词。"><sup>6</sup>trust</a> of the people.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">中国共产党领导中国人民与贫困作斗争，走过了一段非凡而艰辛的历程。</span><span class="sentence-zh" id="z-para-1-2">一百年来，党始终坚守为人民谋幸福的初心，担负起对人民的责任，兑现对人民的承诺，为争取民族独立和人民解放、实现国家富强和全体人民共同富裕而奋斗，付出了巨大牺牲。</span><span class="sentence-zh" id="z-para-1-3">在这一过程中，党赢得了人民的支持和信任。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">Over the past 100 years, the Chinese people, under the leadership of the CPC, have never faltered in <a class="solution" href="#answer-7" data-tip="7. 追求 · in pursuit of 是固定搭配，表示“追求……”。介词 in 后用名词 pursuit，对应动词短语 pursue progress。"><sup>7</sup>pursuit</a> of progress, have put in unimaginable efforts and have relied on themselves to <a class="solution" href="#answer-8" data-tip="8. 根除，彻底消除 · to 后接动词原形，与后面的 march 并列，故把名词 eradication 变成动词 eradicate，宾语是 extreme poverty。"><sup>8</sup>eradicate</a> extreme poverty and march towards shared all-round prosperity.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">一百年来，中国人民在中国共产党的领导下，在追求进步的道路上从未动摇，付出了难以想象的努力，依靠自己的力量消除极端贫困，向全体人民共同富裕、全面富裕迈进。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">Over the past 100 years, the Chinese people, under the leadership of the CPC, have never faltered in <a class="solution" href="#answer-7" data-tip="7. 追求 · in pursuit of 是固定搭配，表示“追求……”。介词 in 后用名词 pursuit，对应动词短语 pursue progress。"><sup>7</sup>pursuit</a> of progress, have put in unimaginable efforts and have relied on themselves to <a class="solution" href="#answer-8" data-tip="8. 根除，彻底消除 · to 后接动词原形，与后面的 march 并列，故把名词 eradication 变成动词 eradicate，宾语是 extreme poverty。"><sup>8</sup>eradicate</a> extreme poverty and march towards shared all-round prosperity.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">一百年来，中国人民在中国共产党的领导下，在追求进步的道路上从未动摇，付出了难以想象的努力，依靠自己的力量消除极端贫困，向全体人民共同富裕、全面富裕迈进。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-1" data-translation="z-3-1" tabindex="0" aria-describedby="z-3-1">Over the past 100 years, under the leadership of the CPC, China has stood tall, become prosperous, and grown in overall <a class="solution" href="#answer-9" data-tip="9. 国家的 · 这里需要形容词修饰 strength。nation 变为 national，overall national strength 整体译为“综合国力”。"><sup>9</sup>national</a> strength.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-1">一百年来，在中国共产党的领导下，中国屹立于世界，走向繁荣，综合国力不断增强。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-2" data-translation="z-3-2" tabindex="0" aria-describedby="z-3-2">The protection of the rights to subsistence and development and the promotion of equality and justice have <a class="solution" href="#answer-10" data-tip="10. 奠定 · lay foundations for 表示“为……奠定基础”。助动词 have 后用过去分词 laid，lay 的三种主要形式为 lay、laid、laid。"><sup>10</sup>laid</a> solid foundations for well-rounded human development.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-2">保障生存权和发展权，促进平等与正义，为人的全面发展奠定了坚实基础。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-3-1" data-translation="z-para-3-1" tabindex="0" aria-describedby="z-para-3-1">Over the past 100 years, under the leadership of the CPC, China has stood tall, become prosperous, and grown in overall <a class="solution" href="#answer-9" data-tip="9. 国家的 · 这里需要形容词修饰 strength。nation 变为 national，overall national strength 整体译为“综合国力”。"><sup>9</sup>national</a> strength.</span> <span class="sentence-en" id="s-para-3-2" data-translation="z-para-3-2" tabindex="0" aria-describedby="z-para-3-2">The protection of the rights to subsistence and development and the promotion of equality and justice have <a class="solution" href="#answer-10" data-tip="10. 奠定 · lay foundations for 表示“为……奠定基础”。助动词 have 后用过去分词 laid，lay 的三种主要形式为 lay、laid、laid。"><sup>10</sup>laid</a> solid foundations for well-rounded human development.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-3-1">一百年来，在中国共产党的领导下，中国屹立于世界，走向繁荣，综合国力不断增强。</span><span class="sentence-zh" id="z-para-3-2">保障生存权和发展权，促进平等与正义，为人的全面发展奠定了坚实基础。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1" data-base="over">
+<strong lang="en">over → Over</strong>　在……期间
+<dl><div><dt>判断词性</dt><dd>空格后是时间段 the past 100 years，逗号后才是主句，因此这里需要介词引出时间状语。</dd></div><div><dt>词库选词</dt><dd>词库有 over 和 on。over 可表示跨越一段时间，和主句的现在完成时呼应。on 表时间时常接某一天或具体日期。</dd></div><div><dt>确定词形</dt><dd>介词没有时态变化。空格在句首，将 over 的首字母大写，填 Over。</dd></div></dl></li>
+<li id="answer-2" data-base="aspire">
+<strong lang="en">aspire → aspiration</strong>　愿望，志向
+<dl><div><dt>判断词性</dt><dd>the original 由冠词和形容词组成，后面缺名词。of seeking happiness for the people 说明这个名词的内容。</dd></div><div><dt>词库选词</dt><dd>为人民谋幸福是党最初的志向。词库中 aspire 表示“立志、渴望”，能和 original 一起表达“初心”。</dd></div><div><dt>确定词形</dt><dd>把 aspire 的词尾 -e 换成 -ation，得到名词 aspiration。这里指一个共同目标，用单数。</dd></div></dl></li>
+<li id="answer-3" data-base="on">
+<strong lang="en">on</strong>　承担
+<dl><div><dt>判断词性</dt><dd>taken 是与 committed 并列的过去分词，its responsibility 是宾语。空格要填能和 taken 构成短语动词的小品词。</dd></div><div><dt>词库选词</dt><dd>对照词库里的 on 和 over。take on responsibility 表示主动承担责任，take over 通常指从别人手中接管，原句没有交接的意思。</dd></div><div><dt>确定词形</dt><dd>动词的变化已经体现在 taken 上，小品词 on 保留原形。</dd></div></dl></li>
+<li id="answer-4" data-base="dependent">
+<strong lang="en">dependent → independence</strong>　独立
+<dl><div><dt>判断词性</dt><dd>形容词 national 后需要名词。and 后的 people’s liberation 与 national 后的词组并列，都是 win 的宾语。</dd></div><div><dt>词库选词</dt><dd>“争取民族……和人民解放”强调摆脱依附。词库中的 dependent 表示“依赖的”，取它的反义概念，正好与 liberation 呼应。</dd></div><div><dt>确定词形</dt><dd>先加否定前缀 in- 得到 independent，再将 -ent 换为 -ence，得到抽象名词 independence。</dd></div></dl></li>
+<li id="answer-5" data-base="prosper">
+<strong lang="en">prosper → prosperity</strong>　富裕，繁荣
+<dl><div><dt>判断词性</dt><dd>bring 后面要有宾语。common 是形容词，to all 表示受益者，中间缺少一个名词。</dd></div><div><dt>词库选词</dt><dd>前文提到 make China prosperous and strong，提示这里要表达人人共享的富裕。选与 prosperous 同根的 prosper。</dd></div><div><dt>确定词形</dt><dd>将动词 prosper 变为名词 prosperity。common prosperity 意为“共同富裕”，表示抽象概念，用单数形式。</dd></div></dl></li>
+<li id="answer-6" data-base="trust">
+<strong lang="en">trust</strong>　信任
+<dl><div><dt>判断词性</dt><dd>the support and ___ of the people 中，and 连接两个并列名词，二者都是 won 的宾语。</dd></div><div><dt>词库选词</dt><dd>本句说党兑现承诺后赢得了人民的支持和信赖。选 trust，构成 win the support and trust of the people。</dd></div><div><dt>确定词形</dt><dd>trust 可直接作不可数名词，表示集体的信任，保留原形。</dd></div></dl></li>
+<li id="answer-7" data-base="pursue">
+<strong lang="en">pursue → pursuit</strong>　追求
+<dl><div><dt>判断词性</dt><dd>in ___ of progress 中，介词 in 后需要名词，后面的 of progress 说明所追求的对象。</dd></div><div><dt>词库选词</dt><dd>progress 是目标，前面又说 have never faltered（从未动摇）。词库中的 pursue 能与 progress 搭配，表示不断追求进步。</dd></div><div><dt>确定词形</dt><dd>把动词 pursue 变为名词 pursuit，构成固定搭配 in pursuit of progress。</dd></div></dl></li>
+<li id="answer-8" data-base="eradication">
+<strong lang="en">eradication → eradicate</strong>　根除，彻底消除
+<dl><div><dt>判断词性</dt><dd>to ___ extreme poverty and march towards ... 中，空格处与 march 并列，共用不定式符号 to，需要及物动词原形。</dd></div><div><dt>词库选词</dt><dd>extreme poverty 是要解决的问题，后文则写迈向共同富裕。选表示“根除”这一动作的词库名词 eradication。</dd></div><div><dt>确定词形</dt><dd>把名词 eradication 还原为动词 eradicate，放在 to 后，直接接宾语 extreme poverty。</dd></div></dl></li>
+<li id="answer-9" data-base="nation">
+<strong lang="en">nation → national</strong>　国家的
+<dl><div><dt>判断词性</dt><dd>空格位于 overall 和名词 strength 之间，需要形容词进一步限定 strength，指出是哪一方面的实力。</dd></div><div><dt>词库选词</dt><dd>主语是 China，所谈的是一个国家的综合实力。选 nation，说明实力属于国家这个层面。</dd></div><div><dt>确定词形</dt><dd>名词 nation 加 -al 变为形容词 national，overall national strength 即“综合国力”。</dd></div></dl></li>
+<li id="answer-10" data-base="lay">
+<strong lang="en">lay → laid</strong>　奠定
+<dl><div><dt>判断词性</dt><dd>完整主语是由 and 连接的两项举措。have 后接空格和宾语 solid foundations，需要及物动词的过去分词，构成现在完成时。</dd></div><div><dt>词库选词</dt><dd>与 foundations 和 for 连用，表达“为……奠定基础”。词库中的 lay 正好构成 lay foundations for。</dd></div><div><dt>确定词形</dt><dd>lay 是不规则动词，过去式和过去分词都是 laid。这里接在 have 后，填 laid。</dd></div></dl></li></ol>
+</section>
+<footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["Over", "aspiration", "on", "independence", "prosperity", "trust", "pursuit", "eradicate", "national", "laid"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    if (current !== index) closeHint();
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      closeHint();
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      closeHint();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    closeHint();
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    closeHint();
+    for (const input of inputs) {
+      input.value = "";
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    closeHint();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("tools").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

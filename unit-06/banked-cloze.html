@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U6 选词填空 · 文化传承与文明间的和谐</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U6 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U6 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">文化传承与文明间的和谐 · 教材第 91 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 10</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
+<main class="wrap">
+<section id="practice">
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="precede" data-tip="在……之前，先于">precede</button><button type="button" class="word" lang="en" data-base="attribute" data-tip="把……归因于，属性">attribute</button><button type="button" class="word" lang="en" data-base="evolve" data-tip="逐渐演变，发展">evolve</button><button type="button" class="word" lang="en" data-base="contribute" data-tip="贡献，促成">contribute</button><button type="button" class="word" lang="en" data-base="integrate" data-tip="使一体化，整合">integrate</button><button type="button" class="word" lang="en" data-base="harmony" data-tip="和谐，和睦">harmony</button><button type="button" class="word" lang="en" data-base="manufacture" data-tip="制造，生产">manufacture</button><button type="button" class="word" lang="en" data-base="initiative" data-tip="倡议">initiative</button><button type="button" class="word" lang="en" data-base="accomplish" data-tip="完成，实现">accomplish</button><button type="button" class="word" lang="en" data-base="improve" data-tip="改善，提高">improve</button><button type="button" class="word" lang="en" data-base="sustain" data-tip="维持，使持续">sustain</button><button type="button" class="word" lang="en" data-base="positive" data-tip="积极的，良好的">positive</button><button type="button" class="word" lang="en" data-base="aware" data-tip="意识到的，知晓的">aware</button><button type="button" class="word" lang="en" data-base="accelerate" data-tip="加快，加速">accelerate</button><button type="button" class="word" lang="en" data-base="civilization" data-tip="文明">civilization</button></div>
+<div id="passage"><p lang="en">Many young Chinese are very interested in their ancient culture, eager to learn and to practice it. The precious heritage <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> not only in a vivid and youthful spirit but also in combination with modern and futuristic technological developments. In this context, a growing <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of heritage and environment is developing. China has addressed the general fields of <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> development and environment as well as climate protection from additional cultural and educational angles. These are all very <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> developments.</p>
+<p lang="en">In this context, the development and worldwide communication of the <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> power of heritage-conscious modern Chinese culture will be one of the major tasks of the new decade. China’s harmonious power is based on the urge for peace, exchange of cultures between <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>, tolerance, respect and the ability to make differences complementary. We have to close the doors of an age of winner-takes-all mentalities of the <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> centuries. Myriads of beneficial win-win-possibilities lie in our hands already. We have to consciously decide what our global future should look like. It is of utmost importance to make the right decisions for a more <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> and connected world system now.</p>
+<p lang="en">Every person and every civilization has to realize that it is in the world and how it is in the world, namely a world which is shifting and evolving at a(n) <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> pace. And we all—individual persons, families, communities, regions, nations and civilizations—have to reflect on how we have become what we are in constant interaction with others. It is of great importance that all civilizations nurture their cultures and start to communicate those cultural elements which are suitable and useful for others as well on the basis of larger frameworks like the Belt and Road <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>. This will be the big task in the third decade of the 21st century—to actively create a peaceful future for all.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">Many young Chinese are very interested in their ancient culture, eager to learn and to practice it.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">许多中国年轻人对本国的古代文化兴趣浓厚，渴望学习并亲身实践。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2">The precious heritage <a class="solution" href="#answer-1" data-tip="1. 已经演变，发展至今 · 主语 heritage 为单数，句中还缺谓语。用现在完成时 has evolved，强调文化遗产发展到今天呈现出的面貌。"><sup>1</sup>has evolved</a> not only in a vivid and youthful spirit but also in combination with modern and futuristic technological developments.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">这份珍贵的文化遗产在传承发展中焕发出青春活力，也与现代和面向未来的科技进步相结合。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-3" data-translation="z-1-3" tabindex="0" aria-describedby="z-1-3">In this context, a growing <a class="solution" href="#answer-2" data-tip="2. 意识，认识 · a growing 后需要名词。将 aware 变为 awareness，构成 a growing awareness of，表示“对……的认识日益增强”。"><sup>2</sup>awareness</a> of heritage and environment is developing.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-3">在这样的背景下，人们保护文化遗产和环境的意识日益增强。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-4" data-translation="z-1-4" tabindex="0" aria-describedby="z-1-4">China has addressed the general fields of <a class="solution" href="#answer-3" data-tip="3. 可持续的 · 动词 sustain 变为形容词 sustainable，修饰 development，组成“可持续发展”。"><sup>3</sup>sustainable</a> development and environment as well as climate protection from additional cultural and educational angles.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-4">中国还从文化和教育的角度着手处理可持续发展、环境以及气候保护等领域的问题。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-5" data-translation="z-1-5" tabindex="0" aria-describedby="z-1-5">These are all very <a class="solution" href="#answer-4" data-tip="4. 积极的，良好的 · very 修饰形容词，后接复数名词 developments。这里是对前文一系列进展的肯定。"><sup>4</sup>positive</a> developments.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-5">这些都是十分积极的进展。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">Many young Chinese are very interested in their ancient culture, eager to learn and to practice it.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2">The precious heritage <a class="solution" href="#answer-1" data-tip="1. 已经演变，发展至今 · 主语 heritage 为单数，句中还缺谓语。用现在完成时 has evolved，强调文化遗产发展到今天呈现出的面貌。"><sup>1</sup>has evolved</a> not only in a vivid and youthful spirit but also in combination with modern and futuristic technological developments.</span> <span class="sentence-en" id="s-para-1-3" data-translation="z-para-1-3" tabindex="0" aria-describedby="z-para-1-3">In this context, a growing <a class="solution" href="#answer-2" data-tip="2. 意识，认识 · a growing 后需要名词。将 aware 变为 awareness，构成 a growing awareness of，表示“对……的认识日益增强”。"><sup>2</sup>awareness</a> of heritage and environment is developing.</span> <span class="sentence-en" id="s-para-1-4" data-translation="z-para-1-4" tabindex="0" aria-describedby="z-para-1-4">China has addressed the general fields of <a class="solution" href="#answer-3" data-tip="3. 可持续的 · 动词 sustain 变为形容词 sustainable，修饰 development，组成“可持续发展”。"><sup>3</sup>sustainable</a> development and environment as well as climate protection from additional cultural and educational angles.</span> <span class="sentence-en" id="s-para-1-5" data-translation="z-para-1-5" tabindex="0" aria-describedby="z-para-1-5">These are all very <a class="solution" href="#answer-4" data-tip="4. 积极的，良好的 · very 修饰形容词，后接复数名词 developments。这里是对前文一系列进展的肯定。"><sup>4</sup>positive</a> developments.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">许多中国年轻人对本国的古代文化兴趣浓厚，渴望学习并亲身实践。</span><span class="sentence-zh" id="z-para-1-2">这份珍贵的文化遗产在传承发展中焕发出青春活力，也与现代和面向未来的科技进步相结合。</span><span class="sentence-zh" id="z-para-1-3">在这样的背景下，人们保护文化遗产和环境的意识日益增强。</span><span class="sentence-zh" id="z-para-1-4">中国还从文化和教育的角度着手处理可持续发展、环境以及气候保护等领域的问题。</span><span class="sentence-zh" id="z-para-1-5">这些都是十分积极的进展。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">In this context, the development and worldwide communication of the <a class="solution" href="#answer-5" data-tip="5. 和谐的 · 空格修饰 power，名词 harmony 变为形容词 harmonious。下一句开头的 harmonious power 也给出了线索。"><sup>5</sup>harmonious</a> power of heritage-conscious modern Chinese culture will be one of the major tasks of the new decade.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">在这样的背景下，发扬重视传承的中国现代文化所蕴含的和谐力量，并将其传播到世界各地，将是新十年的主要任务之一。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-2" data-translation="z-2-2" tabindex="0" aria-describedby="z-2-2">China’s harmonious power is based on the urge for peace, exchange of cultures between <a class="solution" href="#answer-6" data-tip="6. 文明 · 这里说的是不同文明之间的文化交流，between 后的 civilization 要用复数。"><sup>6</sup>civilizations</a>, tolerance, respect and the ability to make differences complementary.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-2">中国的和谐力量源于对和平的渴望、不同文明间的文化交流、包容与尊重，以及让差异形成互补的能力。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-3" data-translation="z-2-3" tabindex="0" aria-describedby="z-2-3">We have to close the doors of an age of winner-takes-all mentalities of the <a class="solution" href="#answer-7" data-tip="7. 先前的，以往的 · precede 表示“在……之前”。用 preceding 修饰 centuries，指过去几个世纪。"><sup>7</sup>preceding</a> centuries.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-3">我们必须告别过去几个世纪里“赢者通吃”的思维盛行的时代。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-4" data-translation="z-2-4" tabindex="0" aria-describedby="z-2-4">Myriads of beneficial win-win-possibilities lie in our hands already.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-4">我们手中已经握有无数互利共赢的机会。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-5" data-translation="z-2-5" tabindex="0" aria-describedby="z-2-5">We have to consciously decide what our global future should look like.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-5">我们必须自觉地决定，未来的世界应当是什么样子。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-6" data-translation="z-2-6" tabindex="0" aria-describedby="z-2-6">It is of utmost importance to make the right decisions for a more <a class="solution" href="#answer-8" data-tip="8. 一体化的，融合的 · 空格和 connected 并列，共同修饰 world system。integrated 表示各部分已经连成一体。"><sup>8</sup>integrated</a> and connected world system now.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-6">为了建立一个更加一体化、联系更紧密的世界体系，现在作出正确的决策至关重要。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">In this context, the development and worldwide communication of the <a class="solution" href="#answer-5" data-tip="5. 和谐的 · 空格修饰 power，名词 harmony 变为形容词 harmonious。下一句开头的 harmonious power 也给出了线索。"><sup>5</sup>harmonious</a> power of heritage-conscious modern Chinese culture will be one of the major tasks of the new decade.</span> <span class="sentence-en" id="s-para-2-2" data-translation="z-para-2-2" tabindex="0" aria-describedby="z-para-2-2">China’s harmonious power is based on the urge for peace, exchange of cultures between <a class="solution" href="#answer-6" data-tip="6. 文明 · 这里说的是不同文明之间的文化交流，between 后的 civilization 要用复数。"><sup>6</sup>civilizations</a>, tolerance, respect and the ability to make differences complementary.</span> <span class="sentence-en" id="s-para-2-3" data-translation="z-para-2-3" tabindex="0" aria-describedby="z-para-2-3">We have to close the doors of an age of winner-takes-all mentalities of the <a class="solution" href="#answer-7" data-tip="7. 先前的，以往的 · precede 表示“在……之前”。用 preceding 修饰 centuries，指过去几个世纪。"><sup>7</sup>preceding</a> centuries.</span> <span class="sentence-en" id="s-para-2-4" data-translation="z-para-2-4" tabindex="0" aria-describedby="z-para-2-4">Myriads of beneficial win-win-possibilities lie in our hands already.</span> <span class="sentence-en" id="s-para-2-5" data-translation="z-para-2-5" tabindex="0" aria-describedby="z-para-2-5">We have to consciously decide what our global future should look like.</span> <span class="sentence-en" id="s-para-2-6" data-translation="z-para-2-6" tabindex="0" aria-describedby="z-para-2-6">It is of utmost importance to make the right decisions for a more <a class="solution" href="#answer-8" data-tip="8. 一体化的，融合的 · 空格和 connected 并列，共同修饰 world system。integrated 表示各部分已经连成一体。"><sup>8</sup>integrated</a> and connected world system now.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">在这样的背景下，发扬重视传承的中国现代文化所蕴含的和谐力量，并将其传播到世界各地，将是新十年的主要任务之一。</span><span class="sentence-zh" id="z-para-2-2">中国的和谐力量源于对和平的渴望、不同文明间的文化交流、包容与尊重，以及让差异形成互补的能力。</span><span class="sentence-zh" id="z-para-2-3">我们必须告别过去几个世纪里“赢者通吃”的思维盛行的时代。</span><span class="sentence-zh" id="z-para-2-4">我们手中已经握有无数互利共赢的机会。</span><span class="sentence-zh" id="z-para-2-5">我们必须自觉地决定，未来的世界应当是什么样子。</span><span class="sentence-zh" id="z-para-2-6">为了建立一个更加一体化、联系更紧密的世界体系，现在作出正确的决策至关重要。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-1" data-translation="z-3-1" tabindex="0" aria-describedby="z-3-1">Every person and every civilization has to realize that it is in the world and how it is in the world, namely a world which is shifting and evolving at a(n) <a class="solution" href="#answer-9" data-tip="9. 不断加快的 · 用现在分词 accelerating 修饰 pace，强调速度正在加快。完整搭配为 at an accelerating pace。"><sup>9</sup>accelerating</a> pace.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-1">每个人、每一种文明都必须意识到自己身处世界之中，也要明白自己在这个世界中以怎样的方式存在，而这个世界正以越来越快的速度变化和演进。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-2" data-translation="z-3-2" tabindex="0" aria-describedby="z-3-2">And we all—individual persons, families, communities, regions, nations and civilizations—have to reflect on how we have become what we are in constant interaction with others.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-2">我们所有人，从个人、家庭、社区到地区、国家和各种文明，都必须反思自己是如何在与他人的不断互动中成为今天的样子的。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-3" data-translation="z-3-3" tabindex="0" aria-describedby="z-3-3">It is of great importance that all civilizations nurture their cultures and start to communicate those cultural elements which are suitable and useful for others as well on the basis of larger frameworks like the Belt and Road <a class="solution" href="#answer-10" data-tip="10. 倡议 · the Belt and Road Initiative 是“一带一路”倡议的英文名称。作为专名的一部分，Initiative 首字母大写。"><sup>10</sup>Initiative</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-3">各种文明都应培育自己的文化，并依托“一带一路”倡议等更广泛的合作框架，开始传播那些同样适合他人、对他人有益的文化元素。这一点非常重要。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-4" data-translation="z-3-4" tabindex="0" aria-describedby="z-3-4">This will be the big task in the third decade of the 21st century—to actively create a peaceful future for all.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-4">这将是21世纪第三个十年的重大任务——积极为所有人创造一个和平的未来。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-3-1" data-translation="z-para-3-1" tabindex="0" aria-describedby="z-para-3-1">Every person and every civilization has to realize that it is in the world and how it is in the world, namely a world which is shifting and evolving at a(n) <a class="solution" href="#answer-9" data-tip="9. 不断加快的 · 用现在分词 accelerating 修饰 pace，强调速度正在加快。完整搭配为 at an accelerating pace。"><sup>9</sup>accelerating</a> pace.</span> <span class="sentence-en" id="s-para-3-2" data-translation="z-para-3-2" tabindex="0" aria-describedby="z-para-3-2">And we all—individual persons, families, communities, regions, nations and civilizations—have to reflect on how we have become what we are in constant interaction with others.</span> <span class="sentence-en" id="s-para-3-3" data-translation="z-para-3-3" tabindex="0" aria-describedby="z-para-3-3">It is of great importance that all civilizations nurture their cultures and start to communicate those cultural elements which are suitable and useful for others as well on the basis of larger frameworks like the Belt and Road <a class="solution" href="#answer-10" data-tip="10. 倡议 · the Belt and Road Initiative 是“一带一路”倡议的英文名称。作为专名的一部分，Initiative 首字母大写。"><sup>10</sup>Initiative</a>.</span> <span class="sentence-en" id="s-para-3-4" data-translation="z-para-3-4" tabindex="0" aria-describedby="z-para-3-4">This will be the big task in the third decade of the 21st century—to actively create a peaceful future for all.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-3-1">每个人、每一种文明都必须意识到自己身处世界之中，也要明白自己在这个世界中以怎样的方式存在，而这个世界正以越来越快的速度变化和演进。</span><span class="sentence-zh" id="z-para-3-2">我们所有人，从个人、家庭、社区到地区、国家和各种文明，都必须反思自己是如何在与他人的不断互动中成为今天的样子的。</span><span class="sentence-zh" id="z-para-3-3">各种文明都应培育自己的文化，并依托“一带一路”倡议等更广泛的合作框架，开始传播那些同样适合他人、对他人有益的文化元素。这一点非常重要。</span><span class="sentence-zh" id="z-para-3-4">这将是21世纪第三个十年的重大任务——积极为所有人创造一个和平的未来。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1" data-base="evolve">
+<strong lang="en">evolve → has evolved</strong>　已经演变，发展至今
+<dl><div><dt>判断词性</dt><dd>The precious heritage 是主语，后面 not only in … but also in … 连接两个介词短语，句子还缺谓语动词。</dd></div><div><dt>词库选词</dt><dd>句中说传统文化一路发展到今天，并与新技术结合。evolve 表示逐步演变，比只表示改善的 improve 更符合这段发展过程。</dd></div><div><dt>确定词形</dt><dd>参考答案用现在完成时表示发展延续至今。heritage 为单数，用 has 加过去分词 evolved，完整填入 has evolved。</dd></div></dl></li>
+<li id="answer-2" data-base="aware">
+<strong lang="en">aware → awareness</strong>　意识，认识
+<dl><div><dt>判断词性</dt><dd>a growing … of heritage and environment 是主语，冠词 a 和修饰语 growing 后需要名词。</dd></div><div><dt>词库选词</dt><dd>这里写人们对文化遗产与环境的认识日益增强。词库中 aware 常与 of 连用，含“意识到”的意思。</dd></div><div><dt>确定词形</dt><dd>将形容词 aware 加 -ness 变为名词 awareness，组成 a growing awareness of。</dd></div></dl></li>
+<li id="answer-3" data-base="sustain">
+<strong lang="en">sustain → sustainable</strong>　可持续的
+<dl><div><dt>判断词性</dt><dd>空格位于 of 和名词 development 之间，需要形容词作定语。</dd></div><div><dt>词库选词</dt><dd>后文提到环境与气候保护，sustain 的“维持、使持续”契合这一语境，可组成“可持续发展”的固定表达。</dd></div><div><dt>确定词形</dt><dd>动词 sustain 加 -able 变为形容词 sustainable，修饰 development。</dd></div></dl></li>
+<li id="answer-4" data-base="positive">
+<strong lang="en">positive</strong>　积极的，良好的
+<dl><div><dt>判断词性</dt><dd>very 后、复数名词 developments 前，需要可以受程度副词修饰的形容词。</dd></div><div><dt>词库选词</dt><dd>These 回指文化传承和环境保护方面的进展，作者在作肯定评价，所以选 positive。improve 是表示改善的动词。</dd></div><div><dt>确定词形</dt><dd>positive 本身是形容词，直接放在 very 后，写成 very positive developments。</dd></div></dl></li>
+<li id="answer-5" data-base="harmony">
+<strong lang="en">harmony → harmonious</strong>　和谐的
+<dl><div><dt>判断词性</dt><dd>空格在 the 与名词 power 之间，需用形容词说明这是一种怎样的力量。</dd></div><div><dt>词库选词</dt><dd>下句列举和平、交流、包容和尊重，开头还重复了 harmonious power。回到词库，找到表达“和谐”的 harmony。</dd></div><div><dt>确定词形</dt><dd>名词 harmony 去掉词尾 y，再加 -ious，得到形容词 harmonious。</dd></div></dl></li>
+<li id="answer-6" data-base="civilization">
+<strong lang="en">civilization → civilizations</strong>　文明
+<dl><div><dt>判断词性</dt><dd>between 后需要名词作介词宾语，表示哪些群体或实体之间发生交流。</dd></div><div><dt>词库选词</dt><dd>exchange of cultures 指文化交流。civilization 表示承载文化、彼此交流的文明，文末的 all civilizations 也呼应了这一点。</dd></div><div><dt>确定词形</dt><dd>这里有两种或更多文明相互交流，名词 civilization 加 -s，填 civilizations。</dd></div></dl></li>
+<li id="answer-7" data-base="precede">
+<strong lang="en">precede → preceding</strong>　先前的，以往的
+<dl><div><dt>判断词性</dt><dd>the … centuries 中，空格修饰名词 centuries，应填形容词或作定语的分词。</dd></div><div><dt>词库选词</dt><dd>作者希望告别“赢者通吃”的旧时代，所说的是以往的几个世纪，词库中 precede 有“在……之前”的意思。</dd></div><div><dt>确定词形</dt><dd>precede 去掉末尾不发音的 e，加 -ing 变为 preceding，表示“先前的”。</dd></div></dl></li>
+<li id="answer-8" data-base="integrate">
+<strong lang="en">integrate → integrated</strong>　一体化的，融合的
+<dl><div><dt>判断词性</dt><dd>空格由 more 修饰，与 connected 并列，两者共同修饰 world system，应填形容词或形容词化的分词。</dd></div><div><dt>词库选词</dt><dd>后文的 connected 强调彼此连通，前面则需表达各部分融为一体。integrate 指使各部分结合成整体。</dd></div><div><dt>确定词形</dt><dd>用过去分词表示整合后的状态。integrate 词尾已有 e，只加 -d，填 integrated。</dd></div></dl></li>
+<li id="answer-9" data-base="accelerate">
+<strong lang="en">accelerate → accelerating</strong>　不断加快的
+<dl><div><dt>判断词性</dt><dd>at a(n) … pace 中，pace 是名词，空格需要形容词或作定语的分词来描述速度。</dd></div><div><dt>词库选词</dt><dd>shifting and evolving 描写世界在变化，pace 提示关注变化的快慢。选表示“加速”的 accelerate。</dd></div><div><dt>确定词形</dt><dd>用现在分词强调速度在不断加快。accelerate 去掉词尾 e，加 -ing，填 accelerating。读作 at an accelerating pace。</dd></div></dl></li>
+<li id="answer-10" data-base="initiative">
+<strong lang="en">initiative → Initiative</strong>　倡议
+<dl><div><dt>判断词性</dt><dd>larger frameworks like … 后面举出一个框架的名称，the Belt and Road 之后缺少中心名词。</dd></div><div><dt>词库选词</dt><dd>“一带一路”是一个倡议，词库中 initiative 表示“倡议、行动计划”，可与 the Belt and Road 组成专名。</dd></div><div><dt>确定词形</dt><dd>这里指一项倡议，名词用单数。作为正式名称的一部分，首字母大写，填 Initiative。</dd></div></dl></li></ol>
+</section>
+<footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["has evolved", "awareness", "sustainable", "positive", "harmonious", "civilizations", "preceding", "integrated", "accelerating", "Initiative"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    if (current !== index) closeHint();
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      closeHint();
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      closeHint();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    closeHint();
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    closeHint();
+    for (const input of inputs) {
+      input.value = "";
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    closeHint();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("tools").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

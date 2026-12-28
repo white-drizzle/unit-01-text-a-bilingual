@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U8 选词填空 · 风力发电的增长与前景</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U8 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U8 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">风力发电的增长与前景 · 教材第 123 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 15</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
+<main class="wrap">
+<section id="practice">
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="absurd" data-tip="荒谬的，荒唐的">absurd</button><button type="button" class="word" lang="en" data-base="matter" data-tip="事情，问题">matter</button><button type="button" class="word" lang="en" data-base="tradition" data-tip="传统，惯例">tradition</button><button type="button" class="word" lang="en" data-base="industry" data-tip="产业，行业">industry</button><button type="button" class="word" lang="en" data-base="stretch" data-tip="延伸，伸展">stretch</button><button type="button" class="word" lang="en" data-base="swell" data-tip="增大，膨胀">swell</button><button type="button" class="word" lang="en" data-base="ensure" data-tip="确保，保证">ensure</button><button type="button" class="word" lang="en" data-base="redress" data-tip="纠正，补救">redress</button><button type="button" class="word" lang="en" data-base="account for" data-tip="占……比例">account for</button><button type="button" class="word" lang="en" data-base="typical" data-tip="典型的，有代表性的">typical</button><button type="button" class="word" lang="en" data-base="cluster" data-tip="群，组，簇">cluster</button><button type="button" class="word" lang="en" data-base="give" data-tip="使具有，赋予">give</button><button type="button" class="word" lang="en" data-base="demand" data-tip="需求，需求量">demand</button><button type="button" class="word" lang="en" data-base="attach" data-tip="把……连接到，安装">attach</button><button type="button" class="word" lang="en" data-base="think" data-tip="认为，思考">think</button><button type="button" class="word" lang="en" data-base="share" data-tip="份额，占比">share</button><button type="button" class="word" lang="en" data-base="price" data-tip="价格，电价">price</button><button type="button" class="word" lang="en" data-base="come" data-tip="到来，来临">come</button><button type="button" class="word" lang="en" data-base="comment" data-tip="评论，发表看法">comment</button><button type="button" class="word" lang="en" data-base="decline" data-tip="下降，减少">decline</button></div>
+<div id="passage"><p lang="en">Wind power is one of the clean sources of power for homes and offices. It has the potential to help blow away the pollution from <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> gas or coal-fired power plants. Now it has become the world’s fastest-growing energy source, <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> at a rate of 20% to 30% a year for the past three years to become a $2 billion <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>.</p>
+<p lang="en">Clusters of up to 100 wind turbines rising more than 130 feet high generate electricity from futuristic-looking “wind farms” <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> from Palm Springs, Calif., to Jutland, Denmark. The turbines <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> have just two or three rotating blades, <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> them the look of Sparta windmills. As the blades turn, they extract energy from the wind by slowing it down. A generator <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> to the shaft of the turbine creates electricity.</p>
+<p lang="en">Although wind power still supplies less than 1% of the world electricity, its double-digit growth rates and <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> costs give it the potential to become a major source of electricity. Improved technology and government incentive programs have helped to lower the <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of wind power in the United States from about 40 cents per kilowatt-hour to about five cents today.</p>
+<p lang="en">With the new millennium <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>, wind power’s <label class="gap"><span>(11)</span><input aria-label="第 11 空" id="gap-11" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of the worldwide energy market can surpass that of hydropower, which now supplies 20% of the <label class="gap"><span>(12)</span><input aria-label="第 12 空" id="gap-12" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> for electricity. In European nations, such as Germany and Spain, wind power is already becoming a major source of energy. In Denmark, it <label class="gap"><span>(13)</span><input aria-label="第 13 空" id="gap-13" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> 8% of the market.</p>
+<p lang="en">In the United States, which has lagged in wind power development, Energy Secretary Bill Richardson announced an initiative to <label class="gap"><span>(14)</span><input aria-label="第 14 空" id="gap-14" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> that wind power supplies at least 10% of the nation’s electricity by 2025.</p>
+<p lang="en">“Wind power is still considered a laughing matter by many energy industry executives,” an energy expert <label class="gap"><span>(15)</span><input aria-label="第 15 空" id="gap-15" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>. “But soon, such people may look almost as silly as those who once called the airplane an absurd idea.”</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">Wind power is one of the clean sources of power for homes and offices.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">风能是家庭和办公场所可以使用的清洁能源之一。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2">It has the potential to help blow away the pollution from <a class="solution" href="#answer-1" data-tip="1. 传统的 · 空格修饰后面的燃气或燃煤电厂，和前句的清洁能源形成对照。名词 tradition 加 -al 变为形容词 traditional。"><sup>1</sup>traditional</a> gas or coal-fired power plants.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">风力发电有望帮助消除传统燃气或燃煤电厂造成的污染。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-3" data-translation="z-1-3" tabindex="0" aria-describedby="z-1-3">Now it has become the world’s fastest-growing energy source, <a class="solution" href="#answer-2" data-tip="2. 迅速增长，扩大 · at a rate of 20% to 30% a year 说明增长速度。主句已有谓语 has become，用现在分词 swelling 补充说明风电产业的增长过程。"><sup>2</sup>swelling</a> at a rate of 20% to 30% a year for the past three years to become a $2 billion <a class="solution" href="#answer-3" data-tip="3. 产业，行业 · a $2 billion industry 指“规模达20亿美元的产业”。金额短语作定语，冠词 a 后需要一个可数名词单数。"><sup>3</sup>industry</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-3">如今，风电已成为全球增长最快的能源，过去三年以每年20%至30%的速度增长，发展成一个规模达20亿美元的产业。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">Wind power is one of the clean sources of power for homes and offices.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2">It has the potential to help blow away the pollution from <a class="solution" href="#answer-1" data-tip="1. 传统的 · 空格修饰后面的燃气或燃煤电厂，和前句的清洁能源形成对照。名词 tradition 加 -al 变为形容词 traditional。"><sup>1</sup>traditional</a> gas or coal-fired power plants.</span> <span class="sentence-en" id="s-para-1-3" data-translation="z-para-1-3" tabindex="0" aria-describedby="z-para-1-3">Now it has become the world’s fastest-growing energy source, <a class="solution" href="#answer-2" data-tip="2. 迅速增长，扩大 · at a rate of 20% to 30% a year 说明增长速度。主句已有谓语 has become，用现在分词 swelling 补充说明风电产业的增长过程。"><sup>2</sup>swelling</a> at a rate of 20% to 30% a year for the past three years to become a $2 billion <a class="solution" href="#answer-3" data-tip="3. 产业，行业 · a $2 billion industry 指“规模达20亿美元的产业”。金额短语作定语，冠词 a 后需要一个可数名词单数。"><sup>3</sup>industry</a>.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">风能是家庭和办公场所可以使用的清洁能源之一。</span><span class="sentence-zh" id="z-para-1-2">风力发电有望帮助消除传统燃气或燃煤电厂造成的污染。</span><span class="sentence-zh" id="z-para-1-3">如今，风电已成为全球增长最快的能源，过去三年以每年20%至30%的速度增长，发展成一个规模达20亿美元的产业。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">Clusters of up to 100 wind turbines rising more than 130 feet high generate electricity from futuristic-looking “wind farms” <a class="solution" href="#answer-4" data-tip="4. 延伸，分布 · stretch from A to B 表示“从甲地延伸到乙地”。现在分词 stretching 在这里修饰 wind farms，说明风电场的分布范围。"><sup>4</sup>stretching</a> from Palm Springs, Calif., to Jutland, Denmark.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">从美国加利福尼亚州的棕榈泉到丹麦的日德兰半岛，分布着颇具未来感的“风电场”。场内成群的风力机用来发电，每群多达100台，每台高度超过130英尺。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-2" data-translation="z-2-2" tabindex="0" aria-describedby="z-2-2">The turbines <a class="solution" href="#answer-5" data-tip="5. 通常，一般 · 空格位于主语 The turbines 和谓语 have 之间，说明风力机一般有几片叶片。用副词 typically 修饰 have。"><sup>5</sup>typically</a> have just two or three rotating blades, <a class="solution" href="#answer-6" data-tip="6. 使具有，赋予 · give A the look of B 表示“使 A 看起来像 B”。用现在分词 giving 引出只有两三片叶片所带来的外观效果。"><sup>6</sup>giving</a> them the look of Sparta windmills.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-2">这些风力机通常只有两三片旋转叶片，看起来就像斯巴达的风车。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-3" data-translation="z-2-3" tabindex="0" aria-describedby="z-2-3">As the blades turn, they extract energy from the wind by slowing it down.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-3">叶片转动时会使风速减慢，从而从风中获取能量。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-4" data-translation="z-2-4" tabindex="0" aria-describedby="z-2-4">A generator <a class="solution" href="#answer-7" data-tip="7. 连接，安装 · 发电机与转轴相连。attached to the shaft 相当于 which is attached to the shaft，过去分词短语作后置定语，主句谓语是 creates。"><sup>7</sup>attached</a> to the shaft of the turbine creates electricity.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-4">与风力机转轴相连的发电机负责发电。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">Clusters of up to 100 wind turbines rising more than 130 feet high generate electricity from futuristic-looking “wind farms” <a class="solution" href="#answer-4" data-tip="4. 延伸，分布 · stretch from A to B 表示“从甲地延伸到乙地”。现在分词 stretching 在这里修饰 wind farms，说明风电场的分布范围。"><sup>4</sup>stretching</a> from Palm Springs, Calif., to Jutland, Denmark.</span> <span class="sentence-en" id="s-para-2-2" data-translation="z-para-2-2" tabindex="0" aria-describedby="z-para-2-2">The turbines <a class="solution" href="#answer-5" data-tip="5. 通常，一般 · 空格位于主语 The turbines 和谓语 have 之间，说明风力机一般有几片叶片。用副词 typically 修饰 have。"><sup>5</sup>typically</a> have just two or three rotating blades, <a class="solution" href="#answer-6" data-tip="6. 使具有，赋予 · give A the look of B 表示“使 A 看起来像 B”。用现在分词 giving 引出只有两三片叶片所带来的外观效果。"><sup>6</sup>giving</a> them the look of Sparta windmills.</span> <span class="sentence-en" id="s-para-2-3" data-translation="z-para-2-3" tabindex="0" aria-describedby="z-para-2-3">As the blades turn, they extract energy from the wind by slowing it down.</span> <span class="sentence-en" id="s-para-2-4" data-translation="z-para-2-4" tabindex="0" aria-describedby="z-para-2-4">A generator <a class="solution" href="#answer-7" data-tip="7. 连接，安装 · 发电机与转轴相连。attached to the shaft 相当于 which is attached to the shaft，过去分词短语作后置定语，主句谓语是 creates。"><sup>7</sup>attached</a> to the shaft of the turbine creates electricity.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">从美国加利福尼亚州的棕榈泉到丹麦的日德兰半岛，分布着颇具未来感的“风电场”。场内成群的风力机用来发电，每群多达100台，每台高度超过130英尺。</span><span class="sentence-zh" id="z-para-2-2">这些风力机通常只有两三片旋转叶片，看起来就像斯巴达的风车。</span><span class="sentence-zh" id="z-para-2-3">叶片转动时会使风速减慢，从而从风中获取能量。</span><span class="sentence-zh" id="z-para-2-4">与风力机转轴相连的发电机负责发电。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-1" data-translation="z-3-1" tabindex="0" aria-describedby="z-3-1">Although wind power still supplies less than 1% of the world electricity, its double-digit growth rates and <a class="solution" href="#answer-8" data-tip="8. 不断下降的 · 下一句提到电价从约40美分降至约5美分。用现在分词 declining 修饰 costs，表示成本在持续下降。"><sup>8</sup>declining</a> costs give it the potential to become a major source of electricity.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-1">尽管风电在全球电力供应中所占的比例仍不足1%，但两位数的增长率和不断下降的成本使它有望成为主要电力来源之一。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-2" data-translation="z-3-2" tabindex="0" aria-describedby="z-3-2">Improved technology and government incentive programs have helped to lower the <a class="solution" href="#answer-9" data-tip="9. 价格，电价 · lower the prices of wind power 表示“降低风电价格”。后文以每千瓦时的价格说明降幅，参考答案采用复数 prices。"><sup>9</sup>prices</a> of wind power in the United States from about 40 cents per kilowatt-hour to about five cents today.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-2">技术进步和政府的激励措施推动美国风电价格从每千瓦时约40美分降至如今的约5美分。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-3-1" data-translation="z-para-3-1" tabindex="0" aria-describedby="z-para-3-1">Although wind power still supplies less than 1% of the world electricity, its double-digit growth rates and <a class="solution" href="#answer-8" data-tip="8. 不断下降的 · 下一句提到电价从约40美分降至约5美分。用现在分词 declining 修饰 costs，表示成本在持续下降。"><sup>8</sup>declining</a> costs give it the potential to become a major source of electricity.</span> <span class="sentence-en" id="s-para-3-2" data-translation="z-para-3-2" tabindex="0" aria-describedby="z-para-3-2">Improved technology and government incentive programs have helped to lower the <a class="solution" href="#answer-9" data-tip="9. 价格，电价 · lower the prices of wind power 表示“降低风电价格”。后文以每千瓦时的价格说明降幅，参考答案采用复数 prices。"><sup>9</sup>prices</a> of wind power in the United States from about 40 cents per kilowatt-hour to about five cents today.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-3-1">尽管风电在全球电力供应中所占的比例仍不足1%，但两位数的增长率和不断下降的成本使它有望成为主要电力来源之一。</span><span class="sentence-zh" id="z-para-3-2">技术进步和政府的激励措施推动美国风电价格从每千瓦时约40美分降至如今的约5美分。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-4-1" data-translation="z-4-1" tabindex="0" aria-describedby="z-4-1">With the new millennium <a class="solution" href="#answer-10" data-tip="10. 到来，来临 · with + 名词 + 现在分词在这里说明时间背景。the new millennium 是 come 的逻辑主语，故填 coming。"><sup>10</sup>coming</a>, wind power’s <a class="solution" href="#answer-11" data-tip="11. 份额，占比 · 所有格 wind power’s 后接名词。share of the worldwide energy market 指在全球能源市场中所占的份额，后面的 that 指代 share。"><sup>11</sup>share</a> of the worldwide energy market can surpass that of hydropower, which now supplies 20% of the <a class="solution" href="#answer-12" data-tip="12. 需求，需求量 · demand for electricity 是“电力需求”。20% of the demand 指总用电需求的五分之一，此处 demand 为不可数名词。"><sup>12</sup>demand</a> for electricity.</span></p><p class="translated-text"><span class="sentence-zh" id="z-4-1">随着新千年的到来，风电在全球能源市场中的份额有望超过水电。水电目前可满足全球20%的电力需求。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-4-2" data-translation="z-4-2" tabindex="0" aria-describedby="z-4-2">In European nations, such as Germany and Spain, wind power is already becoming a major source of energy.</span></p><p class="translated-text"><span class="sentence-zh" id="z-4-2">在德国和西班牙等欧洲国家，风电已经逐渐成为主要能源之一。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-4-3" data-translation="z-4-3" tabindex="0" aria-describedby="z-4-3">In Denmark, it <a class="solution" href="#answer-13" data-tip="13. 占……比例 · account for 后接百分比表示“占比”。主语 it 指 wind power，谓语用第三人称单数 accounts，保留介词 for。"><sup>13</sup>accounts for</a> 8% of the market.</span></p><p class="translated-text"><span class="sentence-zh" id="z-4-3">在丹麦，风电占据了8%的市场份额。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-4-1" data-translation="z-para-4-1" tabindex="0" aria-describedby="z-para-4-1">With the new millennium <a class="solution" href="#answer-10" data-tip="10. 到来，来临 · with + 名词 + 现在分词在这里说明时间背景。the new millennium 是 come 的逻辑主语，故填 coming。"><sup>10</sup>coming</a>, wind power’s <a class="solution" href="#answer-11" data-tip="11. 份额，占比 · 所有格 wind power’s 后接名词。share of the worldwide energy market 指在全球能源市场中所占的份额，后面的 that 指代 share。"><sup>11</sup>share</a> of the worldwide energy market can surpass that of hydropower, which now supplies 20% of the <a class="solution" href="#answer-12" data-tip="12. 需求，需求量 · demand for electricity 是“电力需求”。20% of the demand 指总用电需求的五分之一，此处 demand 为不可数名词。"><sup>12</sup>demand</a> for electricity.</span> <span class="sentence-en" id="s-para-4-2" data-translation="z-para-4-2" tabindex="0" aria-describedby="z-para-4-2">In European nations, such as Germany and Spain, wind power is already becoming a major source of energy.</span> <span class="sentence-en" id="s-para-4-3" data-translation="z-para-4-3" tabindex="0" aria-describedby="z-para-4-3">In Denmark, it <a class="solution" href="#answer-13" data-tip="13. 占……比例 · account for 后接百分比表示“占比”。主语 it 指 wind power，谓语用第三人称单数 accounts，保留介词 for。"><sup>13</sup>accounts for</a> 8% of the market.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-4-1">随着新千年的到来，风电在全球能源市场中的份额有望超过水电。水电目前可满足全球20%的电力需求。</span><span class="sentence-zh" id="z-para-4-2">在德国和西班牙等欧洲国家，风电已经逐渐成为主要能源之一。</span><span class="sentence-zh" id="z-para-4-3">在丹麦，风电占据了8%的市场份额。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-5-1" data-translation="z-5-1" tabindex="0" aria-describedby="z-5-1">In the United States, which has lagged in wind power development, Energy Secretary Bill Richardson announced an initiative to <a class="solution" href="#answer-14" data-tip="14. 确保，保证 · to ensure that ... 是不定式短语，说明这项计划的目标。to 后用动词原形，that 从句说明要实现的供电比例。"><sup>14</sup>ensure</a> that wind power supplies at least 10% of the nation’s electricity by 2025.</span></p><p class="translated-text"><span class="sentence-zh" id="z-5-1">美国在风电发展方面一直较为落后。美国能源部长比尔·理查森宣布了一项计划，旨在确保到2025年，风电至少占全国电力供应的10%。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-5-1" data-translation="z-para-5-1" tabindex="0" aria-describedby="z-para-5-1">In the United States, which has lagged in wind power development, Energy Secretary Bill Richardson announced an initiative to <a class="solution" href="#answer-14" data-tip="14. 确保，保证 · to ensure that ... 是不定式短语，说明这项计划的目标。to 后用动词原形，that 从句说明要实现的供电比例。"><sup>14</sup>ensure</a> that wind power supplies at least 10% of the nation’s electricity by 2025.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-5-1">美国在风电发展方面一直较为落后。美国能源部长比尔·理查森宣布了一项计划，旨在确保到2025年，风电至少占全国电力供应的10%。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-6-1" data-translation="z-6-1" tabindex="0" aria-describedby="z-6-1">“Wind power is still considered a laughing matter by many energy industry executives,” an energy expert <a class="solution" href="#answer-15" data-tip="15. 评论，发表看法 · 引语后用 comment 交代说话者。主语 an energy expert 是单数，按参考答案用一般现在时，填 comments。"><sup>15</sup>comments</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-6-1">一位能源专家评论道：“许多能源行业高管仍把风力发电当成笑话。”</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-6-2" data-translation="z-6-2" tabindex="0" aria-describedby="z-6-2">“But soon, such people may look almost as silly as those who once called the airplane an absurd idea.”</span></p><p class="translated-text"><span class="sentence-zh" id="z-6-2">“但用不了多久，这些人看上去可能会和当初说发明飞机是荒唐想法的人一样可笑。”</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-6-1" data-translation="z-para-6-1" tabindex="0" aria-describedby="z-para-6-1">“Wind power is still considered a laughing matter by many energy industry executives,” an energy expert <a class="solution" href="#answer-15" data-tip="15. 评论，发表看法 · 引语后用 comment 交代说话者。主语 an energy expert 是单数，按参考答案用一般现在时，填 comments。"><sup>15</sup>comments</a>.</span> <span class="sentence-en" id="s-para-6-2" data-translation="z-para-6-2" tabindex="0" aria-describedby="z-para-6-2">“But soon, such people may look almost as silly as those who once called the airplane an absurd idea.”</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-6-1">一位能源专家评论道：“许多能源行业高管仍把风力发电当成笑话。”</span><span class="sentence-zh" id="z-para-6-2">“但用不了多久，这些人看上去可能会和当初说发明飞机是荒唐想法的人一样可笑。”</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1" data-base="tradition">
+<strong lang="en">tradition → traditional</strong>　传统的
+<dl><div><dt>判断词性</dt><dd>from 后面是以 power plants 为中心的名词短语。空格位于 gas or coal-fired 前，适合用形容词描述这类电厂。</dd></div><div><dt>词库选词</dt><dd>上句介绍风能这种清洁能源，这里谈燃气、燃煤电厂造成的污染。词库中 tradition 表示“传统”，能引出沿用已久的发电方式。typical 强调“有代表性”。</dd></div><div><dt>确定词形</dt><dd>名词 tradition 加形容词后缀 -al，变成 traditional，修饰后面的电厂。</dd></div></dl></li>
+<li id="answer-2" data-base="swell">
+<strong lang="en">swell → swelling</strong>　迅速增长，扩大
+<dl><div><dt>判断词性</dt><dd>前半句已有谓语 has become。逗号后的 at a rate of 20% to 30% a year 说明变化速度，空格适合用非谓语动词来补充这一变化。</dd></div><div><dt>词库选词</dt><dd>fastest-growing 和后面的产业规模都指向快速扩张。swell 可表示规模增大，decline 则表示下降，方向相反。</dd></div><div><dt>确定词形</dt><dd>风电产业本身在增长，用现在分词表示伴随的发展过程。swell 直接加 -ing，填 swelling。</dd></div></dl></li>
+<li id="answer-3" data-base="industry">
+<strong lang="en">industry</strong>　产业，行业
+<dl><div><dt>判断词性</dt><dd>a $2 billion ___ 中，金额作定语，空格需要一个可数名词作中心词。</dd></div><div><dt>词库选词</dt><dd>前文说风电持续增长，接着交代20亿美元的产业规模。选 industry。“a $2 billion industry”表示产值或规模达20亿美元的行业。</dd></div><div><dt>确定词形</dt><dd>不定冠词 a 指一个行业，填单数 industry。</dd></div></dl></li>
+<li id="answer-4" data-base="stretch">
+<strong lang="en">stretch → stretching</strong>　延伸，分布
+<dl><div><dt>判断词性</dt><dd>前面已经有谓语 generate。空格紧跟 wind farms，后面是 from 地点 A to 地点 B，需要一个非谓语动词来修饰风电场。</dd></div><div><dt>词库选词</dt><dd>两个地名说明分布范围。stretch from A to B 表示“从甲地延伸到乙地”。cluster 更侧重集中在某一处。</dd></div><div><dt>确定词形</dt><dd>wind farms 是延伸分布的主体，原意相当于 wind farms that stretch ...。用现在分词 stretching 作后置定语。</dd></div></dl></li>
+<li id="answer-5" data-base="typical">
+<strong lang="en">typical → typically</strong>　通常，一般
+<dl><div><dt>判断词性</dt><dd>The turbines 是主语，have 是谓语，句子主干完整。两者之间的空格适合填副词，说明这种情况有多常见。</dd></div><div><dt>词库选词</dt><dd>just two or three rotating blades 描述风力机的一般构造，选表示“典型的”的 typical，取其副词义“通常”。</dd></div><div><dt>确定词形</dt><dd>用副词修饰 have。typical 加 -ly，保留词尾的 l，填 typically。</dd></div></dl></li>
+<li id="answer-6" data-base="give">
+<strong lang="en">give → giving</strong>　使具有，赋予
+<dl><div><dt>判断词性</dt><dd>主句已有谓语 have。逗号后依次出现 them 和 the look of ... 两个宾语，需要一个能带双宾语的非谓语动词。</dd></div><div><dt>词库选词</dt><dd>较少的叶片让风力机看起来像风车。give A the look of B 表示“使 A 具有 B 的外观”，其中 them 指这些风力机。</dd></div><div><dt>确定词形</dt><dd>用现在分词表示前面这一构造带来的结果。give 去掉词尾不发音的 e 再加 -ing，填 giving。</dd></div></dl></li>
+<li id="answer-7" data-base="attach">
+<strong lang="en">attach → attached</strong>　连接，安装
+<dl><div><dt>判断词性</dt><dd>主干是 A generator creates electricity。空格和 to the shaft of the turbine 一起修饰 generator，可用分词作后置定语。</dd></div><div><dt>词库选词</dt><dd>发电机需要与风力机的转轴相连。词库中 attach 与 to 搭配，attach A to B 表示“把 A 连接到 B 上”。</dd></div><div><dt>确定词形</dt><dd>发电机是被连接的对象，用过去分词 attached，整个短语相当于 which is attached to the shaft。</dd></div></dl></li>
+<li id="answer-8" data-base="decline">
+<strong lang="en">decline → declining</strong>　不断下降的
+<dl><div><dt>判断词性</dt><dd>and 连接 growth rates 和另一组以 costs 为中心的名词短语。空格修饰 costs，需要形容词或具有形容词作用的分词。</dd></div><div><dt>词库选词</dt><dd>下一句用每千瓦时约40美分降到约5美分说明价格走势。选表示“下降”的 decline，swell 所表示的增长与这一方向相反。</dd></div><div><dt>确定词形</dt><dd>成本正在下降，用现在分词作定语。decline 去掉词尾 e 再加 -ing，填 declining。</dd></div></dl></li>
+<li id="answer-9" data-base="price">
+<strong lang="en">price → prices</strong>　价格，电价
+<dl><div><dt>判断词性</dt><dd>lower 在此作动词，the ___ of wind power 是它的宾语。空格位于 the 和 of 之间，应填名词。</dd></div><div><dt>词库选词</dt><dd>后文的 cents per kilowatt-hour 是每千瓦时的价格单位，因此选 price。demand 指需求量，与这一计量单位不符。</dd></div><div><dt>确定词形</dt><dd>参考答案把各时期的风电价格概括为复数，price 加 -s，填 prices。若把风电视为一种商品，单数 price 在语法上也成立。</dd></div></dl></li>
+<li id="answer-10" data-base="come">
+<strong lang="en">come → coming</strong>　到来，来临
+<dl><div><dt>判断词性</dt><dd>逗号前是 with + 名词 + 补足语 的结构，交代主句所处的时间背景，空格可填分词。</dd></div><div><dt>词库选词</dt><dd>the new millennium 指新千年。说一个时代即将到来，常用 come，如 a new era is coming。</dd></div><div><dt>确定词形</dt><dd>the new millennium 与 come 是主动关系，用现在分词。come 去掉词尾 e 再加 -ing，填 coming。</dd></div></dl></li>
+<li id="answer-11" data-base="share">
+<strong lang="en">share</strong>　份额，占比
+<dl><div><dt>判断词性</dt><dd>wind power’s 是所有格，空后又有 of the worldwide energy market。此处需要名词，和前后成分一起作 can surpass 的主语。</dd></div><div><dt>词库选词</dt><dd>后文举出丹麦市场的占比，说明这里比较的是风电和水电各自的市场份额。选 share，构成 share of the market。</dd></div><div><dt>确定词形</dt><dd>这里谈风电在全球能源市场中的一个总体份额，后面的单数代词 that 也指代这个名词，因此填 share。</dd></div></dl></li>
+<li id="answer-12" data-base="demand">
+<strong lang="en">demand</strong>　需求，需求量
+<dl><div><dt>判断词性</dt><dd>在 20% of the ___ for electricity 中，the 后缺名词，后面的 for electricity 说明这个名词涉及的对象。</dd></div><div><dt>词库选词</dt><dd>发电可以满足一部分用电需求，demand for electricity 就是“电力需求”。前一空的 share 表示份额，通常搭配 of 来说明整体。</dd></div><div><dt>确定词形</dt><dd>demand 表示市场对电力的总需求量时是不可数名词，保留原形 demand。</dd></div></dl></li>
+<li id="answer-13" data-base="account for">
+<strong lang="en">account for → accounts for</strong>　占……比例
+<dl><div><dt>判断词性</dt><dd>it 是主语，8% of the market 是所占的比例。中间必须有谓语，词库中的动词短语也可以作为一个选项填入。</dd></div><div><dt>词库选词</dt><dd>前文在比较能源市场份额，account for 接百分比表示“占……比例”。share 作动词时通常表示分享、分担。</dd></div><div><dt>确定词形</dt><dd>it 指 wind power。叙述文中当时的市场状况，用一般现在时第三人称单数，只有 account 加 -s。整空填 accounts for。</dd></div></dl></li>
+<li id="answer-14" data-base="ensure">
+<strong lang="en">ensure</strong>　确保，保证
+<dl><div><dt>判断词性</dt><dd>an initiative to ___ that ... 中，to 引出计划的目的，后面的 that 引导完整从句，空格需要一个能接 that 从句的动词。</dd></div><div><dt>词库选词</dt><dd>这项计划旨在保证风电供电比例达到目标，选 ensure，构成 ensure that ...。think that 表达个人看法，无法说明计划要达到的目标。</dd></div><div><dt>确定词形</dt><dd>这里的 to 是不定式标志，后接动词原形，填 ensure。</dd></div></dl></li>
+<li id="answer-15" data-base="comment">
+<strong lang="en">comment → comments</strong>　评论，发表看法
+<dl><div><dt>判断词性</dt><dd>直接引语后的 an energy expert 是说话者，后面缺谓语动词，用来交代这段话是谁说的。</dd></div><div><dt>词库选词</dt><dd>引语表达了专家对行业态度的评价，comment 可以引出公开发表的评论。think 主要表示心里所想，这里用 comment 更贴切。</dd></div><div><dt>确定词形</dt><dd>参考答案用一般现在时转述专家的评论。主语 an energy expert 为第三人称单数，comment 加 -s，填 comments。</dd></div></dl></li></ol>
+</section>
+<footer><p>文中的时间、市场份额和预测沿用教材原文，反映文章写作时的情况。</p><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["traditional", "swelling", "industry", "stretching", "typically", "giving", "attached", "declining", "prices", "coming", "share", "demand", "accounts for", "ensure", "comments"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    if (current !== index) closeHint();
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      closeHint();
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      closeHint();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    closeHint();
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    closeHint();
+    for (const input of inputs) {
+      input.value = "";
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    closeHint();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("tools").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

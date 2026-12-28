@@ -21,6 +21,12 @@ h2 { font-size:20px; color:var(--brand); }
 .meta { font-size:13px; }
 .toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
 .bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
 .buttons { gap:6px; }
 button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
 button:hover { border-color:var(--brand); color:var(--brand); }
@@ -67,7 +73,10 @@ main { padding:21px 0 36px; }
 #notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
 #notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
 #notes li:target { background:#fff3d4; }
-#notes p { font-size:15px; color:#554d45; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
 #tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
 footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
 
@@ -104,15 +113,29 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
     <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
     <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
   </div>
-  <span id="progress" aria-live="polite">已填 0 / 15</span>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 15</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
   <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
   <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
   <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
 </div></div>
-</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
 <main class="wrap">
 <section id="practice">
-<div class="row"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
 <p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
 <div id="bank"><button type="button" class="word" lang="en" data-base="while" data-tip="尽管，虽然">while</button><button type="button" class="word" lang="en" data-base="journey" data-tip="旅程，历程">journey</button><button type="button" class="word" lang="en" data-base="furthermore" data-tip="此外，而且">furthermore</button><button type="button" class="word" lang="en" data-base="reshape" data-tip="重塑，转化">reshape</button><button type="button" class="word" lang="en" data-base="adopt" data-tip="采用，采取">adopt</button><button type="button" class="word" lang="en" data-base="meet" data-tip="应对，迎接">meet</button><button type="button" class="word" lang="en" data-base="rigorous" data-tip="严谨的，严格的">rigorous</button><button type="button" class="word" lang="en" data-base="step" data-tip="步骤，步伐">step</button><button type="button" class="word" lang="en" data-base="engagement" data-tip="参与，投入">engagement</button><button type="button" class="word" lang="en" data-base="benefit" data-tip="益处，成果">benefit</button><button type="button" class="word" lang="en" data-base="path" data-tip="道路，途径">path</button><button type="button" class="word" lang="en" data-base="overcome" data-tip="克服">overcome</button><button type="button" class="word" lang="en" data-base="equitable" data-tip="公平的，公正的">equitable</button><button type="button" class="word" lang="en" data-base="request" data-tip="要求，请求">request</button><button type="button" class="word" lang="en" data-base="foster" data-tip="培养，培育">foster</button><button type="button" class="word" lang="en" data-base="obstacle" data-tip="障碍，阻力">obstacle</button><button type="button" class="word" lang="en" data-base="forefront" data-tip="首要位置，最前沿">forefront</button><button type="button" class="word" lang="en" data-base="inclusive" data-tip="包容的">inclusive</button><button type="button" class="word" lang="en" data-base="embrace" data-tip="欣然接受">embrace</button><button type="button" class="word" lang="en" data-base="opportunity" data-tip="机会，机遇">opportunity</button></div>
 <div id="passage"><p lang="en">In today’s rapidly changing world, the importance of global governance cannot be overstated. We must work together to <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the challenges. Collaboration is key to <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the obstacles and ensuring a better future for all. Our ability to adapt, innovate and <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> changes will play an important role in shaping the <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> to sustainable development. By <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> a sense of hope and optimism, we can inspire others to join us on this <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>.</p>
@@ -140,36 +163,51 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">我们需要明确目标，并制定切实可行的计划来实现这些目标。</span><span class="sentence-zh" id="z-para-2-2">我们迈出的每一步都应带着坚定的决心，受强烈的使命感指引。</span><span class="sentence-zh" id="z-para-2-3">尽管途中可能遇到挫折，我们仍能以严谨而巧妙的方式将挑战转化为成长的机会。</span><span class="sentence-zh" id="z-para-2-4">有效的全球治理需要个人、社区和各国积极参与。</span><span class="sentence-zh" id="z-para-2-5">采取包容、公平的做法，才能确保人人共享全球治理的成果，谁也不掉队。</span><span class="sentence-zh" id="z-para-2-6">此外，为了给子孙后代保护好地球，决策时应把环境保护放在首位。</span></p>
 </div></section>
   <h2>逐空解析</h2>
-  <ol id="notes"><li id="answer-1"><strong lang="en">meet</strong>　应对，迎接
-<p>meet the challenges 意为“应对挑战”。前面的 to 表示目的，后接动词原形。</p></li>
-<li id="answer-2"><strong lang="en">overcome → overcoming</strong>　克服
-<p>be key to 中的 to 是介词，后接动名词。overcoming 与后面的 ensuring 并列。</p></li>
-<li id="answer-3"><strong lang="en">embrace</strong>　欣然接受
-<p>adapt、innovate 和 embrace 共用前面的 to。embrace changes 指主动接受变化。</p></li>
-<li id="answer-4"><strong lang="en">path</strong>　道路，途径
-<p>the path to 后面接目标，整组词表示“通向可持续发展的道路”。</p></li>
-<li id="answer-5"><strong lang="en">foster → fostering</strong>　培养，培育
-<p>by 后接动名词表示方式。foster a sense of hope 指让人心怀希望。</p></li>
-<li id="answer-6"><strong lang="en">journey</strong>　旅程，历程
-<p>on this journey 把共同追求目标的过程比作一段旅程。this 后用单数名词。</p></li>
-<li id="answer-7"><strong lang="en">step</strong>　步骤，步伐
-<p>Each 后接单数名词。taken 是过去分词，修饰 step，合起来指“迈出的每一步”。</p></li>
-<li id="answer-8"><strong lang="en">while → While</strong>　尽管，虽然
-<p>前半句提出可能遇到的挫折，后半句说仍有办法应对。While 引导让步状语从句，句首大写。</p></li>
-<li id="answer-9"><strong lang="en">rigorous → rigorously</strong>　严谨地
-<p>与副词 ingeniously 并列，共同修饰 reshape。形容词 rigorous 需加 -ly。</p></li>
-<li id="answer-10"><strong lang="en">reshape</strong>　重塑，转化
-<p>reshape A into B 表示“把 A 转化为 B”。情态动词 can 后用原形。</p></li>
-<li id="answer-11"><strong lang="en">engagement</strong>　参与，投入
-<p>形容词 active 修饰名词，the active engagement of 指各方的积极参与。</p></li>
-<li id="answer-12"><strong lang="en">adopt → adopting</strong>　采用，采取
-<p>adopt an approach 表示“采用一种做法”。by 表示方式，后接动名词。</p></li>
-<li id="answer-13"><strong lang="en">benefit → benefits</strong>　益处，成果
-<p>后面的 are shared 提示主语是复数。the benefits of global governance 指全球治理带来的好处。</p></li>
-<li id="answer-14"><strong lang="en">furthermore → Furthermore</strong>　此外，而且
-<p>句首用逗号隔开，承接上文，再补充一项关于环境保护的主张。</p></li>
-<li id="answer-15"><strong lang="en">forefront</strong>　首要位置，最前沿
-<p>at the forefront of 表示“处于……的首要位置”，强调决策时优先考虑环境因素。</p></li></ol>
+  <ol id="notes"><li id="answer-1" data-base="meet">
+<strong lang="en">meet</strong>　应对，迎接
+<dl><div><dt>判断词性</dt><dd>to 后留空，后面是名词短语 the challenges。这里要用能直接接宾语的动词原形。</dd></div><div><dt>词库选词</dt><dd>词库里的 meet、embrace 和 overcome 都能接名词。meet the challenges 是“迎接、应对挑战”的常用搭配，另外两个词更适合后面的 obstacles 和 changes。</dd></div><div><dt>确定词形</dt><dd>to meet 表示目的，meet 保留原形。</dd></div></dl></li>
+<li id="answer-2" data-base="overcome">
+<strong lang="en">overcome → overcoming</strong>　克服
+<dl><div><dt>判断词性</dt><dd>is key to 表示“是……的关键”，这里的 to 是介词。后面还有并列的 ensuring，空格也需要动名词。</dd></div><div><dt>词库选词</dt><dd>宾语是 the obstacles，词库中 overcome 与 obstacles 搭配，意思是“克服障碍”。</dd></div><div><dt>确定词形</dt><dd>overcome 去掉词尾不发音的 e，再加 -ing，写成 overcoming。</dd></div></dl></li>
+<li id="answer-3" data-base="embrace">
+<strong lang="en">embrace</strong>　欣然接受
+<dl><div><dt>判断词性</dt><dd>adapt、innovate 和空格由 and 并列，共用前面的 to。空格需要动词原形。</dd></div><div><dt>词库选词</dt><dd>空后是 changes。embrace changes 表示“欣然接受变化”，与前面的适应和创新相呼应。</dd></div><div><dt>确定词形</dt><dd>三个并列动词形式一致，填 embrace。</dd></div></dl></li>
+<li id="answer-4" data-base="path">
+<strong lang="en">path</strong>　道路，途径
+<dl><div><dt>判断词性</dt><dd>the 限定后面的名词，空后 to sustainable development 说明它通往哪里。</dd></div><div><dt>词库选词</dt><dd>path 和 journey 都与行路有关。这里说开辟通往可持续发展的道路，搭配是 shape the path to ...，选 path。</dd></div><div><dt>确定词形</dt><dd>这里指一条发展道路，用单数 path。</dd></div></dl></li>
+<li id="answer-5" data-base="foster">
+<strong lang="en">foster → fostering</strong>　培养，培育
+<dl><div><dt>判断词性</dt><dd>By 引出做事的方式，后面接 a sense of hope and optimism 作宾语，空格需用动名词。</dd></div><div><dt>词库选词</dt><dd>foster 指让某种情感或品质逐渐形成。foster a sense of hope 就是“培养希望感”。</dd></div><div><dt>确定词形</dt><dd>foster 直接加 -ing，填 fostering。</dd></div></dl></li>
+<li id="answer-6" data-base="journey">
+<strong lang="en">journey</strong>　旅程，历程
+<dl><div><dt>判断词性</dt><dd>this 后需要单数可数名词，on this ... 是介词短语。</dd></div><div><dt>词库选词</dt><dd>join us on this journey 表示“加入我们的行程”，把共同努力的过程比作旅程。path 更侧重通向目标的路。</dd></div><div><dt>确定词形</dt><dd>this 限定单数名词，填 journey。</dd></div></dl></li>
+<li id="answer-7" data-base="step">
+<strong lang="en">step</strong>　步骤，步伐
+<dl><div><dt>判断词性</dt><dd>Each 后面需要单数名词。后置的 taken 修饰这个名词，可以还原为 Each ... that is taken。</dd></div><div><dt>词库选词</dt><dd>从词库找能与 take 搭配、又表示行动的名词。take a step 是“迈出一步”，选 step。</dd></div><div><dt>确定词形</dt><dd>Each 表示“每一个”，因此 step 用单数。</dd></div></dl></li>
+<li id="answer-8" data-base="while">
+<strong lang="en">while → While</strong>　尽管，虽然
+<dl><div><dt>判断词性</dt><dd>空格后是完整的 there may be ... 分句，逗号后又有主句 we can ...，需要引导从句的连词。</dd></div><div><dt>词库选词</dt><dd>前面说途中有挫折，后面说仍能把挑战转化为机遇，语义上有让步关系。while 可表示“尽管”，furthermore 用于补充信息。</dd></div><div><dt>确定词形</dt><dd>连词本身不变，位于句首，首字母大写为 While。</dd></div></dl></li>
+<li id="answer-9" data-base="rigorous">
+<strong lang="en">rigorous → rigorously</strong>　严谨地
+<dl><div><dt>判断词性</dt><dd>空格与 ingeniously 由 and 连接，两个词共同修饰第 10 空的动作，因此需要副词。</dd></div><div><dt>词库选词</dt><dd>词库里的 rigorous 表示“严谨的”，和 ingeniously“巧妙地”一起描述处理挑战的方式。</dd></div><div><dt>确定词形</dt><dd>形容词 rigorous 加 -ly，变成副词 rigorously。</dd></div></dl></li>
+<li id="answer-10" data-base="reshape">
+<strong lang="en">reshape</strong>　重塑，转化
+<dl><div><dt>判断词性</dt><dd>can 后面的两个副词修饰谓语，空格要填动词原形，宾语是 challenges。</dd></div><div><dt>词库选词</dt><dd>后面的 into opportunities 是线索。reshape A into B 表示“把 A 转变为 B”，符合把挑战化为机遇的意思。</dd></div><div><dt>确定词形</dt><dd>情态动词 can 后用原形，填 reshape。</dd></div></dl></li>
+<li id="answer-11" data-base="engagement">
+<strong lang="en">engagement</strong>　参与，投入
+<dl><div><dt>判断词性</dt><dd>空格前有 the active，后面是 of individuals, communities and nations。形容词 active 修饰名词。</dd></div><div><dt>词库选词</dt><dd>个人、社区和国家在全球治理中的作用是积极参与。active engagement 表示“积极参与”，与 requires 搭配自然。</dd></div><div><dt>确定词形</dt><dd>engagement 表示参与这一行为时作不可数名词，用原形。</dd></div></dl></li>
+<li id="answer-12" data-base="adopt">
+<strong lang="en">adopt → adopting</strong>　采用，采取
+<dl><div><dt>判断词性</dt><dd>By 后表示手段，空后 an inclusive and equitable approach 是宾语，需用动名词。</dd></div><div><dt>词库选词</dt><dd>adopt an approach 是“采用某种做法”。inclusive 和 equitable 在句中共同修饰 approach。</dd></div><div><dt>确定词形</dt><dd>adopt 直接加 -ing，填 adopting。</dd></div></dl></li>
+<li id="answer-13" data-base="benefit">
+<strong lang="en">benefit → benefits</strong>　益处，成果
+<dl><div><dt>判断词性</dt><dd>the ... of global governance 是从句主语。后面用 are shared，提示空格要填复数名词。</dd></div><div><dt>词库选词</dt><dd>从 shared by all 和 no one is left behind 可知，大家要共享的是全球治理带来的好处，选 benefit。</dd></div><div><dt>确定词形</dt><dd>benefit 是可数名词，和 are 保持一致，加 -s 得 benefits。</dd></div></dl></li>
+<li id="answer-14" data-base="furthermore">
+<strong lang="en">furthermore → Furthermore</strong>　此外，而且
+<dl><div><dt>判断词性</dt><dd>空格独立放在句首，后有逗号，随后是完整的主谓结构。这里需用连接副词。</dd></div><div><dt>词库选词</dt><dd>上句谈成果共享，本句补充环保要求。furthermore 表示“此外”，能引出另一个并列要点。</dd></div><div><dt>确定词形</dt><dd>句首大写，填 Furthermore，保留题面逗号。</dd></div></dl></li>
+<li id="answer-15" data-base="forefront">
+<strong lang="en">forefront</strong>　首要位置，最前沿
+<dl><div><dt>判断词性</dt><dd>at the ... of 是介词短语，the 后需要名词，of 后给出范围。</dd></div><div><dt>词库选词</dt><dd>文章主张在决策中优先考虑环保。at the forefront of 表示“处在……的最前列”，词库中选 forefront。</dd></div><div><dt>确定词形</dt><dd>固定搭配使用单数形式，填 forefront。</dd></div></dl></li></ol>
 </section>
 <footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
 </main>
@@ -182,6 +220,8 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   const inputs = Array.from(document.querySelectorAll(".gap input"));
   const words = Array.from(document.querySelectorAll(".word"));
   const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
   const tooltip = byId("tip");
   let current = 0;
   let activeTip;
@@ -213,7 +253,39 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   });
   window.addEventListener("scroll", closeTip, {passive:true});
   window.addEventListener("resize", closeTip);
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeTip(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
 
   function highlight(sentence) {
     if (activeSentence) {
@@ -236,10 +308,12 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   }
 
   function choose(index) {
+    if (current !== index) closeHint();
     inputs[current].parentElement.classList.remove("current");
     current = index;
     inputs[index].parentElement.classList.add("current");
     byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
   }
 
   function refresh() {
@@ -247,8 +321,7 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
     byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
     for (const word of words) {
       const base = normalize(word.dataset.base);
-      word.classList.toggle("used", inputs.some((input, i) => values[i] === base ||
-        (input.dataset.picked === base && values[i] !== "")));
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
     }
   }
 
@@ -269,8 +342,7 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   inputs.forEach((input, i) => {
     input.addEventListener("focus", () => choose(i));
     input.addEventListener("input", () => {
-      const picked = input.dataset.picked;
-      if (picked && !normalize(input.value).startsWith(picked.slice(0, 3))) delete input.dataset.picked;
+      closeHint();
       resize(input);
       clearScore();
       refresh();
@@ -287,9 +359,9 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   for (const word of words) {
     word.addEventListener("click", () => {
       closeTip();
+      closeHint();
       const input = inputs[current];
       input.value = word.dataset.base;
-      input.dataset.picked = normalize(input.value);
       resize(input);
       clearScore();
       refresh();
@@ -300,6 +372,7 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   }
 
   byId("check").addEventListener("click", () => {
+    closeHint();
     clearScore();
     let right = 0, empty = 0;
     inputs.forEach((input, index) => {
@@ -325,9 +398,9 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   });
 
   byId("reset").addEventListener("click", () => {
+    closeHint();
     for (const input of inputs) {
       input.value = "";
-      delete input.dataset.picked;
       resize(input);
     }
     clearScore();
@@ -338,10 +411,11 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
 
   function switchTab(review) {
     closeTip();
+    closeHint();
     highlight(null);
     byId("practice").hidden = review;
     byId("review").hidden = !review;
-    byId("progress").hidden = review;
+    byId("tools").hidden = review;
     byId("modes").hidden = !review;
     byId("practice-btn").setAttribute("aria-pressed", String(!review));
     byId("review-btn").setAttribute("aria-pressed", String(review));

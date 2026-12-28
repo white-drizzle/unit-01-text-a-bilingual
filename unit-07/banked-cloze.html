@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U7 选词填空 · 华为云盘古大模型的行业应用</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U7 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U7 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">华为云盘古大模型的行业应用 · 教材第 108 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 15</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
+<main class="wrap">
+<section id="practice">
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="filter" data-tip="过滤，筛除">filter</button><button type="button" class="word" lang="en" data-base="comprise" data-tip="包含，由……组成">comprise</button><button type="button" class="word" lang="en" data-base="cover" data-tip="涵盖，包括">cover</button><button type="button" class="word" lang="en" data-base="surpass" data-tip="超过，胜过">surpass</button><button type="button" class="word" lang="en" data-base="crucial" data-tip="至关重要的">crucial</button><button type="button" class="word" lang="en" data-base="extensive" data-tip="广泛的，丰富的">extensive</button><button type="button" class="word" lang="en" data-base="regarding" data-tip="关于，就……而言">regarding</button><button type="button" class="word" lang="en" data-base="recruit" data-tip="招募，招聘">recruit</button><button type="button" class="word" lang="en" data-base="regulation" data-tip="法规，规章">regulation</button><button type="button" class="word" lang="en" data-base="coal" data-tip="煤，煤炭">coal</button><button type="button" class="word" lang="en" data-base="work" data-tip="合作">work</button><button type="button" class="word" lang="en" data-base="identify" data-tip="识别，辨认">identify</button><button type="button" class="word" lang="en" data-base="accurate" data-tip="准确的，精确的">accurate</button><button type="button" class="word" lang="en" data-base="emerge" data-tip="出现，显现">emerge</button><button type="button" class="word" lang="en" data-base="blog" data-tip="博客">blog</button><button type="button" class="word" lang="en" data-base="cluster" data-tip="计算机集群">cluster</button><button type="button" class="word" lang="en" data-base="intelligent" data-tip="智能的">intelligent</button><button type="button" class="word" lang="en" data-base="exceed" data-tip="超过，超出限度">exceed</button><button type="button" class="word" lang="en" data-base="encyclopedia" data-tip="百科全书，百科资料">encyclopedia</button><button type="button" class="word" lang="en" data-base="scan" data-tip="扫描，快速检查">scan</button></div>
+<div id="passage"><p lang="en">Huawei Cloud Pangu models were designed to focus on the practical needs of specific industry scenarios. <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> government services, the Shenzhen Futian District government <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> with Huawei Cloud to develop the <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> government service assistant Xiaofu, which the Pangu Government Model powers.</p>
+<p lang="en">The Pangu Government Model has been trained on over 200,000 government data records, <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> government policy documents, government <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> knowledge bases, government hotline data and other common knowledge, so it has <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> knowledge of government policies, <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> and government service processes, Huawei said in its <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> posting.</p>
+<p lang="en">Then there is the Pangu Mining Model, which Huawei said has been used at eight <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> mines in China. On railways, the Pangu Railway Model can accurately <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> 67 types of freight cars and over 430 types of faults found on railways and freight cars.</p>
+<p lang="en">It can quickly <label class="gap"><span>(11)</span><input aria-label="第 11 空" id="gap-11" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> millions of images captured by the Train of Freight Failures Detection System (TFDS) and <label class="gap"><span>(12)</span><input aria-label="第 12 空" id="gap-12" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> out 95% of the fault-free images. There is also the Pangu Meteorology Model (or Pangu-Weather), the first AI model to have <label class="gap"><span>(13)</span><input aria-label="第 13 空" id="gap-13" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> state-of-the-art numerical weather prediction (NWP) methods in terms of accuracy.</p>
+<p lang="en">“The prediction speed is also several orders of magnitude faster. In the past, predicting the trajectory of a typhoon over ten days took four to five hours of simulation on a high-performance <label class="gap"><span>(14)</span><input aria-label="第 14 空" id="gap-14" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of 3,000 servers. Now, the Pangu model can do it in ten seconds on a single GPU of a single server, and with more <label class="gap"><span>(15)</span><input aria-label="第 15 空" id="gap-15" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> results,” Huawei added.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">Huawei Cloud Pangu models were designed to focus on the practical needs of specific industry scenarios.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">华为云盘古大模型的设计着眼于特定行业场景中的实际需求。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2"><a class="solution" href="#answer-1" data-tip="1. 关于，就……而言 · 空后是名词短语 government services，逗号后才是主句。用介词 regarding 引出话题，句首首字母大写。"><sup>1</sup>Regarding</a> government services, the Shenzhen Futian District government <a class="solution" href="#answer-2" data-tip="2. 合作 · work with sb. to do sth. 表示“与某人合作做某事”。这里回顾已完成的开发工作，谓语用一般过去时 worked。"><sup>2</sup>worked</a> with Huawei Cloud to develop the <a class="solution" href="#answer-3" data-tip="3. 智能的 · 形容词修饰 government service assistant。后文说这款助手由大模型驱动，因此用 intelligent 描述它的功能。"><sup>3</sup>intelligent</a> government service assistant Xiaofu, which the Pangu Government Model powers.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">在政务服务方面，深圳市福田区政府与华为云合作，开发了由盘古政务大模型提供技术支持的智能政务服务助手“小福”。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">Huawei Cloud Pangu models were designed to focus on the practical needs of specific industry scenarios.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2"><a class="solution" href="#answer-1" data-tip="1. 关于，就……而言 · 空后是名词短语 government services，逗号后才是主句。用介词 regarding 引出话题，句首首字母大写。"><sup>1</sup>Regarding</a> government services, the Shenzhen Futian District government <a class="solution" href="#answer-2" data-tip="2. 合作 · work with sb. to do sth. 表示“与某人合作做某事”。这里回顾已完成的开发工作，谓语用一般过去时 worked。"><sup>2</sup>worked</a> with Huawei Cloud to develop the <a class="solution" href="#answer-3" data-tip="3. 智能的 · 形容词修饰 government service assistant。后文说这款助手由大模型驱动，因此用 intelligent 描述它的功能。"><sup>3</sup>intelligent</a> government service assistant Xiaofu, which the Pangu Government Model powers.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">华为云盘古大模型的设计着眼于特定行业场景中的实际需求。</span><span class="sentence-zh" id="z-para-1-2">在政务服务方面，深圳市福田区政府与华为云合作，开发了由盘古政务大模型提供技术支持的智能政务服务助手“小福”。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">The Pangu Government Model has been trained on over 200,000 government data records, <a class="solution" href="#answer-4" data-tip="4. 涵盖，包括 · 后面列出训练数据的内容。用现在分词 covering 作补充说明，相当于 which cover，说明这些记录涵盖哪些资料。"><sup>4</sup>covering</a> government policy documents, government <a class="solution" href="#answer-5" data-tip="5. 百科全书，百科资料 · 名词 encyclopedia 作定语，和 knowledge bases 组成“百科知识库”，与前后的政策文件和热线数据并列。"><sup>5</sup>encyclopedia</a> knowledge bases, government hotline data and other common knowledge, so it has <a class="solution" href="#answer-6" data-tip="6. 广泛的，丰富的 · have extensive knowledge of 表示“广泛了解……”。上文列出多种训练资料，说明模型掌握的知识面很广。"><sup>6</sup>extensive</a> knowledge of government policies, <a class="solution" href="#answer-7" data-tip="7. 法规，规章 · 空格和 policies、service processes 并列，列举模型熟悉的多项规章，故用名词复数 regulations。"><sup>7</sup>regulations</a> and government service processes, Huawei said in its <a class="solution" href="#answer-8" data-tip="8. 博客 · blog posting 是“博客文章”。in its blog posting 交代华为在哪里公布了这些信息。"><sup>8</sup>blog</a> posting.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">华为在博客文章中介绍，盘古政务大模型用超过20万条政务数据进行了训练，内容涵盖政府政策文件、政务百科知识库、政务热线数据及其他常识，因此对政府政策、法规和政务服务流程都有广泛的了解。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">The Pangu Government Model has been trained on over 200,000 government data records, <a class="solution" href="#answer-4" data-tip="4. 涵盖，包括 · 后面列出训练数据的内容。用现在分词 covering 作补充说明，相当于 which cover，说明这些记录涵盖哪些资料。"><sup>4</sup>covering</a> government policy documents, government <a class="solution" href="#answer-5" data-tip="5. 百科全书，百科资料 · 名词 encyclopedia 作定语，和 knowledge bases 组成“百科知识库”，与前后的政策文件和热线数据并列。"><sup>5</sup>encyclopedia</a> knowledge bases, government hotline data and other common knowledge, so it has <a class="solution" href="#answer-6" data-tip="6. 广泛的，丰富的 · have extensive knowledge of 表示“广泛了解……”。上文列出多种训练资料，说明模型掌握的知识面很广。"><sup>6</sup>extensive</a> knowledge of government policies, <a class="solution" href="#answer-7" data-tip="7. 法规，规章 · 空格和 policies、service processes 并列，列举模型熟悉的多项规章，故用名词复数 regulations。"><sup>7</sup>regulations</a> and government service processes, Huawei said in its <a class="solution" href="#answer-8" data-tip="8. 博客 · blog posting 是“博客文章”。in its blog posting 交代华为在哪里公布了这些信息。"><sup>8</sup>blog</a> posting.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">华为在博客文章中介绍，盘古政务大模型用超过20万条政务数据进行了训练，内容涵盖政府政策文件、政务百科知识库、政务热线数据及其他常识，因此对政府政策、法规和政务服务流程都有广泛的了解。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-1" data-translation="z-3-1" tabindex="0" aria-describedby="z-3-1">Then there is the Pangu Mining Model, which Huawei said has been used at eight <a class="solution" href="#answer-9" data-tip="9. 煤，煤炭 · coal mine 表示“煤矿”。数词 eight 修饰的是 mines，作定语的 coal 保持原形。"><sup>9</sup>coal</a> mines in China.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-1">此外还有盘古矿山大模型，华为称该模型已在中国的八座煤矿投入使用。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-2" data-translation="z-3-2" tabindex="0" aria-describedby="z-3-2">On railways, the Pangu Railway Model can accurately <a class="solution" href="#answer-10" data-tip="10. 识别，辨认 · 根据宾语“货车类型和故障类型”可知此处表示识别。can 后接动词原形，副词 accurately 修饰 identify。"><sup>10</sup>identify</a> 67 types of freight cars and over 430 types of faults found on railways and freight cars.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-2">在铁路领域，盘古铁路大模型可以准确识别67种铁路货车，以及铁路和货车上的430多种故障。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-3-1" data-translation="z-para-3-1" tabindex="0" aria-describedby="z-para-3-1">Then there is the Pangu Mining Model, which Huawei said has been used at eight <a class="solution" href="#answer-9" data-tip="9. 煤，煤炭 · coal mine 表示“煤矿”。数词 eight 修饰的是 mines，作定语的 coal 保持原形。"><sup>9</sup>coal</a> mines in China.</span> <span class="sentence-en" id="s-para-3-2" data-translation="z-para-3-2" tabindex="0" aria-describedby="z-para-3-2">On railways, the Pangu Railway Model can accurately <a class="solution" href="#answer-10" data-tip="10. 识别，辨认 · 根据宾语“货车类型和故障类型”可知此处表示识别。can 后接动词原形，副词 accurately 修饰 identify。"><sup>10</sup>identify</a> 67 types of freight cars and over 430 types of faults found on railways and freight cars.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-3-1">此外还有盘古矿山大模型，华为称该模型已在中国的八座煤矿投入使用。</span><span class="sentence-zh" id="z-para-3-2">在铁路领域，盘古铁路大模型可以准确识别67种铁路货车，以及铁路和货车上的430多种故障。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-4-1" data-translation="z-4-1" tabindex="0" aria-describedby="z-4-1">It can quickly <a class="solution" href="#answer-11" data-tip="11. 扫描，快速检查 · 宾语是数百万张图像，模型先快速扫描这些图像，再进行筛除。情态动词 can 后接原形 scan。"><sup>11</sup>scan</a> millions of images captured by the Train of Freight Failures Detection System (TFDS) and <a class="solution" href="#answer-12" data-tip="12. 过滤，筛除 · filter out 表示“筛掉”。空后已有 out，只需填 filter，与 scan 并列，共用情态动词 can。"><sup>12</sup>filter</a> out 95% of the fault-free images.</span></p><p class="translated-text"><span class="sentence-zh" id="z-4-1">该模型能快速扫描货车故障检测系统（TFDS）采集的数百万张图像，并剔除其中95%的无故障图像。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-4-2" data-translation="z-4-2" tabindex="0" aria-describedby="z-4-2">There is also the Pangu Meteorology Model (or Pangu-Weather), the first AI model to have <a class="solution" href="#answer-13" data-tip="13. 超过，胜过 · 这里比较两种预测方法的准确度。surpass sth. in terms of accuracy 表示“在精度方面优于某物”。to have 后须接过去分词 surpassed。"><sup>13</sup>surpassed</a> state-of-the-art numerical weather prediction (NWP) methods in terms of accuracy.</span></p><p class="translated-text"><span class="sentence-zh" id="z-4-2">盘古气象大模型（又称 Pangu-Weather）则是首个在预报精度上超越最先进数值天气预报（NWP）方法的人工智能模型。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-4-1" data-translation="z-para-4-1" tabindex="0" aria-describedby="z-para-4-1">It can quickly <a class="solution" href="#answer-11" data-tip="11. 扫描，快速检查 · 宾语是数百万张图像，模型先快速扫描这些图像，再进行筛除。情态动词 can 后接原形 scan。"><sup>11</sup>scan</a> millions of images captured by the Train of Freight Failures Detection System (TFDS) and <a class="solution" href="#answer-12" data-tip="12. 过滤，筛除 · filter out 表示“筛掉”。空后已有 out，只需填 filter，与 scan 并列，共用情态动词 can。"><sup>12</sup>filter</a> out 95% of the fault-free images.</span> <span class="sentence-en" id="s-para-4-2" data-translation="z-para-4-2" tabindex="0" aria-describedby="z-para-4-2">There is also the Pangu Meteorology Model (or Pangu-Weather), the first AI model to have <a class="solution" href="#answer-13" data-tip="13. 超过，胜过 · 这里比较两种预测方法的准确度。surpass sth. in terms of accuracy 表示“在精度方面优于某物”。to have 后须接过去分词 surpassed。"><sup>13</sup>surpassed</a> state-of-the-art numerical weather prediction (NWP) methods in terms of accuracy.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-4-1">该模型能快速扫描货车故障检测系统（TFDS）采集的数百万张图像，并剔除其中95%的无故障图像。</span><span class="sentence-zh" id="z-para-4-2">盘古气象大模型（又称 Pangu-Weather）则是首个在预报精度上超越最先进数值天气预报（NWP）方法的人工智能模型。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-5-1" data-translation="z-5-1" tabindex="0" aria-describedby="z-5-1">“The prediction speed is also several orders of magnitude faster.</span></p><p class="translated-text"><span class="sentence-zh" id="z-5-1">“预报速度也快了好几个数量级。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-5-2" data-translation="z-5-2" tabindex="0" aria-describedby="z-5-2">In the past, predicting the trajectory of a typhoon over ten days took four to five hours of simulation on a high-performance <a class="solution" href="#answer-14" data-tip="14. 计算机集群 · a high-performance cluster of 3,000 servers 指由3,000台服务器组成的一个高性能集群。冠词 a 对应单数 cluster。"><sup>14</sup>cluster</a> of 3,000 servers.</span></p><p class="translated-text"><span class="sentence-zh" id="z-5-2">过去，预测台风未来十天的移动路径，需要在由3,000台服务器组成的高性能集群上模拟运算四到五个小时。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-5-3" data-translation="z-5-3" tabindex="0" aria-describedby="z-5-3">Now, the Pangu model can do it in ten seconds on a single GPU of a single server, and with more <a class="solution" href="#answer-15" data-tip="15. 准确的，精确的 · 此处修饰名词 results，more 和形容词 accurate 构成比较级，表示预报结果比过去更准确。"><sup>15</sup>accurate</a> results,” Huawei added.</span></p><p class="translated-text"><span class="sentence-zh" id="z-5-3">现在，盘古大模型只需用一台服务器上的一块图形处理器（GPU），十秒钟就能完成这项任务，而且结果更加准确。”华为补充道。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-5-1" data-translation="z-para-5-1" tabindex="0" aria-describedby="z-para-5-1">“The prediction speed is also several orders of magnitude faster.</span> <span class="sentence-en" id="s-para-5-2" data-translation="z-para-5-2" tabindex="0" aria-describedby="z-para-5-2">In the past, predicting the trajectory of a typhoon over ten days took four to five hours of simulation on a high-performance <a class="solution" href="#answer-14" data-tip="14. 计算机集群 · a high-performance cluster of 3,000 servers 指由3,000台服务器组成的一个高性能集群。冠词 a 对应单数 cluster。"><sup>14</sup>cluster</a> of 3,000 servers.</span> <span class="sentence-en" id="s-para-5-3" data-translation="z-para-5-3" tabindex="0" aria-describedby="z-para-5-3">Now, the Pangu model can do it in ten seconds on a single GPU of a single server, and with more <a class="solution" href="#answer-15" data-tip="15. 准确的，精确的 · 此处修饰名词 results，more 和形容词 accurate 构成比较级，表示预报结果比过去更准确。"><sup>15</sup>accurate</a> results,” Huawei added.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-5-1">“预报速度也快了好几个数量级。</span><span class="sentence-zh" id="z-para-5-2">过去，预测台风未来十天的移动路径，需要在由3,000台服务器组成的高性能集群上模拟运算四到五个小时。</span><span class="sentence-zh" id="z-para-5-3">现在，盘古大模型只需用一台服务器上的一块图形处理器（GPU），十秒钟就能完成这项任务，而且结果更加准确。”华为补充道。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1" data-base="regarding">
+<strong lang="en">regarding → Regarding</strong>　关于，就……而言
+<dl><div><dt>判断词性</dt><dd>句首空格后是名词短语 government services，逗号后另有完整主句。这里可用一个介词引出谈论的领域。</dd></div><div><dt>词库选词</dt><dd>上句说模型用于不同行业，这句转到政务服务。词库里的 regarding 表示“关于、就……而言”，正好用来引出话题。</dd></div><div><dt>确定词形</dt><dd>regarding 本身就是介词，保留 -ing。位于句首，首字母大写，填 Regarding。</dd></div></dl></li>
+<li id="answer-2" data-base="work">
+<strong lang="en">work → worked</strong>　合作
+<dl><div><dt>判断词性</dt><dd>主语 the Shenzhen Futian District government 后面缺谓语。空后是 with Huawei Cloud，再接表示目的的 to develop，需要能与 with 连用的动词。</dd></div><div><dt>词库选词</dt><dd>政府与华为云共同开发助手，选 work，构成 work with sb. to do sth.。recruit 表示“招募”，通常直接接被招募的人。</dd></div><div><dt>确定词形</dt><dd>上句用 were designed 回顾开发背景，这里也叙述已完成的合作。work 加 -ed，填 worked。</dd></div></dl></li>
+<li id="answer-3" data-base="intelligent">
+<strong lang="en">intelligent</strong>　智能的
+<dl><div><dt>判断词性</dt><dd>the 后面已有完整的名词短语 government service assistant，空格用形容词说明这款助手的特点。</dd></div><div><dt>词库选词</dt><dd>后面的 which the Pangu Government Model powers 说明助手由大模型驱动。选 intelligent 表示“智能的”。crucial 强调重要性，和这条技术线索关系较弱。</dd></div><div><dt>确定词形</dt><dd>intelligent 已是形容词，直接放在名词短语前，保留原形。</dd></div></dl></li>
+<li id="answer-4" data-base="cover">
+<strong lang="en">cover → covering</strong>　涵盖，包括
+<dl><div><dt>判断词性</dt><dd>主句已有谓语 has been trained。records 后的逗号引出补充说明，后面又跟着一串名词，空格适合用带宾语的非谓语动词。</dd></div><div><dt>词库选词</dt><dd>下文列举政策文件、知识库等数据类型。cover 强调“从内容上涵盖”，适合说明记录的范围。comprise 更侧重整体由哪些部分组成。</dd></div><div><dt>确定词形</dt><dd>这些记录主动涵盖所列内容，可还原为 records which cover ...。用现在分词，cover 加 -ing，填 covering。</dd></div></dl></li>
+<li id="answer-5" data-base="encyclopedia">
+<strong lang="en">encyclopedia</strong>　百科全书，百科资料
+<dl><div><dt>判断词性</dt><dd>government 和 knowledge bases 之间需要一个定语，说明这类知识库收录什么内容。这里可以用名词修饰名词。</dd></div><div><dt>词库选词</dt><dd>政策文件和热线数据之间列出一种知识来源。encyclopedia 表示“百科全书”，encyclopedia knowledge bases 即“百科知识库”。blog 则更适合后面的 posting。</dd></div><div><dt>确定词形</dt><dd>encyclopedia 作名词定语，通常用单数形式。复数已经体现在中心词 bases 上。</dd></div></dl></li>
+<li id="answer-6" data-base="extensive">
+<strong lang="en">extensive</strong>　广泛的，丰富的
+<dl><div><dt>判断词性</dt><dd>在 has ___ knowledge of 中，knowledge 是名词，需要形容词说明它的范围或特点。</dd></div><div><dt>词库选词</dt><dd>上文列出20多万条数据和多种资料，说明知识覆盖面广，选 extensive。accurate 强调正确程度，crucial 强调重要程度。</dd></div><div><dt>确定词形</dt><dd>extensive 已是形容词，直接修饰 knowledge，填 extensive。</dd></div></dl></li>
+<li id="answer-7" data-base="regulation">
+<strong lang="en">regulation → regulations</strong>　法规，规章
+<dl><div><dt>判断词性</dt><dd>空格与 policies 和 government service processes 并列，三者都接在 knowledge of 后面，应填名词。</dd></div><div><dt>词库选词</dt><dd>政府政策、法规、办事流程都是政务助手需要掌握的内容。regulation 表示“法规、规章”，与 policies 常并列出现。</dd></div><div><dt>确定词形</dt><dd>这里泛指多项规章，和两侧的复数名词并列。regulation 加 -s，填 regulations。</dd></div></dl></li>
+<li id="answer-8" data-base="blog">
+<strong lang="en">blog</strong>　博客
+<dl><div><dt>判断词性</dt><dd>its ___ posting 中已有中心名词 posting，空格作定语，说明帖子发布在什么平台上。</dd></div><div><dt>词库选词</dt><dd>Huawei said in its ... 交代消息出处。词库里 blog 是发布文章的平台，blog posting 表示“博客文章”。</dd></div><div><dt>确定词形</dt><dd>blog 在复合名词中作定语，直接用单数 blog。</dd></div></dl></li>
+<li id="answer-9" data-base="coal">
+<strong lang="en">coal</strong>　煤，煤炭
+<dl><div><dt>判断词性</dt><dd>eight ___ mines 中，数词和复数中心名词都已给出。空格可填名词作定语，说明开采的矿物种类。</dd></div><div><dt>词库选词</dt><dd>前文在介绍矿山大模型，词库中 coal 表示“煤炭”，coal mines 合起来就是“煤矿”。</dd></div><div><dt>确定词形</dt><dd>coal 表示煤炭时为不可数名词，eight 修饰的是 mines，因此填 coal。</dd></div></dl></li>
+<li id="answer-10" data-base="identify">
+<strong lang="en">identify</strong>　识别，辨认
+<dl><div><dt>判断词性</dt><dd>can 后面隔着副词 accurately，后面两个并列的名词短语充当宾语，空格应填及物动词。</dd></div><div><dt>词库选词</dt><dd>模型要区分67种货车、430多种故障，选 identify 表示“识别类型”。scan 侧重扫描图像，这一动作出现在下一句。</dd></div><div><dt>确定词形</dt><dd>情态动词 can 后用动词原形，副词 accurately 不影响动词形式，填 identify。</dd></div></dl></li>
+<li id="answer-11" data-base="scan">
+<strong lang="en">scan</strong>　扫描，快速检查
+<dl><div><dt>判断词性</dt><dd>can quickly 后缺一个动词，millions of images 是它的宾语，后面还有 and 连接的另一个动作。</dd></div><div><dt>词库选词</dt><dd>模型先快速检查数百万张图像，再把无故障的图像筛去。scan 表示“扫描、快速查看”，符合第一步操作。</dd></div><div><dt>确定词形</dt><dd>情态动词 can 后接动词原形，填 scan。</dd></div></dl></li>
+<li id="answer-12" data-base="filter">
+<strong lang="en">filter</strong>　过滤，筛除
+<dl><div><dt>判断词性</dt><dd>and 连接前后的两个动作，共用 can。空格后紧跟 out 和表示图像数量的宾语，应填能与 out 搭配的动词。</dd></div><div><dt>词库选词</dt><dd>模型要把无故障的图像排除在后续检查之外。词库中的 filter 与 out 组成 filter out，意为“滤除、筛掉”。</dd></div><div><dt>确定词形</dt><dd>与前面的 scan 并列，用动词原形。题面已有 out，因此空内只写 filter。</dd></div></dl></li>
+<li id="answer-13" data-base="surpass">
+<strong lang="en">surpass → surpassed</strong>　超过，胜过
+<dl><div><dt>判断词性</dt><dd>the first AI model to have ___ 中的 to have 引出完成式，空后是预测方法这一宾语，应填及物动词的过去分词。</dd></div><div><dt>词库选词</dt><dd>in terms of accuracy 明确了比较标准。surpass 可以直接接被超越的对手或方法。exceed 则常接限额、数值或预期，这里选 surpass 更自然。</dd></div><div><dt>确定词形</dt><dd>不定式的完成式为 to have + 过去分词，表示这一突破已经实现。surpass 加 -ed，填 surpassed。</dd></div></dl></li>
+<li id="answer-14" data-base="cluster">
+<strong lang="en">cluster</strong>　计算机集群
+<dl><div><dt>判断词性</dt><dd>a high-performance ___ of 3,000 servers 中，冠词和形容词后面缺中心名词，of 短语说明它由什么组成。</dd></div><div><dt>词库选词</dt><dd>3,000台服务器协同运算，组成计算机集群。在词库中，cluster 可以表示这样的一组计算机。</dd></div><div><dt>确定词形</dt><dd>a 表明这里只说一个集群。3,000 修饰 servers，中心名词仍用单数 cluster。</dd></div></dl></li>
+<li id="answer-15" data-base="accurate">
+<strong lang="en">accurate</strong>　准确的，精确的
+<dl><div><dt>判断词性</dt><dd>空格位于 more 和名词 results 之间，结合前后对比，适合填形容词，与 more 构成比较级。</dd></div><div><dt>词库选词</dt><dd>上文提到预报精度 accuracy，这里接着说模型的结果更准确。选同词族的 accurate。extensive 表示范围广，无法呼应精度。</dd></div><div><dt>确定词形</dt><dd>more 已经表示比较，空内填形容词原形 accurate，合成 more accurate results。</dd></div></dl></li></ol>
+</section>
+<footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["Regarding", "worked", "intelligent", "covering", "encyclopedia", "extensive", "regulations", "blog", "coal", "identify", "scan", "filter", "surpassed", "cluster", "accurate"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    if (current !== index) closeHint();
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      closeHint();
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      closeHint();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    closeHint();
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    closeHint();
+    for (const input of inputs) {
+      input.value = "";
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    closeHint();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("tools").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

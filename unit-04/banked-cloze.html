@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U4 选词填空 · 经济相互依存与全球经济碎片化</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U4 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U4 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">经济相互依存与全球经济碎片化 · 教材第 61 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 15</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
+<main class="wrap">
+<section id="practice">
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="fragmentation" data-tip="碎片化，分裂">fragmentation</button><button type="button" class="word" lang="en" data-base="argue" data-tip="主张，争辩">argue</button><button type="button" class="word" lang="en" data-base="cost" data-tip="成本，代价">cost</button><button type="button" class="word" lang="en" data-base="foster" data-tip="促进，培育">foster</button><button type="button" class="word" lang="en" data-base="unwind" data-tip="解开，逆转">unwind</button><button type="button" class="word" lang="en" data-base="address" data-tip="处理，应对">address</button><button type="button" class="word" lang="en" data-base="possible" data-tip="可能的">possible</button><button type="button" class="word" lang="en" data-base="increase" data-tip="增加，增长">increase</button><button type="button" class="word" lang="en" data-base="precedent" data-tip="先例，前例">precedent</button><button type="button" class="word" lang="en" data-base="opponent" data-tip="反对者，对手">opponent</button><button type="button" class="word" lang="en" data-base="interdependence" data-tip="相互依存">interdependence</button><button type="button" class="word" lang="en" data-base="under" data-tip="在……之下，处于……之中">under</button><button type="button" class="word" lang="en" data-base="excess" data-tip="过量，超过限度">excess</button><button type="button" class="word" lang="en" data-base="transform" data-tip="改变，使转变">transform</button><button type="button" class="word" lang="en" data-base="predict" data-tip="预测，预料">predict</button><button type="button" class="word" lang="en" data-base="unilateral" data-tip="单方面的，单边的">unilateral</button><button type="button" class="word" lang="en" data-base="independent" data-tip="独立的，自主的">independent</button><button type="button" class="word" lang="en" data-base="check" data-tip="检查，遏制">check</button><button type="button" class="word" lang="en" data-base="lay" data-tip="放置，奠定">lay</button><button type="button" class="word" lang="en" data-base="deliver" data-tip="带来，交付">deliver</button></div>
+<div id="passage"><p lang="en">The post-1945 international economic order was built on the idea that <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> among nations through increased trade and economic ties would <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> peace and shared prosperity. For most of the past decades, this idea has guided policymakers and helped <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the foundation for a(n) <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> era of growth, higher living standards and poverty reduction. Today this vision is <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> threat, as is the future of an open and <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> global economy.</p>
+<p lang="en">The “polycrisis” in geopolitics, public health, the environment and the economy has led many to argue that globalization exposes countries to <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> risks. They contend that greater economic <label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>—rather than interdependence—would better serve the well-being of their constituencies.</p>
+<p lang="en">Such views have begun to shape trade policy. At the WTO, we observe a sharp increase in the number of unilateral trade measures. If <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>, this trend could ultimately fragment the world economy. Meanwhile, <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> of fragmentation argue that it would be extremely <label class="gap"><span>(11)</span><input aria-label="第 11 空" id="gap-11" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> in economic terms, offering dubious benefits in terms of security, and would <label class="gap"><span>(12)</span><input aria-label="第 12 空" id="gap-12" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> the growth and development benefits that economic integration has delivered for people around the globe. Even worse, far-reaching <label class="gap"><span>(13)</span><input aria-label="第 13 空" id="gap-13" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> would make it harder, <label class="gap"><span>(14)</span><input aria-label="第 14 空" id="gap-14" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> impossible, for the international community to <label class="gap"><span>(15)</span><input aria-label="第 15 空" id="gap-15" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> challenges of the global commons.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">The post-1945 international economic order was built on the idea that <a class="solution" href="#answer-1" data-tip="1. 相互依存 · that 引出的从句缺少主语。among nations 和 increased trade and economic ties 表明，各国通过贸易和经济联系形成相互依存关系。"><sup>1</sup>interdependence</a> among nations through increased trade and economic ties would <a class="solution" href="#answer-2" data-tip="2. 促进，推动 · 情态动词 would 后用动词原形。foster 可接 peace 和 prosperity，表示促进和平与繁荣。"><sup>2</sup>foster</a> peace and shared prosperity.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">1945年以后建立的国际经济秩序基于这样一种理念，即通过扩大贸易、加强经济联系，各国之间形成的相互依存关系将促进和平与共同繁荣。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-2" data-translation="z-1-2" tabindex="0" aria-describedby="z-1-2">For most of the past decades, this idea has guided policymakers and helped <a class="solution" href="#answer-3" data-tip="3. 奠定 · help 后可直接接动词原形。lay the foundation for 表示“为……奠定基础”。"><sup>3</sup>lay</a> the foundation for a(n) <a class="solution" href="#answer-4" data-tip="4. 前所未有的 · 空格修饰 era，需要形容词。precedent 意为“先例”，unprecedented 表示“没有先例的”。读完整句时用 an unprecedented era。"><sup>4</sup>unprecedented</a> era of growth, higher living standards and poverty reduction.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-2">过去几十年的大部分时间里，这一理念一直指引着政策制定者，为经济增长、生活水平提高和贫困减少的空前发展时期奠定了基础。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-3" data-translation="z-1-3" tabindex="0" aria-describedby="z-1-3">Today this vision is <a class="solution" href="#answer-5" data-tip="5. 受到……威胁 · be under threat 表示“面临威胁”。后面的 as is the future 是倒装，表示同样的情况也适用于全球经济的未来。"><sup>5</sup>under</a> threat, as is the future of an open and <a class="solution" href="#answer-6" data-tip="6. 可预期的 · and 连接两个并列的形容词，一起修饰 global economy。predict 加 -able 变成 predictable，与 open 并列。"><sup>6</sup>predictable</a> global economy.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-3">如今，这一愿景面临威胁，开放且可预期的全球经济的前景也同样堪忧。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">The post-1945 international economic order was built on the idea that <a class="solution" href="#answer-1" data-tip="1. 相互依存 · that 引出的从句缺少主语。among nations 和 increased trade and economic ties 表明，各国通过贸易和经济联系形成相互依存关系。"><sup>1</sup>interdependence</a> among nations through increased trade and economic ties would <a class="solution" href="#answer-2" data-tip="2. 促进，推动 · 情态动词 would 后用动词原形。foster 可接 peace 和 prosperity，表示促进和平与繁荣。"><sup>2</sup>foster</a> peace and shared prosperity.</span> <span class="sentence-en" id="s-para-1-2" data-translation="z-para-1-2" tabindex="0" aria-describedby="z-para-1-2">For most of the past decades, this idea has guided policymakers and helped <a class="solution" href="#answer-3" data-tip="3. 奠定 · help 后可直接接动词原形。lay the foundation for 表示“为……奠定基础”。"><sup>3</sup>lay</a> the foundation for a(n) <a class="solution" href="#answer-4" data-tip="4. 前所未有的 · 空格修饰 era，需要形容词。precedent 意为“先例”，unprecedented 表示“没有先例的”。读完整句时用 an unprecedented era。"><sup>4</sup>unprecedented</a> era of growth, higher living standards and poverty reduction.</span> <span class="sentence-en" id="s-para-1-3" data-translation="z-para-1-3" tabindex="0" aria-describedby="z-para-1-3">Today this vision is <a class="solution" href="#answer-5" data-tip="5. 受到……威胁 · be under threat 表示“面临威胁”。后面的 as is the future 是倒装，表示同样的情况也适用于全球经济的未来。"><sup>5</sup>under</a> threat, as is the future of an open and <a class="solution" href="#answer-6" data-tip="6. 可预期的 · and 连接两个并列的形容词，一起修饰 global economy。predict 加 -able 变成 predictable，与 open 并列。"><sup>6</sup>predictable</a> global economy.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">1945年以后建立的国际经济秩序基于这样一种理念，即通过扩大贸易、加强经济联系，各国之间形成的相互依存关系将促进和平与共同繁荣。</span><span class="sentence-zh" id="z-para-1-2">过去几十年的大部分时间里，这一理念一直指引着政策制定者，为经济增长、生活水平提高和贫困减少的空前发展时期奠定了基础。</span><span class="sentence-zh" id="z-para-1-3">如今，这一愿景面临威胁，开放且可预期的全球经济的前景也同样堪忧。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">The “polycrisis” in geopolitics, public health, the environment and the economy has led many to argue that globalization exposes countries to <a class="solution" href="#answer-7" data-tip="7. 过度的，过高的 · expose A to B 表示“使 A 面临 B”。此处用形容词 excessive 修饰 risks，表达风险超出合理范围。"><sup>7</sup>excessive</a> risks.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">地缘政治、公共卫生、环境和经济领域交织的“多重危机”，使许多人认为全球化让各国面临过高的风险。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-2" data-translation="z-2-2" tabindex="0" aria-describedby="z-2-2">They contend that greater economic <a class="solution" href="#answer-8" data-tip="8. 独立性，自主性 · economic 后需要名词。破折号内的 rather than interdependence 提示此处强调经济独立，故将 independent 变为 independence。"><sup>8</sup>independence</a>—rather than interdependence—would better serve the well-being of their constituencies.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-2">他们主张，相比经济上的相互依存，提高经济独立性更有利于增进本国选民的福祉。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">The “polycrisis” in geopolitics, public health, the environment and the economy has led many to argue that globalization exposes countries to <a class="solution" href="#answer-7" data-tip="7. 过度的，过高的 · expose A to B 表示“使 A 面临 B”。此处用形容词 excessive 修饰 risks，表达风险超出合理范围。"><sup>7</sup>excessive</a> risks.</span> <span class="sentence-en" id="s-para-2-2" data-translation="z-para-2-2" tabindex="0" aria-describedby="z-para-2-2">They contend that greater economic <a class="solution" href="#answer-8" data-tip="8. 独立性，自主性 · economic 后需要名词。破折号内的 rather than interdependence 提示此处强调经济独立，故将 independent 变为 independence。"><sup>8</sup>independence</a>—rather than interdependence—would better serve the well-being of their constituencies.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">地缘政治、公共卫生、环境和经济领域交织的“多重危机”，使许多人认为全球化让各国面临过高的风险。</span><span class="sentence-zh" id="z-para-2-2">他们主张，相比经济上的相互依存，提高经济独立性更有利于增进本国选民的福祉。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-1" data-translation="z-3-1" tabindex="0" aria-describedby="z-3-1">Such views have begun to shape trade policy.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-1">这类观点已开始影响贸易政策的制定。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-2" data-translation="z-3-2" tabindex="0" aria-describedby="z-3-2">At the WTO, we observe a sharp increase in the number of unilateral trade measures.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-2">在世界贸易组织（WTO），我们观察到单边贸易措施的数量急剧增加。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-3" data-translation="z-3-3" tabindex="0" aria-describedby="z-3-3">If <a class="solution" href="#answer-9" data-tip="9. 未受遏制的 · If unchecked 可还原为 If this trend is left unchecked。check 在这里指“遏制”，加否定前缀 un- 后表示趋势未得到控制。"><sup>9</sup>unchecked</a>, this trend could ultimately fragment the world economy.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-3">如果不加遏制，这一趋势最终可能导致世界经济走向碎片化。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-4" data-translation="z-3-4" tabindex="0" aria-describedby="z-3-4">Meanwhile, <a class="solution" href="#answer-10" data-tip="10. 反对者 · 主句谓语是 argue，主语应为复数。opponents of fragmentation 即反对经济碎片化的人。"><sup>10</sup>opponents</a> of fragmentation argue that it would be extremely <a class="solution" href="#answer-11" data-tip="11. 代价高昂的 · be 后需要形容词作表语，extremely 修饰其程度。costly 虽以 -ly 结尾，在这里是形容词。"><sup>11</sup>costly</a> in economic terms, offering dubious benefits in terms of security, and would <a class="solution" href="#answer-12" data-tip="12. 逆转，抵消 · would 后用动词原形。unwind 本义为“解开缠绕物”，这里指逐步抵消经济一体化已经带来的好处。"><sup>12</sup>unwind</a> the growth and development benefits that economic integration has delivered for people around the globe.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-4">与此同时，反对经济碎片化的人认为，这一趋势将使各国付出极高的经济代价，能否带来安全方面的好处也很难说，还会抵消经济一体化给世界各地人民带来的增长与发展成果。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-5" data-translation="z-3-5" tabindex="0" aria-describedby="z-3-5">Even worse, far-reaching <a class="solution" href="#answer-13" data-tip="13. 碎片化，分裂 · far-reaching 是形容词，后面需要名词作主语。fragmentation 呼应上文的 fragment the world economy。"><sup>13</sup>fragmentation</a> would make it harder, <a class="solution" href="#answer-14" data-tip="14. 可能，或许 · 空格后的 impossible 是形容词，需要副词修饰。possibly impossible 将“更加困难”推进到“甚至可能无法做到”。"><sup>14</sup>possibly</a> impossible, for the international community to <a class="solution" href="#answer-15" data-tip="15. 应对，处理 · for the international community to do 表示由国际社会采取行动。address challenges 是“应对挑战”的常用搭配。"><sup>15</sup>address</a> challenges of the global commons.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-5">更糟的是，大范围的经济碎片化将使国际社会更难应对全球公域面临的挑战，甚至可能使其无力应对。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-3-1" data-translation="z-para-3-1" tabindex="0" aria-describedby="z-para-3-1">Such views have begun to shape trade policy.</span> <span class="sentence-en" id="s-para-3-2" data-translation="z-para-3-2" tabindex="0" aria-describedby="z-para-3-2">At the WTO, we observe a sharp increase in the number of unilateral trade measures.</span> <span class="sentence-en" id="s-para-3-3" data-translation="z-para-3-3" tabindex="0" aria-describedby="z-para-3-3">If <a class="solution" href="#answer-9" data-tip="9. 未受遏制的 · If unchecked 可还原为 If this trend is left unchecked。check 在这里指“遏制”，加否定前缀 un- 后表示趋势未得到控制。"><sup>9</sup>unchecked</a>, this trend could ultimately fragment the world economy.</span> <span class="sentence-en" id="s-para-3-4" data-translation="z-para-3-4" tabindex="0" aria-describedby="z-para-3-4">Meanwhile, <a class="solution" href="#answer-10" data-tip="10. 反对者 · 主句谓语是 argue，主语应为复数。opponents of fragmentation 即反对经济碎片化的人。"><sup>10</sup>opponents</a> of fragmentation argue that it would be extremely <a class="solution" href="#answer-11" data-tip="11. 代价高昂的 · be 后需要形容词作表语，extremely 修饰其程度。costly 虽以 -ly 结尾，在这里是形容词。"><sup>11</sup>costly</a> in economic terms, offering dubious benefits in terms of security, and would <a class="solution" href="#answer-12" data-tip="12. 逆转，抵消 · would 后用动词原形。unwind 本义为“解开缠绕物”，这里指逐步抵消经济一体化已经带来的好处。"><sup>12</sup>unwind</a> the growth and development benefits that economic integration has delivered for people around the globe.</span> <span class="sentence-en" id="s-para-3-5" data-translation="z-para-3-5" tabindex="0" aria-describedby="z-para-3-5">Even worse, far-reaching <a class="solution" href="#answer-13" data-tip="13. 碎片化，分裂 · far-reaching 是形容词，后面需要名词作主语。fragmentation 呼应上文的 fragment the world economy。"><sup>13</sup>fragmentation</a> would make it harder, <a class="solution" href="#answer-14" data-tip="14. 可能，或许 · 空格后的 impossible 是形容词，需要副词修饰。possibly impossible 将“更加困难”推进到“甚至可能无法做到”。"><sup>14</sup>possibly</a> impossible, for the international community to <a class="solution" href="#answer-15" data-tip="15. 应对，处理 · for the international community to do 表示由国际社会采取行动。address challenges 是“应对挑战”的常用搭配。"><sup>15</sup>address</a> challenges of the global commons.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-3-1">这类观点已开始影响贸易政策的制定。</span><span class="sentence-zh" id="z-para-3-2">在世界贸易组织（WTO），我们观察到单边贸易措施的数量急剧增加。</span><span class="sentence-zh" id="z-para-3-3">如果不加遏制，这一趋势最终可能导致世界经济走向碎片化。</span><span class="sentence-zh" id="z-para-3-4">与此同时，反对经济碎片化的人认为，这一趋势将使各国付出极高的经济代价，能否带来安全方面的好处也很难说，还会抵消经济一体化给世界各地人民带来的增长与发展成果。</span><span class="sentence-zh" id="z-para-3-5">更糟的是，大范围的经济碎片化将使国际社会更难应对全球公域面临的挑战，甚至可能使其无力应对。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1" data-base="interdependence">
+<strong lang="en">interdependence</strong>　相互依存
+<dl><div><dt>判断词性</dt><dd>that 后的从句以 would 引出谓语，among nations 说明国家间的关系，空格需要能作主语的名词。</dd></div><div><dt>词库选词</dt><dd>increased trade and economic ties 表明各国联系加深，因此选 interdependence，表示“相互依存”。fragmentation 则指关系趋于分裂。</dd></div><div><dt>确定词形</dt><dd>interdependence 已经是抽象名词，表示一种关系，保留原形。</dd></div></dl></li>
+<li id="answer-2" data-base="foster">
+<strong lang="en">foster</strong>　促进，推动
+<dl><div><dt>判断词性</dt><dd>空格前是情态动词 would，后面是并列宾语 peace and shared prosperity，需要及物动词原形。</dd></div><div><dt>词库选词</dt><dd>这里说加强经济联系有助于和平与共同繁荣。词库里的 foster 常与 peace、prosperity 搭配，表示为这些目标创造有利条件。</dd></div><div><dt>确定词形</dt><dd>would 后接动词原形，直接填 foster，无须按主语变化。</dd></div></dl></li>
+<li id="answer-3" data-base="lay">
+<strong lang="en">lay</strong>　奠定
+<dl><div><dt>判断词性</dt><dd>helped 后面紧跟空格和宾语 the foundation，这里用 help do sth. 结构，空格要填动词原形。</dd></div><div><dt>词库选词</dt><dd>the foundation for 是关键线索。词库里能构成“为……奠定基础”这一搭配的动词是 lay。</dd></div><div><dt>确定词形</dt><dd>前面的 helped 已体现时态，后面直接填原形 lay，组成 helped lay the foundation for。</dd></div></dl></li>
+<li id="answer-4" data-base="precedent">
+<strong lang="en">precedent → unprecedented</strong>　前所未有的
+<dl><div><dt>判断词性</dt><dd>空格位于冠词 a(n) 与单数名词 era 之间，需要一个形容词来描述这一时期。</dd></div><div><dt>词库选词</dt><dd>增长、生活水平提高和减贫三项成就连在一起，强调这一时期空前突出。选表示“先例”的 precedent，借其否定含义表达“前所未有”。</dd></div><div><dt>确定词形</dt><dd>由 precedent 构成形容词 unprecedented，意为“没有先例的”。首音是元音，完整搭配读作 an unprecedented era。</dd></div></dl></li>
+<li id="answer-5" data-base="under">
+<strong lang="en">under</strong>　受到……威胁
+<dl><div><dt>判断词性</dt><dd>is ___ threat 中，threat 是名词，前面可填介词，构成说明主语所处状态的介词短语。</dd></div><div><dt>词库选词</dt><dd>下文谈多重危机和经济碎片化，说明愿景正受威胁。词库中的 under 能与 threat 搭配，和 under pressure 的用法相似。</dd></div><div><dt>确定词形</dt><dd>under 作介词，直接保留原形，构成 be under threat。</dd></div></dl></li>
+<li id="answer-6" data-base="predict">
+<strong lang="en">predict → predictable</strong>　可预期的
+<dl><div><dt>判断词性</dt><dd>open and ___ global economy 中，and 连接两个修饰 global economy 的成分，空格需要与 open 并列的形容词。</dd></div><div><dt>词库选词</dt><dd>句中描述的是各国期望的开放、可预期的经济环境。选 predict，强调经济规则和走势能让参与者事先判断。</dd></div><div><dt>确定词形</dt><dd>在动词 predict 后加 -able，得到形容词 predictable，表示“可以预期的”。</dd></div></dl></li>
+<li id="answer-7" data-base="excess">
+<strong lang="en">excess → excessive</strong>　过度的，过高的
+<dl><div><dt>判断词性</dt><dd>exposes countries to ___ risks 中，to 后的中心词是复数名词 risks，空格需要形容词作定语。</dd></div><div><dt>词库选词</dt><dd>多重危机使一些人担心全球化带来的风险过高。与只表示风险增加的 increase 相比，excess 强调风险超过合理限度。</dd></div><div><dt>确定词形</dt><dd>把 excess 变为形容词 excessive，用 excessive risks 表达“过高的风险”。</dd></div></dl></li>
+<li id="answer-8" data-base="independent">
+<strong lang="en">independent → independence</strong>　独立性，自主性
+<dl><div><dt>判断词性</dt><dd>greater economic ___ 整体作 would better serve 的主语。greater 和 economic 都是形容词，后面需要中心名词。</dd></div><div><dt>词库选词</dt><dd>破折号中的 rather than interdependence 说明这些人希望减少相互依赖。选择词库中的 independent，表达经济上更加自主。</dd></div><div><dt>确定词形</dt><dd>将形容词 independent 的词尾 -ent 换为 -ence，得到名词 independence，组成 economic independence。</dd></div></dl></li>
+<li id="answer-9" data-base="check">
+<strong lang="en">check → unchecked</strong>　未受遏制的
+<dl><div><dt>判断词性</dt><dd>If ___, this trend could ... 是省略结构，可补成 If this trend is left ___。空格要填说明趋势所处状态的形容词或分词。</dd></div><div><dt>词库选词</dt><dd>上文说单边贸易措施急剧增加，后文预判它可能分裂世界经济。选有“遏制”义的 check，表达任由这种趋势发展。</dd></div><div><dt>确定词形</dt><dd>check 先变为过去分词 checked，再加表示否定的 un-，得到 unchecked，意为“未受遏制的”。</dd></div></dl></li>
+<li id="answer-10" data-base="opponent">
+<strong lang="en">opponent → opponents</strong>　反对者
+<dl><div><dt>判断词性</dt><dd>___ of fragmentation 是谓语 argue 的主语。这里指持某种看法的一群人，需要表示人的复数名词。</dd></div><div><dt>词库选词</dt><dd>后文列出经济代价高、安全收益存疑等弊端，表明说话者持反对态度。选择 opponent，搭配 opponent of sth.。</dd></div><div><dt>确定词形</dt><dd>opponent 是可数名词。前面没有单数限定词，谓语又是 argue，故加 -s，填 opponents。</dd></div></dl></li>
+<li id="answer-11" data-base="cost">
+<strong lang="en">cost → costly</strong>　代价高昂的
+<dl><div><dt>判断词性</dt><dd>be extremely ___ 中，空格作表语，并受程度副词 extremely 修饰，因此需要形容词。</dd></div><div><dt>词库选词</dt><dd>in economic terms 限定了评价角度，后文又提到增长成果受损。因此选择 cost，表示经济上的代价。</dd></div><div><dt>确定词形</dt><dd>cost 加 -ly 变为形容词 costly，意为“代价高昂的”。这里的 -ly 是形容词后缀。</dd></div></dl></li>
+<li id="answer-12" data-base="unwind">
+<strong lang="en">unwind</strong>　逆转，抵消
+<dl><div><dt>判断词性</dt><dd>and would ___ the growth and development benefits 中，情态动词后需要动词原形，benefits 是它的宾语。</dd></div><div><dt>词库选词</dt><dd>定语从句中的 has delivered 说明经济一体化已经带来这些成果。现在讨论碎片化如何使成果流失，选择有“逆转”义的 unwind。</dd></div><div><dt>确定词形</dt><dd>unwind 已经是动词原形，放在 would 后直接使用。</dd></div></dl></li>
+<li id="answer-13" data-base="fragmentation">
+<strong lang="en">fragmentation</strong>　碎片化，分裂
+<dl><div><dt>判断词性</dt><dd>far-reaching 是形容词，would make 是谓语，空格需要填名词，与 far-reaching 一起作主语。</dd></div><div><dt>词库选词</dt><dd>Even worse 承接上文继续说明经济分裂的后果。上句的 opponents of fragmentation 已经点出讨论对象，故选 fragmentation。</dd></div><div><dt>确定词形</dt><dd>fragmentation 表示“碎片化”这一过程，已经是名词，保留原形。</dd></div></dl></li>
+<li id="answer-14" data-base="possible">
+<strong lang="en">possible → possibly</strong>　可能，或许
+<dl><div><dt>判断词性</dt><dd>harder, ___ impossible 中，impossible 已是形容词，空格需要副词限定判断的确定程度。</dd></div><div><dt>词库选词</dt><dd>句意从“更难”推进到“甚至有可能做不到”。选择 possible 来表达这种可能性。</dd></div><div><dt>确定词形</dt><dd>将 possible 词尾的 -le 换为 -ly，得到副词 possibly，修饰 impossible。</dd></div></dl></li>
+<li id="answer-15" data-base="address">
+<strong lang="en">address</strong>　应对，处理
+<dl><div><dt>判断词性</dt><dd>for the international community to ___ challenges 是不定式结构，空格后有宾语 challenges，需要及物动词原形。</dd></div><div><dt>词库选词</dt><dd>前文说经济分裂会妨碍国际合作，这里需要表达各国共同“应对挑战”。词库中的 address 可直接与 challenges 搭配。</dd></div><div><dt>确定词形</dt><dd>to 是不定式符号，后接原形 address。此处 address 作动词。</dd></div></dl></li></ol>
+</section>
+<footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["interdependence", "foster", "lay", "unprecedented", "under", "predictable", "excessive", "independence", "unchecked", "opponents", "costly", "unwind", "fragmentation", "possibly", "address"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    if (current !== index) closeHint();
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      closeHint();
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      closeHint();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    closeHint();
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    closeHint();
+    for (const input of inputs) {
+      input.value = "";
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    closeHint();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("tools").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

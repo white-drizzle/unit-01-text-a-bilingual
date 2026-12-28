@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U5 选词填空 · 从和谐理念看企业社会责任</title>
+<style>
+:root { color-scheme:light; --ink:#28251f; --muted:#70675e; --brand:#873b38; --line:#e4ddd2; --paper:#fdfbf7; --green:#25654b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.85 "Noto Serif SC","Songti SC",Georgia,serif; }
+.wrap { margin:auto; width:min(100% - 40px,920px); }
+header { background:#f5f1ea; border-bottom:1px solid var(--line); padding:24px 0 18px; }
+nav,button,.toolbar,.hint,.number,.meta,.status,footer { font: 14px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+nav,.buttons,.bar,.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+nav { font-size:13px; font-weight:600; }
+a { color:var(--brand); text-underline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(23px,4vw,32px); line-height:1.4; margin:14px 0 4px; }
+h2 { font-size:20px; color:var(--brand); }
+.meta,.hint,footer { color:var(--muted); }
+.meta { font-size:13px; }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
+.buttons { gap:6px; }
+button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
+button:hover { border-color:var(--brand); color:var(--brand); }
+button[aria-pressed=true],.primary { color:white; border-color:var(--brand); background:var(--brand); }
+.primary:hover { background:#68302d; color:white; }
+button:focus-visible,input:focus-visible,a:focus-visible,.sentence-en:focus-visible { outline:2px solid #af6435; outline-offset:3px; }
+[hidden] { display:none !important; }
+main { padding:21px 0 36px; }
+.row { justify-content:space-between; }
+#progress { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+#bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0 19px; }
+.word { font: 16px/1.4 Georgia,"Times New Roman",serif; padding:6px 4px; overflow-wrap:anywhere; }
+.word.used { color:#655d54; border-color:#d9dfcd; background:#edf1e6; }
+.word.used::before { content:"✓ "; font:12px system-ui; color:var(--green); }
+#passage,.bilingual-block { background:white; border:1px solid var(--line); border-radius:8px; }
+#passage { padding:16px 22px; font:18px/2.25 Georgia,"Times New Roman",serif; }
+#passage p+p { margin-top:13px; }
+.gap { display:inline-flex; gap:4px; align-items:baseline; line-height:1.5; font-size:15px; color:var(--brand); }
+.gap input { width:10.5ch; min-width:7ch; max-width:min(20ch,60vw); color:var(--ink); border:0; border-bottom:1px solid #907969; border-radius:0; background:#faf7f2; padding:2px 4px; font:17px/1.5 Georgia,serif; }
+.gap.current input { background:#fff5db; border-bottom:2px solid var(--brand); }
+.gap.correct input { background:#eaf5ee; color:var(--green); border-color:var(--green); }
+.gap.correct .mark { color:var(--green); }
+.gap.wrong input { background:#fff0ed; color:#982e27; border-color:#aa4a43; }
+.gap.missing input { background:#fff2d4; }
+.mark:empty { display:none; }
+#result { padding:8px 0; font-size:14px; font-weight:600; color:var(--brand); }
+#result:empty { padding:0; }
+.checks { margin:17px 0; }
+#feedback { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+#feedback button { font-size:13px; }
+#feedback .wrong { color:#992f28; background:#fff2ee; }
+[data-translation-section], #notes li, input { scroll-margin-top:100px; }
+.bilingual-block { margin:14px 0 24px; }
+.sentence-pair+.sentence-pair { border-top:1px solid var(--line); }
+.original-text,.translated-text { padding:11px 18px; }
+.translated-text { background:#f8f5ee; }
+.original-text { font:18px/1.9 Georgia,"Times New Roman",serif; }
+.sentence-en { cursor:pointer; }
+.sentence-en.active { background:#edf0e5; }
+.sentence-zh.active { background:#ffe99b; }
+.solution { font-weight:bold; text-decoration:underline dotted; }
+.solution sup { margin-right:2px; font:11px system-ui; }
+#notes { margin:6px 0 0; padding-left:2em; }
+#notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
+#notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
+#notes li:target { background:#fff3d4; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
+#tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
+
+.translation-modes { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.translation-modes button { font: inherit; white-space: nowrap; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--brand); background: transparent; cursor: pointer; }
+.translation-modes button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-translation-view][hidden] { display: none !important; }
+
+@media(max-width:730px) {
+  #bank { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .wrap { width:calc(100% - 30px); }
+  #passage,.original-text,.translated-text { padding:12px 14px; }
+  [data-translation-section],#notes li,input { scroll-margin-top:126px; }
+  .bar button { font-size:13px; }
+  .word { font-size:15px; }
+}
+@media(max-width:420px) {
+  #bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bar { gap:5px; }
+  .bar button { padding:5px 8px; }
+  header { padding:15px 0; }
+}
+@media print { .toolbar,nav,.checks,#tip,#feedback { display:none; } .sentence-pair,#notes li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="课程导航"><a href="../index.html">← 单元导航</a><a href="index.html">U5 Text A</a><a href="translation.html">翻译作业</a></nav>
+<h1>U5 选词填空</h1>
+<p class="meta" lang="en">Banked Cloze · <span lang="zh-CN">从和谐理念看企业社会责任 · 教材第 76–77 页</span></p>
+</div></header>
+<div class="toolbar"><div class="wrap bar">
+  <div class="buttons" role="group" aria-label="练习和解析">
+    <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
+    <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
+  </div>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 14</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
+  <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
+  <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
+  <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
+</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
+<main class="wrap">
+<section id="practice">
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
+<div id="bank"><button type="button" class="word" lang="en" data-base="sustainable" data-tip="可持续的">sustainable</button><button type="button" class="word" lang="en" data-base="relative" data-tip="相对的，相关的">relative</button><button type="button" class="word" lang="en" data-base="initiative" data-tip="主动性，倡议">initiative</button><button type="button" class="word" lang="en" data-base="respect" data-tip="尊重，敬重">respect</button><button type="button" class="word" lang="en" data-base="infancy" data-tip="婴儿期，初期">infancy</button><button type="button" class="word" lang="en" data-base="interpersonal" data-tip="人与人之间的">interpersonal</button><button type="button" class="word" lang="en" data-base="proposal" data-tip="提议，方案">proposal</button><button type="button" class="word" lang="en" data-base="contributor" data-tip="贡献者，推动者">contributor</button><button type="button" class="word" lang="en" data-base="respond" data-tip="回应，应对">respond</button><button type="button" class="word" lang="en" data-base="natural" data-tip="自然的，天然的">natural</button><button type="button" class="word" lang="en" data-base="result" data-tip="产生，导致">result</button><button type="button" class="word" lang="en" data-base="activity" data-tip="活动，行动">activity</button><button type="button" class="word" lang="en" data-base="conceptual" data-tip="概念的，观念上的">conceptual</button><button type="button" class="word" lang="en" data-base="experience" data-tip="经验，经历">experience</button><button type="button" class="word" lang="en" data-base="broaden" data-tip="拓宽，增进">broaden</button><button type="button" class="word" lang="en" data-base="particular" data-tip="特定的，特别的">particular</button><button type="button" class="word" lang="en" data-base="culture" data-tip="文化">culture</button><button type="button" class="word" lang="en" data-base="worldwide" data-tip="世界范围的，在世界各地">worldwide</button><button type="button" class="word" lang="en" data-base="correspond" data-tip="相符，通信">correspond</button><button type="button" class="word" lang="en" data-base="critical" data-tip="关键的，重大的">critical</button></div>
+<div id="passage"><p lang="en">Corporate social responsibility (CSR), which originated in the West, is a term that has been discussed <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> and developed, <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> in a wide array of definitions, concepts and comments.</p>
+<p lang="en">Since the 1990s, corporate social responsibility has become a core aspect in business practices in <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> to many <label class="gap"><span>(4)</span><input aria-label="第 4 空" id="gap-4" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> issues, such as human rights, labor rights, environmental and <label class="gap"><span>(5)</span><input aria-label="第 5 空" id="gap-5" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> development, stakeholder relationships and poverty. Countries such as the U.K., the U.S. and Japan are the leading <label class="gap"><span>(6)</span><input aria-label="第 6 空" id="gap-6" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> to CSR thinking and practice. China is becoming a critical player in CSR, but CSR practices and concepts in China are obviously still in their <label class="gap"><span>(7)</span><input aria-label="第 7 空" id="gap-7" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>.</p>
+<p lang="en">China contributes a new definition of CSR, called the Harmony Approach to CSR. Simply, the Chinese harmony approach to CSR means “<label class="gap"><span>(8)</span><input aria-label="第 8 空" id="gap-8" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> nature and loving people”. It is the first time CSR has been defined in relation to Confucian <label class="gap"><span>(9)</span><input aria-label="第 9 空" id="gap-9" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> harmony and Daoist harmony between human and nature. <label class="gap"><span>(10)</span><input aria-label="第 10 空" id="gap-10" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>, this definition will <label class="gap"><span>(11)</span><input aria-label="第 11 空" id="gap-11" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> our understanding and will fit the characteristics of the Chinese market better. The idea of incorporating <label class="gap"><span>(12)</span><input aria-label="第 12 空" id="gap-12" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> contexts into CSR concepts could also contribute to future CSR studies. In business practice, it will help corporations to adopt CSR on their own <label class="gap"><span>(13)</span><input aria-label="第 13 空" id="gap-13" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>. The proposed virtues of traditional Chinese wisdom, in <label class="gap"><span>(14)</span><input aria-label="第 14 空" id="gap-14" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label>, will guide corporations to a new way of improving their CSR performance.</p></div>
+<div class="buttons checks">
+  <button type="button" class="primary" id="check">核对答案</button>
+  <button type="button" id="reset">重新练习</button>
+  <button type="button" id="open-solutions">查看解析</button>
+</div>
+<div class="status" id="result" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="review" hidden>
+  <p class="hint">点按填入的词可跳到对应解析，悬停可查看词义和用法。</p>
+  <section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-1-1" data-translation="z-1-1" tabindex="0" aria-describedby="z-1-1">Corporate social responsibility (CSR), which originated in the West, is a term that has been discussed <a class="solution" href="#answer-1" data-tip="1. 在世界各地 · 这里需要副词修饰 discussed，说明讨论的范围。worldwide 可直接作副词。"><sup>1</sup>worldwide</a> and developed, <a class="solution" href="#answer-2" data-tip="2. 从而产生 · result in 表示“导致”。前面已有完整的主句，逗号后用现在分词短语 resulting in 引出结果。"><sup>2</sup>resulting</a> in a wide array of definitions, concepts and comments.</span></p><p class="translated-text"><span class="sentence-zh" id="z-1-1">“企业社会责任”（CSR）一词源于西方。随着人们在世界各地对它展开讨论并不断丰富其内涵，围绕这个术语出现了多种定义、概念和评论。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-1-1" data-translation="z-para-1-1" tabindex="0" aria-describedby="z-para-1-1">Corporate social responsibility (CSR), which originated in the West, is a term that has been discussed <a class="solution" href="#answer-1" data-tip="1. 在世界各地 · 这里需要副词修饰 discussed，说明讨论的范围。worldwide 可直接作副词。"><sup>1</sup>worldwide</a> and developed, <a class="solution" href="#answer-2" data-tip="2. 从而产生 · result in 表示“导致”。前面已有完整的主句，逗号后用现在分词短语 resulting in 引出结果。"><sup>2</sup>resulting</a> in a wide array of definitions, concepts and comments.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-1-1">“企业社会责任”（CSR）一词源于西方。随着人们在世界各地对它展开讨论并不断丰富其内涵，围绕这个术语出现了多种定义、概念和评论。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-1" data-translation="z-2-1" tabindex="0" aria-describedby="z-2-1">Since the 1990s, corporate social responsibility has become a core aspect in business practices in <a class="solution" href="#answer-3" data-tip="3. 应对，回应 · respond to 表示“应对”。空前的 in 是介词，后接动名词，因此用 in responding to。"><sup>3</sup>responding</a> to many <a class="solution" href="#answer-4" data-tip="4. 关键的，重大的 · 空格修饰名词 issues。后面列举人权、劳工权益和贫困等重大问题，适合用 critical。"><sup>4</sup>critical</a> issues, such as human rights, labor rights, environmental and <a class="solution" href="#answer-5" data-tip="5. 可持续的 · sustainable development 是“可持续发展”的固定搭配，形容词修饰 development。"><sup>5</sup>sustainable</a> development, stakeholder relationships and poverty.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-1">自20世纪90年代以来，企业在经营中应对人权、劳工权益、环境与可持续发展、利益相关方关系和贫困等诸多关键问题时，履行社会责任已成为一项核心任务。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-2" data-translation="z-2-2" tabindex="0" aria-describedby="z-2-2">Countries such as the U.K., the U.S. and Japan are the leading <a class="solution" href="#answer-6" data-tip="6. 推动者，贡献者 · contributor to 指对某事有贡献的人或组织。主语 Countries 是复数，表语也用复数 contributors。"><sup>6</sup>contributors</a> to CSR thinking and practice.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-2">英国、美国和日本等国是推动企业社会责任理念与实践发展的主力。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-2-3" data-translation="z-2-3" tabindex="0" aria-describedby="z-2-3">China is becoming a critical player in CSR, but CSR practices and concepts in China are obviously still in their <a class="solution" href="#answer-7" data-tip="7. 初期，起步阶段 · in one’s infancy 原指处在婴儿期，这里比喻国内相关理念与实践刚刚起步。"><sup>7</sup>infancy</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-2-3">中国正成为企业社会责任领域的重要参与者，但国内的相关实践和理念显然仍处于起步阶段。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-2-1" data-translation="z-para-2-1" tabindex="0" aria-describedby="z-para-2-1">Since the 1990s, corporate social responsibility has become a core aspect in business practices in <a class="solution" href="#answer-3" data-tip="3. 应对，回应 · respond to 表示“应对”。空前的 in 是介词，后接动名词，因此用 in responding to。"><sup>3</sup>responding</a> to many <a class="solution" href="#answer-4" data-tip="4. 关键的，重大的 · 空格修饰名词 issues。后面列举人权、劳工权益和贫困等重大问题，适合用 critical。"><sup>4</sup>critical</a> issues, such as human rights, labor rights, environmental and <a class="solution" href="#answer-5" data-tip="5. 可持续的 · sustainable development 是“可持续发展”的固定搭配，形容词修饰 development。"><sup>5</sup>sustainable</a> development, stakeholder relationships and poverty.</span> <span class="sentence-en" id="s-para-2-2" data-translation="z-para-2-2" tabindex="0" aria-describedby="z-para-2-2">Countries such as the U.K., the U.S. and Japan are the leading <a class="solution" href="#answer-6" data-tip="6. 推动者，贡献者 · contributor to 指对某事有贡献的人或组织。主语 Countries 是复数，表语也用复数 contributors。"><sup>6</sup>contributors</a> to CSR thinking and practice.</span> <span class="sentence-en" id="s-para-2-3" data-translation="z-para-2-3" tabindex="0" aria-describedby="z-para-2-3">China is becoming a critical player in CSR, but CSR practices and concepts in China are obviously still in their <a class="solution" href="#answer-7" data-tip="7. 初期，起步阶段 · in one’s infancy 原指处在婴儿期，这里比喻国内相关理念与实践刚刚起步。"><sup>7</sup>infancy</a>.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">自20世纪90年代以来，企业在经营中应对人权、劳工权益、环境与可持续发展、利益相关方关系和贫困等诸多关键问题时，履行社会责任已成为一项核心任务。</span><span class="sentence-zh" id="z-para-2-2">英国、美国和日本等国是推动企业社会责任理念与实践发展的主力。</span><span class="sentence-zh" id="z-para-2-3">中国正成为企业社会责任领域的重要参与者，但国内的相关实践和理念显然仍处于起步阶段。</span></p>
+</div></section>
+<section data-translation-section>
+<div class="bilingual-block" data-translation-view="sentence"><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-1" data-translation="z-3-1" tabindex="0" aria-describedby="z-3-1">China contributes a new definition of CSR, called the Harmony Approach to CSR.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-1">中国为企业社会责任提出了一种新的定义，称为企业社会责任的“和谐观”。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-2" data-translation="z-3-2" tabindex="0" aria-describedby="z-3-2">Simply, the Chinese harmony approach to CSR means “<a class="solution" href="#answer-8" data-tip="8. 尊重 · 空格与 loving 并列，形式应一致。respecting nature and loving people 作 means 的宾语。"><sup>8</sup>respecting</a> nature and loving people”.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-2">简言之，中国的企业社会责任和谐观就是“尊重自然、关爱他人”。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-3" data-translation="z-3-3" tabindex="0" aria-describedby="z-3-3">It is the first time CSR has been defined in relation to Confucian <a class="solution" href="#answer-9" data-tip="9. 人与人之间的 · 后文说的是人与自然的和谐，与之并列的儒家观念强调人际和谐，即 interpersonal harmony。"><sup>9</sup>interpersonal</a> harmony and Daoist harmony between human and nature.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-3">这是人们首次结合儒家的人际和谐观和道家的人与自然和谐观来界定企业社会责任。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-4" data-translation="z-3-4" tabindex="0" aria-describedby="z-3-4"><a class="solution" href="#answer-10" data-tip="10. 从概念上看 · 空格后有逗号，需用副词评述整个句子。conceptual 变为 conceptually，位于句首要大写。"><sup>10</sup>Conceptually</a>, this definition will <a class="solution" href="#answer-11" data-tip="11. 拓宽，增进 · 情态动词 will 后接动词原形。broaden our understanding 指让我们对某事有更广泛的认识。"><sup>11</sup>broaden</a> our understanding and will fit the characteristics of the Chinese market better.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-4">从概念上看，这一定义将拓宽我们对企业社会责任的理解，也将更契合中国市场的特点。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-5" data-translation="z-3-5" tabindex="0" aria-describedby="z-3-5">The idea of incorporating <a class="solution" href="#answer-12" data-tip="12. 文化的 · 空格修饰 contexts，名词 culture 变为形容词 cultural。cultural contexts 指文化背景。"><sup>12</sup>cultural</a> contexts into CSR concepts could also contribute to future CSR studies.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-5">将文化背景纳入企业社会责任概念的思路，也有助于今后开展相关研究。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-6" data-translation="z-3-6" tabindex="0" aria-describedby="z-3-6">In business practice, it will help corporations to adopt CSR on their own <a class="solution" href="#answer-13" data-tip="13. 主动性 · on one’s own initiative 表示“主动地，自发地”。这里用 their own 指企业自身。"><sup>13</sup>initiative</a>.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-6">在经营实践中，这一思路将有助于企业主动承担社会责任。</span></p></div><div class="sentence-pair"><p class="original-text" lang="en"><span class="sentence-en" id="s-3-7" data-translation="z-3-7" tabindex="0" aria-describedby="z-3-7">The proposed virtues of traditional Chinese wisdom, in <a class="solution" href="#answer-14" data-tip="14. 尤其，特别 · in particular 是固定短语，夹在两个逗号之间，强调前面提到的美德。"><sup>14</sup>particular</a>, will guide corporations to a new way of improving their CSR performance.</span></p><p class="translated-text"><span class="sentence-zh" id="z-3-7">尤其是这里提出的中国传统智慧中的美德，将引导企业探索更好地履行社会责任的新途径。</span></p></div></div>
+<div class="bilingual-block" data-translation-view="paragraph" hidden>
+  <p class="original-text" lang="en"><span class="sentence-en" id="s-para-3-1" data-translation="z-para-3-1" tabindex="0" aria-describedby="z-para-3-1">China contributes a new definition of CSR, called the Harmony Approach to CSR.</span> <span class="sentence-en" id="s-para-3-2" data-translation="z-para-3-2" tabindex="0" aria-describedby="z-para-3-2">Simply, the Chinese harmony approach to CSR means “<a class="solution" href="#answer-8" data-tip="8. 尊重 · 空格与 loving 并列，形式应一致。respecting nature and loving people 作 means 的宾语。"><sup>8</sup>respecting</a> nature and loving people”.</span> <span class="sentence-en" id="s-para-3-3" data-translation="z-para-3-3" tabindex="0" aria-describedby="z-para-3-3">It is the first time CSR has been defined in relation to Confucian <a class="solution" href="#answer-9" data-tip="9. 人与人之间的 · 后文说的是人与自然的和谐，与之并列的儒家观念强调人际和谐，即 interpersonal harmony。"><sup>9</sup>interpersonal</a> harmony and Daoist harmony between human and nature.</span> <span class="sentence-en" id="s-para-3-4" data-translation="z-para-3-4" tabindex="0" aria-describedby="z-para-3-4"><a class="solution" href="#answer-10" data-tip="10. 从概念上看 · 空格后有逗号，需用副词评述整个句子。conceptual 变为 conceptually，位于句首要大写。"><sup>10</sup>Conceptually</a>, this definition will <a class="solution" href="#answer-11" data-tip="11. 拓宽，增进 · 情态动词 will 后接动词原形。broaden our understanding 指让我们对某事有更广泛的认识。"><sup>11</sup>broaden</a> our understanding and will fit the characteristics of the Chinese market better.</span> <span class="sentence-en" id="s-para-3-5" data-translation="z-para-3-5" tabindex="0" aria-describedby="z-para-3-5">The idea of incorporating <a class="solution" href="#answer-12" data-tip="12. 文化的 · 空格修饰 contexts，名词 culture 变为形容词 cultural。cultural contexts 指文化背景。"><sup>12</sup>cultural</a> contexts into CSR concepts could also contribute to future CSR studies.</span> <span class="sentence-en" id="s-para-3-6" data-translation="z-para-3-6" tabindex="0" aria-describedby="z-para-3-6">In business practice, it will help corporations to adopt CSR on their own <a class="solution" href="#answer-13" data-tip="13. 主动性 · on one’s own initiative 表示“主动地，自发地”。这里用 their own 指企业自身。"><sup>13</sup>initiative</a>.</span> <span class="sentence-en" id="s-para-3-7" data-translation="z-para-3-7" tabindex="0" aria-describedby="z-para-3-7">The proposed virtues of traditional Chinese wisdom, in <a class="solution" href="#answer-14" data-tip="14. 尤其，特别 · in particular 是固定短语，夹在两个逗号之间，强调前面提到的美德。"><sup>14</sup>particular</a>, will guide corporations to a new way of improving their CSR performance.</span></p>
+  <p class="translated-text"><span class="sentence-zh" id="z-para-3-1">中国为企业社会责任提出了一种新的定义，称为企业社会责任的“和谐观”。</span><span class="sentence-zh" id="z-para-3-2">简言之，中国的企业社会责任和谐观就是“尊重自然、关爱他人”。</span><span class="sentence-zh" id="z-para-3-3">这是人们首次结合儒家的人际和谐观和道家的人与自然和谐观来界定企业社会责任。</span><span class="sentence-zh" id="z-para-3-4">从概念上看，这一定义将拓宽我们对企业社会责任的理解，也将更契合中国市场的特点。</span><span class="sentence-zh" id="z-para-3-5">将文化背景纳入企业社会责任概念的思路，也有助于今后开展相关研究。</span><span class="sentence-zh" id="z-para-3-6">在经营实践中，这一思路将有助于企业主动承担社会责任。</span><span class="sentence-zh" id="z-para-3-7">尤其是这里提出的中国传统智慧中的美德，将引导企业探索更好地履行社会责任的新途径。</span></p>
+</div></section>
+  <h2>逐空解析</h2>
+  <ol id="notes"><li id="answer-1" data-base="worldwide">
+<strong lang="en">worldwide</strong>　在世界各地
+<dl><div><dt>判断词性</dt><dd>has been discussed 已有完整的被动结构，空格在 discussed 之后、and 之前，可用副词说明讨论的范围。</dd></div><div><dt>词库选词</dt><dd>前面的 originated in the West 交代了发源地，后面接着说明讨论扩展到哪里。词库中 worldwide 正好表示“在世界各地”。</dd></div><div><dt>确定词形</dt><dd>worldwide 本身就可以作副词，直接填入，无需加 -ly。</dd></div></dl></li>
+<li id="answer-2" data-base="result">
+<strong lang="en">result → resulting</strong>　从而产生
+<dl><div><dt>判断词性</dt><dd>逗号前的主句已完整，空后是 in a wide array of definitions，宜用非谓语动词短语交代前文带来的结果。</dd></div><div><dt>词库选词</dt><dd>要表达“讨论和发展产生了许多定义”，可用 result in。词库中的 respond 和 correspond 在此义下都无法与 in 构成这一搭配。</dd></div><div><dt>确定词形</dt><dd>前面的讨论和发展带来了后面的结果，用现在分词作结果状语，result 加 -ing 变为 resulting。</dd></div></dl></li>
+<li id="answer-3" data-base="respond">
+<strong lang="en">respond → responding</strong>　应对，回应
+<dl><div><dt>判断词性</dt><dd>空前 in 是介词，空后 to many … issues 引出动作的对象，适合填动名词。</dd></div><div><dt>词库选词</dt><dd>企业要“应对”人权、贫困等问题，选可接 to 的 respond。correspond to 虽也接 to，意思却是“与……相符”。</dd></div><div><dt>确定词形</dt><dd>介词 in 后用动名词，把 respond 加 -ing，填 responding。</dd></div></dl></li>
+<li id="answer-4" data-base="critical">
+<strong lang="en">critical</strong>　关键的，重大的
+<dl><div><dt>判断词性</dt><dd>many 限定复数名词 issues，空格位于两者之间，需要形容词作定语。</dd></div><div><dt>词库选词</dt><dd>下文列举人权、劳工权益、贫困等重大议题。critical 能表达其重要性，relative 侧重相对关系，与这里的列举目的不合。</dd></div><div><dt>确定词形</dt><dd>critical 已是形容词，直接修饰 issues，词形不随名词复数变化。</dd></div></dl></li>
+<li id="answer-5" data-base="sustainable">
+<strong lang="en">sustainable</strong>　可持续的
+<dl><div><dt>判断词性</dt><dd>空后是名词 development，空前的 and 连接两个修饰成分，这里应填形容词。</dd></div><div><dt>词库选词</dt><dd>上下文列出环境与发展问题，sustainable development 是“可持续发展”的常用搭配。natural development 通常指自然发展。</dd></div><div><dt>确定词形</dt><dd>sustainable 已是形容词，直接填入。</dd></div></dl></li>
+<li id="answer-6" data-base="contributor">
+<strong lang="en">contributor → contributors</strong>　推动者，贡献者
+<dl><div><dt>判断词性</dt><dd>the leading … to CSR thinking and practice 作 are 的表语，leading 后需名词来说明这些国家的角色。</dd></div><div><dt>词库选词</dt><dd>句意是这些国家推动了企业社会责任理念和实践的发展。contributor to 指为某一领域作出贡献的人或组织，proposal 则只表示提议。</dd></div><div><dt>确定词形</dt><dd>主语 Countries 涉及多个国家，每个国家都是贡献者，故 contributor 加 -s，填 contributors。</dd></div></dl></li>
+<li id="answer-7" data-base="infancy">
+<strong lang="en">infancy</strong>　初期，起步阶段
+<dl><div><dt>判断词性</dt><dd>in their … 位于句末，物主限定词 their 后需名词，构成描述发展阶段的介词短语。</dd></div><div><dt>词库选词</dt><dd>but 引出转折。中国的作用日益重要，相关实践和理念却刚刚起步。in one’s infancy 正可比喻处于初期。</dd></div><div><dt>确定词形</dt><dd>infancy 表示发展初期时为不可数名词，直接用原形，不随 their 加 -s。</dd></div></dl></li>
+<li id="answer-8" data-base="respect">
+<strong lang="en">respect → respecting</strong>　尊重
+<dl><div><dt>判断词性</dt><dd>空后 nature 是动作对象，and 后是 loving people，两边应采用并列的动名词短语。</dd></div><div><dt>词库选词</dt><dd>和谐观强调如何对待自然和他人。respect nature 与 love people 语义相配，natural 是形容词，不能在这里带宾语。</dd></div><div><dt>确定词形</dt><dd>与 loving 的形式保持一致，respect 加 -ing，填 respecting。</dd></div></dl></li>
+<li id="answer-9" data-base="interpersonal">
+<strong lang="en">interpersonal</strong>　人与人之间的
+<dl><div><dt>判断词性</dt><dd>Confucian 和 harmony 之间需要一个修饰名词 harmony 的形容词，说明是哪一种和谐。</dd></div><div><dt>词库选词</dt><dd>后半句写道家强调人与自然的和谐，前半句相应地写儒家强调人与人之间的和谐，选 interpersonal。</dd></div><div><dt>确定词形</dt><dd>interpersonal 已是形容词，直接修饰 harmony。</dd></div></dl></li>
+<li id="answer-10" data-base="conceptual">
+<strong lang="en">conceptual → Conceptually</strong>　从概念上看
+<dl><div><dt>判断词性</dt><dd>空格独立放在句首，逗号后 this definition will … 已可构成完整句子，宜用副词说明评论角度。</dd></div><div><dt>词库选词</dt><dd>前文刚给出一种定义，下文讨论它如何拓宽理解。conceptual 对应“概念层面”，能点出作者的分析角度。</dd></div><div><dt>确定词形</dt><dd>形容词 conceptual 加 -ly 变为副词 conceptually，句首大写，填 Conceptually。</dd></div></dl></li>
+<li id="answer-11" data-base="broaden">
+<strong lang="en">broaden</strong>　拓宽，增进
+<dl><div><dt>判断词性</dt><dd>will 后接动词原形，后面的 our understanding 是宾语，需要能直接带宾语的动词。</dd></div><div><dt>词库选词</dt><dd>新的定义让人们的理解更全面，broaden our understanding 是“拓宽认识”的常用搭配。respond 通常接 to，语义也不合。</dd></div><div><dt>确定词形</dt><dd>情态动词 will 已标明将来意义，broaden 保持原形。</dd></div></dl></li>
+<li id="answer-12" data-base="culture">
+<strong lang="en">culture → cultural</strong>　文化的
+<dl><div><dt>判断词性</dt><dd>incorporating … contexts into … 中，空后是复数名词 contexts，需要形容词说明背景的类型。</dd></div><div><dt>词库选词</dt><dd>儒家、道家等观念都来自中国文化。词库中的 culture 对应这类背景，能将上文与后面的 CSR concepts 联系起来。</dd></div><div><dt>确定词形</dt><dd>culture 去掉词尾 e 后加 -al，变为形容词 cultural，与 contexts 组成“文化背景”。</dd></div></dl></li>
+<li id="answer-13" data-base="initiative">
+<strong lang="en">initiative</strong>　主动性
+<dl><div><dt>判断词性</dt><dd>on their own … 出现在句末，own 后需要名词，与 on 和物主限定词组成介词短语。</dd></div><div><dt>词库选词</dt><dd>这里强调企业自发承担社会责任，固定搭配 on one’s own initiative 表示“主动地”。proposal 指提案，不能表达主动性。</dd></div><div><dt>确定词形</dt><dd>initiative 在这里表示主动性，按固定短语使用原形。</dd></div></dl></li>
+<li id="answer-14" data-base="particular">
+<strong lang="en">particular</strong>　尤其，特别
+<dl><div><dt>判断词性</dt><dd>in … 被两个逗号隔开，整个部分充当强调性的插入语。应找可与 in 连用、构成副词性短语的词。</dd></div><div><dt>词库选词</dt><dd>作者从前面的文化背景中单独强调传统美德。词库里的 particular 与 in 连用，正好表示“尤其”。</dd></div><div><dt>确定词形</dt><dd>in particular 是固定短语，用 particular 原形。particular 的副词形式 particularly 常单独使用。</dd></div></dl></li></ol>
+</section>
+<footer><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="key">["worldwide", "resulting", "responding", "critical", "sustainable", "contributors", "infancy", "respecting", "interpersonal", "Conceptually", "broaden", "cultural", "initiative", "particular"]</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const answers = JSON.parse(byId("key").textContent);
+  const inputs = Array.from(document.querySelectorAll(".gap input"));
+  const words = Array.from(document.querySelectorAll(".word"));
+  const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
+  const tooltip = byId("tip");
+  let current = 0;
+  let activeTip;
+  let activeSentence;
+
+  function closeTip() {
+    if (activeTip) activeTip.removeAttribute("aria-describedby");
+    tooltip.hidden = true;
+    activeTip = null;
+  }
+
+  function showTip(element) {
+    closeTip();
+    activeTip = element;
+    tooltip.textContent = (element.dataset.base || element.lastChild.textContent) + " · " + element.dataset.tip;
+    element.setAttribute("aria-describedby", tooltip.id);
+    tooltip.hidden = false;
+    const rect = element.getBoundingClientRect();
+    tooltip.style.left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12)) + "px";
+    const top = rect.bottom + tooltip.offsetHeight + 12 < innerHeight ? rect.bottom + 6 : rect.top - tooltip.offsetHeight - 6;
+    tooltip.style.top = Math.max(8, top) + "px";
+  }
+
+  document.querySelectorAll("[data-tip]").forEach(element => {
+    element.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showTip(element); });
+    element.addEventListener("pointerleave", () => { if (activeTip === element) closeTip(); });
+    element.addEventListener("focus", () => showTip(element));
+    element.addEventListener("blur", closeTip);
+  });
+  window.addEventListener("scroll", closeTip, {passive:true});
+  window.addEventListener("resize", closeTip);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
+
+  function highlight(sentence) {
+    if (activeSentence) {
+      activeSentence.classList.remove("active");
+      byId(activeSentence.dataset.translation).classList.remove("active");
+    }
+    activeSentence = sentence;
+    if (sentence) {
+      sentence.classList.add("active");
+      byId(sentence.dataset.translation).classList.add("active");
+    }
+  }
+
+  for (const sentence of document.querySelectorAll(".sentence-en")) {
+    sentence.addEventListener("pointerenter", () => highlight(sentence));
+    sentence.addEventListener("pointerleave", () => { if (activeSentence === sentence) highlight(null); });
+    sentence.addEventListener("focusin", () => highlight(sentence));
+    sentence.addEventListener("focusout", () => highlight(null));
+    sentence.addEventListener("click", () => highlight(sentence));
+  }
+
+  function choose(index) {
+    if (current !== index) closeHint();
+    inputs[current].parentElement.classList.remove("current");
+    current = index;
+    inputs[index].parentElement.classList.add("current");
+    byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
+  }
+
+  function refresh() {
+    const values = inputs.map(input => normalize(input.value));
+    byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
+    for (const word of words) {
+      const base = normalize(word.dataset.base);
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
+    }
+  }
+
+  function clearScore() {
+    byId("feedback").replaceChildren();
+    byId("result").textContent = "";
+    for (const input of inputs) {
+      input.parentElement.classList.remove("correct", "wrong", "missing");
+      input.parentElement.querySelector(".mark").textContent = "";
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resize(input) {
+    input.style.width = Math.max(10.5, Math.min(20, input.value.length + 2)) + "ch";
+  }
+
+  inputs.forEach((input, i) => {
+    input.addEventListener("focus", () => choose(i));
+    input.addEventListener("input", () => {
+      closeHint();
+      resize(input);
+      clearScore();
+      refresh();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (i + 1 < inputs.length) inputs[i + 1].focus();
+        else byId("check").focus();
+      }
+    });
+  });
+
+  for (const word of words) {
+    word.addEventListener("click", () => {
+      closeTip();
+      closeHint();
+      const input = inputs[current];
+      input.value = word.dataset.base;
+      resize(input);
+      clearScore();
+      refresh();
+      input.focus();
+      input.select();
+      byId("current").textContent = "第 " + (current + 1) + " 空 · " + word.dataset.base + "　" + word.dataset.tip;
+    });
+  }
+
+  byId("check").addEventListener("click", () => {
+    closeHint();
+    clearScore();
+    let right = 0, empty = 0;
+    inputs.forEach((input, index) => {
+      const value = normalize(input.value);
+      const correct = value === normalize(answers[index]);
+      const state = correct ? "correct" : value ? "wrong" : "missing";
+      const mark = correct ? "✓" : value ? "×" : "—";
+      if (correct) right++;
+      if (!value) empty++;
+      input.parentElement.classList.add(state);
+      input.parentElement.querySelector(".mark").textContent = mark;
+      input.setAttribute("aria-invalid", String(!correct));
+      if (!correct) {
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = state;
+        jump.textContent = "第 " + (index + 1) + " 空 · " + (value ? "再试" : "未填");
+        jump.addEventListener("click", () => input.focus());
+        byId("feedback").append(jump);
+      }
+    });
+    byId("result").textContent = "答对 " + right + " / " + inputs.length + "，答错 " + (inputs.length - empty - right) + "，未填 " + empty + "。";
+  });
+
+  byId("reset").addEventListener("click", () => {
+    closeHint();
+    for (const input of inputs) {
+      input.value = "";
+      resize(input);
+    }
+    clearScore();
+    refresh();
+    choose(0);
+    inputs[0].focus();
+  });
+
+  function switchTab(review) {
+    closeTip();
+    closeHint();
+    highlight(null);
+    byId("practice").hidden = review;
+    byId("review").hidden = !review;
+    byId("tools").hidden = review;
+    byId("modes").hidden = !review;
+    byId("practice-btn").setAttribute("aria-pressed", String(!review));
+    byId("review-btn").setAttribute("aria-pressed", String(review));
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  byId("practice-btn").addEventListener("click", () => switchTab(false));
+  byId("review-btn").addEventListener("click", () => switchTab(true));
+  byId("open-solutions").addEventListener("click", () => { switchTab(true); byId("review-btn").focus(); });
+  function openAnchor() {
+    if (/^#answer-\d+$/.test(location.hash)) {
+      const target = byId(location.hash.slice(1));
+      if (target) {
+        if (byId("review").hidden) {
+          byId("review-btn").click();
+          history.replaceState(null, "", "#" + target.id);
+        }
+        target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+  choose(0);
+  refresh();
+})();
+
+(() => {
+  const buttons = Array.from(document.querySelectorAll("[data-translation-mode]"));
+  const views = document.querySelectorAll("[data-translation-view]");
+  const sections = Array.from(document.querySelectorAll("[data-translation-section]"));
+  const toolbar = buttons[0].closest(".toolbar");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const mode = button.dataset.translationMode;
+      const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+      const currentSection = sections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < toolbarBottom && bounds.bottom > toolbarBottom;
+      });
+      for (const view of views) {
+        view.hidden = view.dataset.translationView !== mode;
+      }
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      currentSection?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+})();
+
+</script>
+</body></html>

@@ -21,6 +21,12 @@ h2 { font-size:20px; color:var(--brand); }
 .meta { font-size:13px; }
 .toolbar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
 .bar { padding:10px 0; justify-content:space-between; gap:8px; }
+.hint-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+#hint { position:absolute; top:100%; inset-inline:0; background:#fffbef; padding:13px 16px; border:1px solid #dfcbaa; border-radius:0 0 8px 8px; box-shadow:0 6px 12px #46341412; max-height:44vh; overflow:auto; }
+#hint .buttons { margin-top:10px; }
+#hint-title { color:var(--brand); }
+#hint-text { margin-top:4px; font-size:15px; }
+.hint-tools button, #hint button { font-size:13px; padding:4px 9px; }
 .buttons { gap:6px; }
 button { cursor:pointer; border:1px solid #d8cfc3; border-radius:6px; background:white; color:var(--ink); font-weight:600; padding:6px 12px; }
 button:hover { border-color:var(--brand); color:var(--brand); }
@@ -67,7 +73,10 @@ main { padding:21px 0 36px; }
 #notes li { padding:12px 8px; border-bottom:1px solid var(--line); }
 #notes li::marker,#notes strong { color:var(--brand); font-weight:bold; }
 #notes li:target { background:#fff3d4; }
-#notes p { font-size:15px; color:#554d45; }
+#notes dl { margin:7px 0; color:#51483d; font-size:15px; }
+#notes dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:4px 0; }
+#notes dt { color:#775b36; font:600 14px/1.85 system-ui,sans-serif; }
+#notes dd { margin:0; overflow-wrap:anywhere; }
 #tip { position:fixed; z-index:10; pointer-events:none; background:white; border:1px solid #d8cfc3; border-radius:7px; padding:9px 12px; box-shadow:0 6px 18px #35271a22; max-width:min(340px,calc(100vw - 24px)); font:14px/1.6 system-ui,sans-serif; }
 footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; }
 
@@ -104,15 +113,29 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
     <button type="button" id="practice-btn" aria-pressed="true" aria-controls="practice">选词练习</button>
     <button type="button" id="review-btn" aria-pressed="false" aria-controls="review">答案与解析</button>
   </div>
-  <span id="progress" aria-live="polite">已填 0 / 10</span>
+  <div class="hint-tools" id="tools">
+    <span id="progress" aria-live="polite">已填 0 / 10</span>
+    <button id="hint-btn" type="button" aria-controls="hint" aria-expanded="false">第 1 空提示</button>
+    <a href="#word-bank" id="return-bank">词库</a>
+  </div>
   <div id="modes" hidden><div class="translation-modes" role="group" aria-label="翻译对照方式">
   <button type="button" data-translation-mode="sentence" aria-pressed="true">逐句翻译</button>
   <button type="button" data-translation-mode="paragraph" aria-pressed="false">段落翻译</button>
 </div></div>
-</div></div>
+</div>
+<aside class="wrap" id="hint" hidden aria-live="polite">
+  <strong id="hint-title"></strong>
+  <p id="hint-text"></p>
+  <div class="buttons">
+    <button type="button" id="hint-prev">上一步</button>
+    <button type="button" id="hint-next"></button>
+    <button type="button" id="hint-close">收起</button>
+  </div>
+</aside>
+</div>
 <main class="wrap">
 <section id="practice">
-<div class="row"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
+<div class="row" id="word-bank" style="scroll-margin-top:120px"><h2>词库</h2><span class="hint" id="current">当前第 1 空</span></div>
 <p class="hint">先选空，再点词填入，也可直接输入。每个词限用一次，必要时修改词形。</p>
 <div id="bank"><button type="button" class="word" lang="en" data-base="envisage" data-tip="设想，展望">envisage</button><button type="button" class="word" lang="en" data-base="expand" data-tip="扩大">expand</button><button type="button" class="word" lang="en" data-base="necessitate" data-tip="使成为必要">necessitate</button><button type="button" class="word" lang="en" data-base="initiative" data-tip="倡议，主动性">initiative</button><button type="button" class="word" lang="en" data-base="cooperation" data-tip="合作">cooperation</button><button type="button" class="word" lang="en" data-base="emergency" data-tip="紧急情况，突发事件">emergency</button><button type="button" class="word" lang="en" data-base="envisage" data-tip="设想，展望">envisage</button><button type="button" class="word" lang="en" data-base="connective" data-tip="连接的，起连接作用的">connective</button><button type="button" class="word" lang="en" data-base="promote" data-tip="促进，推动">promote</button><button type="button" class="word" lang="en" data-base="exchange" data-tip="交流，往来">exchange</button><button type="button" class="word" lang="en" data-base="institution" data-tip="制度，机构">institution</button><button type="button" class="word" lang="en" data-base="crucial" data-tip="至关重要的">crucial</button><button type="button" class="word" lang="en" data-base="route" data-tip="线路，路线">route</button><button type="button" class="word" lang="en" data-base="cross-border" data-tip="跨境的">cross-border</button><button type="button" class="word" lang="en" data-base="diversify" data-tip="使多样化">diversify</button></div>
 <div id="passage"><p lang="en">China should strengthen exchanges and cooperation with Central Asian countries in the field of tourism. Tourism can not only <label class="gap"><span>(1)</span><input aria-label="第 1 空" id="gap-1" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> economic exchanges and <label class="gap"><span>(2)</span><input aria-label="第 2 空" id="gap-2" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> but also play a <label class="gap"><span>(3)</span><input aria-label="第 3 空" id="gap-3" inputmode="text" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="45"><span class="mark" aria-hidden="true"></span></label> role in people-to-people exchanges and cooperation.</p>
@@ -140,26 +163,36 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   <p class="translated-text"><span class="sentence-zh" id="z-para-2-1">中国和中亚国家应大力推动旅游领域的互联互通，简化手续，扩大人员交流规模。</span><span class="sentence-zh" id="z-para-2-2">应鼓励中国沿线各省围绕“南部地区教育委员会”这一主题，与中亚五国开展合作，共同开发旅游线路和产品。</span><span class="sentence-zh" id="z-para-2-3">我们应加强旅游安全合作，制定相关规章制度，建立应对突发事件的机制，为中国与中亚国家的旅游交流提供制度保障、营造良好环境，推动跨境旅游蓬勃发展。</span></p>
 </div></section>
   <h2>逐空解析</h2>
-  <ol id="notes"><li id="answer-1"><strong lang="en">promote</strong>　促进，推动
-<p>can 后用动词原形。not only 后的 promote 和 but also 后的 play 并列。</p></li>
-<li id="answer-2"><strong lang="en">cooperation</strong>　合作
-<p>economic exchanges and cooperation 意为“经济交流与合作”。and 连接两个名词。</p></li>
-<li id="answer-3"><strong lang="en">crucial</strong>　至关重要的
-<p>play a crucial role in 是“在……中发挥关键作用”。空格位于冠词和名词之间，需要形容词。</p></li>
-<li id="answer-4"><strong lang="en">connective → connectivity</strong>　互联互通
-<p>promote 后需要名词作宾语。将词库中的 connective 变为名词 connectivity。</p></li>
-<li id="answer-5"><strong lang="en">expand</strong>　扩大
-<p>expand the scale of 意为“扩大……的规模”，与 promote、simplify 并列，共用 should。</p></li>
-<li id="answer-6"><strong lang="en">exchange → exchanges</strong>　交流，往来
-<p>personnel exchanges 指人员交流活动，常用复数形式。</p></li>
-<li id="answer-7"><strong lang="en">route → routes</strong>　线路，路线
-<p>tourism routes and products 表示“旅游线路和产品”。routes 与复数名词 products 并列。</p></li>
-<li id="answer-8"><strong lang="en">emergency → emergencies</strong>　紧急情况，突发事件
-<p>deal with 后接名词。这里泛指多种突发事件，emergency 变复数时将 y 改为 ies。</p></li>
-<li id="answer-9"><strong lang="en">institution → institutional</strong>　制度上的
-<p>guarantee 在这里是名词，需要形容词修饰。institutional guarantee 指制度保障。</p></li>
-<li id="answer-10"><strong lang="en">cross-border</strong>　跨境的
-<p>cross-border 是带连字符的复合形容词，修饰 tourism，表示跨越国境的旅游活动。</p></li></ol>
+  <ol id="notes"><li id="answer-1" data-base="promote">
+<strong lang="en">promote</strong>　促进，推动
+<dl><div><dt>判断词性</dt><dd>情态动词 can 后需要动词原形。not only ... but also ... 把这里的动词与后面的 play 并列起来。</dd></div><div><dt>词库选词</dt><dd>promote economic exchanges 是“促进经济交流”。expand 通常和规模、范围连用，更符合第 5 空的 the scale of。</dd></div><div><dt>确定词形</dt><dd>与 play 共用 can，填动词原形 promote。</dd></div></dl></li>
+<li id="answer-2" data-base="cooperation">
+<strong lang="en">cooperation</strong>　合作
+<dl><div><dt>判断词性</dt><dd>and 把 economic exchanges 和空格并列，共同作第 1 空动词的宾语，因此需要名词。</dd></div><div><dt>词库选词</dt><dd>上句出现 exchanges and cooperation，本句后半段也重复这一搭配，可从词库锁定 cooperation。</dd></div><div><dt>确定词形</dt><dd>cooperation 表示合作时通常不可数，保留原形。</dd></div></dl></li>
+<li id="answer-3" data-base="crucial">
+<strong lang="en">crucial</strong>　至关重要的
+<dl><div><dt>判断词性</dt><dd>空格位于不定冠词 a 和名词 role 之间，需要形容词修饰 role。</dd></div><div><dt>词库选词</dt><dd>play a crucial role in 表示“在……中发挥关键作用”。cross-border 也能作形容词，但它强调跨越国境，适合修饰第 10 空的 tourism。</dd></div><div><dt>确定词形</dt><dd>crucial 已经是形容词，直接填入。</dd></div></dl></li>
+<li id="answer-4" data-base="connective">
+<strong lang="en">connective → connectivity</strong>　互联互通
+<dl><div><dt>判断词性</dt><dd>promote 是及物动词，后面需要名词作宾语。in the field of tourism 说明该名词涉及的领域。</dd></div><div><dt>词库选词</dt><dd>后文的简化手续、扩大人员交流都在推动互联互通。词库中 connective 的词根表示“连接”，需要选用它的名词形式。</dd></div><div><dt>确定词形</dt><dd>connective 变为 connectivity，表示“互联互通”这一抽象概念。</dd></div></dl></li>
+<li id="answer-5" data-base="expand">
+<strong lang="en">expand</strong>　扩大
+<dl><div><dt>判断词性</dt><dd>前面的 promote 和 simplify 与此处由 and 并列，共用 should，空格需要动词原形。</dd></div><div><dt>词库选词</dt><dd>the scale of 表示“……的规模”。expand the scale of 是“扩大……的规模”，因此选 expand。</dd></div><div><dt>确定词形</dt><dd>与 promote、simplify 一样使用动词原形，填 expand。</dd></div></dl></li>
+<li id="answer-6" data-base="exchange">
+<strong lang="en">exchange → exchanges</strong>　交流，往来
+<dl><div><dt>判断词性</dt><dd>of 后需要名词短语，personnel 在这里作定语，空格是中心名词。</dd></div><div><dt>词库选词</dt><dd>personnel 指人员，和 exchange 搭配表示“人员往来”。前文的 tourism 和 exchanges 也提供了线索。</dd></div><div><dt>确定词形</dt><dd>表示多次交流活动时用复数，exchange 加 -s，填 exchanges。</dd></div></dl></li>
+<li id="answer-7" data-base="route">
+<strong lang="en">route → routes</strong>　线路，路线
+<dl><div><dt>判断词性</dt><dd>空格与 products 并列作 build 的宾语，前面的 tourism 作定语，需填名词。</dd></div><div><dt>词库选词</dt><dd>沿线各省和中亚五国可以联合开发旅游线路与产品。词库中 route 表示“路线”，与 tourism 搭配。</dd></div><div><dt>确定词形</dt><dd>指多条线路，与 products 并列，route 加 -s，填 routes。</dd></div></dl></li>
+<li id="answer-8" data-base="emergency">
+<strong lang="en">emergency → emergencies</strong>　紧急情况，突发事件
+<dl><div><dt>判断词性</dt><dd>deal with 后需要名词作宾语。此处泛指需要处理的一类事件，空前没有单数限定词。</dd></div><div><dt>词库选词</dt><dd>tourism security 和 establish mechanisms 提示这里谈旅游安全应急机制。词库里 emergency 表示“突发事件”，符合句意。</dd></div><div><dt>确定词形</dt><dd>emergency 以辅音字母加 y 结尾，变复数时把 y 改成 ies，填 emergencies。</dd></div></dl></li>
+<li id="answer-9" data-base="institution">
+<strong lang="en">institution → institutional</strong>　制度上的
+<dl><div><dt>判断词性</dt><dd>provide 后面的 guarantee 是名词，与 a good environment 并列，空格需要形容词修饰 guarantee。</dd></div><div><dt>词库选词</dt><dd>上文提到 rules、regulations 和 mechanisms，这些都能提供制度保障。选表示“制度”的 institution。</dd></div><div><dt>确定词形</dt><dd>institution 加 -al 构成形容词 institutional，意为“制度上的”。</dd></div></dl></li>
+<li id="answer-10" data-base="cross-border">
+<strong lang="en">cross-border</strong>　跨境的
+<dl><div><dt>判断词性</dt><dd>空格紧接在 of 之后、名词 tourism 之前，和 tourism 组成名词短语。这里需要形容词。</dd></div><div><dt>词库选词</dt><dd>文中反复提到中国与中亚各国之间的往来，强调跨越国境。词库中的 cross-border 正好表达这一含义。</dd></div><div><dt>确定词形</dt><dd>cross-border 已经是复合形容词，保留连字符，直接填入。</dd></div></dl></li></ol>
 </section>
 <footer><p>教材词库中 envisage 出现两次，按原表列出。第 7 空所在句的 Southern Regional Education Board 沿用教材原文。</p><p>题面与词库据《新时代研究生英语综合教程》整理，答案参照配套课后练习。</p></footer>
 </main>
@@ -172,6 +205,8 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   const inputs = Array.from(document.querySelectorAll(".gap input"));
   const words = Array.from(document.querySelectorAll(".word"));
   const normalize = text => text.trim().toLowerCase().replace(/[–‑‐]/g, "-").replace(/\s+/g, " ");
+  const roots = new Map(answers.map((answer, index) =>
+    [normalize(answer), normalize(byId("answer-" + (index + 1)).dataset.base)]));
   const tooltip = byId("tip");
   let current = 0;
   let activeTip;
@@ -203,7 +238,39 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   });
   window.addEventListener("scroll", closeTip, {passive:true});
   window.addEventListener("resize", closeTip);
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeTip(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeTip(); closeHint(); }
+  });
+
+  function closeHint() {
+    byId("hint").hidden = true;
+    byId("hint-btn").setAttribute("aria-expanded", "false");
+  }
+
+  let step = 0;
+  function showHint(index) {
+    closeTip();
+    const stages = byId("answer-" + (current + 1)).querySelectorAll("dl div");
+    step = index;
+    const title = stages[index].querySelector("dt").textContent;
+    byId("hint-title").textContent = "第 " + (current + 1) + " 空 · " + (index + 1) + "/3　" + title;
+    byId("hint-text").textContent = stages[index].querySelector("dd").textContent;
+    byId("hint-prev").hidden = index === 0;
+    byId("hint-next").hidden = index === stages.length - 1;
+    if (index < stages.length - 1) {
+      byId("hint-next").textContent = "下一步 · " + stages[index + 1].querySelector("dt").textContent;
+    }
+    byId("hint").hidden = false;
+    byId("hint-btn").setAttribute("aria-expanded", "true");
+  }
+  byId("hint-btn").addEventListener("click", () => byId("hint").hidden ? showHint(0) : closeHint());
+  byId("hint-prev").addEventListener("click", () => showHint(step - 1));
+  byId("hint-next").addEventListener("click", () => showHint(step + 1));
+  byId("hint-close").addEventListener("click", () => {
+    closeHint();
+    inputs[current].focus();
+  });
+  byId("return-bank").addEventListener("click", closeHint);
 
   function highlight(sentence) {
     if (activeSentence) {
@@ -226,10 +293,12 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   }
 
   function choose(index) {
+    if (current !== index) closeHint();
     inputs[current].parentElement.classList.remove("current");
     current = index;
     inputs[index].parentElement.classList.add("current");
     byId("current").textContent = "当前第 " + (index + 1) + " 空";
+    byId("hint-btn").textContent = "第 " + (index + 1) + " 空提示";
   }
 
   function refresh() {
@@ -237,8 +306,7 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
     byId("progress").textContent = "已填 " + values.filter(Boolean).length + " / " + inputs.length;
     for (const word of words) {
       const base = normalize(word.dataset.base);
-      word.classList.toggle("used", inputs.some((input, i) => values[i] === base ||
-        (input.dataset.picked === base && values[i] !== "")));
+      word.classList.toggle("used", values.some(value => (roots.get(value) || value) === base));
     }
   }
 
@@ -259,8 +327,7 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   inputs.forEach((input, i) => {
     input.addEventListener("focus", () => choose(i));
     input.addEventListener("input", () => {
-      const picked = input.dataset.picked;
-      if (picked && !normalize(input.value).startsWith(picked.slice(0, 3))) delete input.dataset.picked;
+      closeHint();
       resize(input);
       clearScore();
       refresh();
@@ -277,9 +344,9 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   for (const word of words) {
     word.addEventListener("click", () => {
       closeTip();
+      closeHint();
       const input = inputs[current];
       input.value = word.dataset.base;
-      input.dataset.picked = normalize(input.value);
       resize(input);
       clearScore();
       refresh();
@@ -290,6 +357,7 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   }
 
   byId("check").addEventListener("click", () => {
+    closeHint();
     clearScore();
     let right = 0, empty = 0;
     inputs.forEach((input, index) => {
@@ -315,9 +383,9 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
   });
 
   byId("reset").addEventListener("click", () => {
+    closeHint();
     for (const input of inputs) {
       input.value = "";
-      delete input.dataset.picked;
       resize(input);
     }
     clearScore();
@@ -328,10 +396,11 @@ footer { margin-top:26px; border-top:1px solid var(--line); padding-top:14px; fo
 
   function switchTab(review) {
     closeTip();
+    closeHint();
     highlight(null);
     byId("practice").hidden = review;
     byId("review").hidden = !review;
-    byId("progress").hidden = review;
+    byId("tools").hidden = review;
     byId("modes").hidden = !review;
     byId("practice-btn").setAttribute("aria-pressed", String(!review));
     byId("review-btn").setAttribute("aria-pressed", String(review));
